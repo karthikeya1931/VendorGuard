@@ -1,0 +1,419 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "scope": "Fictional Indian GST-registered private limited business vendors; text-readable PDFs only.",
+  "notes": [
+    "Identifier strings are invented for offline format/checksum tests and are not checked against live registries. TEST is a fictional bank prefix; phone_number is optional and intentionally null.",
+    "Expected decisions apply configured demo consistency policy, not actual identity or bank ownership verification.",
+    "Dates in extracted fields are ISO YYYY-MM-DD; null denotes not present or not applicable.",
+    "Reason codes are proposed test-contract names and may be mapped to implementation-specific codes.",
+    "D1 requires A1 approved and persisted; C2 is a revision of C1, not a new vendor.",
+    "Name normalization should expand Pvt/Ltd, ignore punctuation/case, and require consistent identifiers.",
+    "V2 redesign: same form inputs, scenario labels, expected normalized field values and business decisions as V1; PDFs and hashes are new. Document date representations vary and some GST documents have two pages. All text is machine-readable."
+  ],
+  "documents": {
+    "VG-A-GST": {
+      "path": "documents/01_happy_path/gst_registration.pdf",
+      "layout": "reg06_numbered",
+      "sha256": "d9b46f91e0fd84b0cdad2830a25fee2de90f073c1677c01eaec4bfb72992b3a7",
+      "expected_extraction": {
+        "document_type": "gst_certificate",
+        "gstin": "36ZZZCA0001A1Z5",
+        "legal_name": "Asterforge Demo Components Private Limited",
+        "trade_name": "Asterforge Demo",
+        "constitution_of_business": "Private Limited Company",
+        "registered_address": "Unit A, Fictional Industrial Estate, Hyderabad, Telangana, India (fictional)",
+        "registration_type": "Regular",
+        "valid_from": "2022-04-01",
+        "valid_to": null,
+        "issue_date": "2022-04-01"
+      },
+      "date_display_format": "DD/MM/YYYY"
+    },
+    "VG-A-PAN": {
+      "path": "documents/01_happy_path/company_pan.pdf",
+      "layout": "corporate_pan_card",
+      "sha256": "6d063e4a8764d3de9cea2c340a1e18bbf6ef0add16b9bd2f51c840e6bb68e59f",
+      "expected_extraction": {
+        "document_type": "pan_document",
+        "pan": "ZZZCA0001A",
+        "legal_name": "Asterforge Demo Components Private Limited",
+        "date_of_incorporation": "2018-06-15"
+      },
+      "date_display_format": "DD/MM/YYYY"
+    },
+    "VG-A-BANK": {
+      "path": "documents/01_happy_path/bank_verification.pdf",
+      "layout": "bank_letter_table",
+      "sha256": "1c70450baaf3f27e24caaf998f7bffd2459b010610ec7a91deab055e2ae4d47a",
+      "expected_extraction": {
+        "document_type": "bank_verification",
+        "account_holder_name": "Asterforge Demo Components Private Limited",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Hyderabad Demo Branch",
+        "account_number": "000000000101",
+        "ifsc": "TEST0000101",
+        "account_type": "Current",
+        "micr": null,
+        "pan": null,
+        "certification_date": "2026-12-01"
+      },
+      "date_display_format": "DD/MM/YYYY"
+    },
+    "VG-B-GST": {
+      "path": "documents/02_name_variations/gst_registration.pdf",
+      "layout": "reg06_numbered_annexure",
+      "sha256": "9b24d6e783e5ed5a3cd3c995562b583333497d725531d514d15bc50db9fa4f5a",
+      "expected_extraction": {
+        "document_type": "gst_certificate",
+        "gstin": "36ZZZCB0002B1Z1",
+        "legal_name": "BRAMBLEARC DEMO MOTORS PRIVATE LIMITED",
+        "trade_name": "Bramblearc Demo",
+        "constitution_of_business": "Private Limited Company",
+        "registered_address": "Unit B, Fictional Industrial Estate, Hyderabad, Telangana, India (fictional)",
+        "registration_type": "Regular",
+        "valid_from": "2022-04-01",
+        "valid_to": null,
+        "issue_date": "2022-04-01"
+      },
+      "date_display_format": "DD-MMM-YYYY"
+    },
+    "VG-B-PAN": {
+      "path": "documents/02_name_variations/company_pan.pdf",
+      "layout": "corporate_pan_card_alternate",
+      "sha256": "6389afada177ffa805fe6de9fc16e8bdebe35c4f953ddf367e95053d7e0275fb",
+      "expected_extraction": {
+        "document_type": "pan_document",
+        "pan": "ZZZCB0002B",
+        "legal_name": "Bramblearc Demo Motors Private Limited",
+        "date_of_incorporation": "2019-03-12"
+      },
+      "date_display_format": "DD-MMM-YYYY"
+    },
+    "VG-B-BANK": {
+      "path": "documents/02_name_variations/bank_verification.pdf",
+      "layout": "bank_letter_narrative",
+      "sha256": "b0af0423e74d67ada4654d71a0b8ead86d778f9dcbfdd16701aecb17ff6d03e1",
+      "expected_extraction": {
+        "document_type": "bank_verification",
+        "account_holder_name": "BRAMBLEARC DEMO MOTORS PVT LTD",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Secunderabad Demo Branch",
+        "account_number": "000000000202",
+        "ifsc": "TEST0000202",
+        "account_type": "Current",
+        "micr": null,
+        "pan": null,
+        "certification_date": "2026-12-01"
+      },
+      "date_display_format": "DD-MMM-YYYY"
+    },
+    "VG-C-GST": {
+      "path": "documents/03_tax_mismatch/gst_registration.pdf",
+      "layout": "reg06_numbered",
+      "sha256": "f7bb7e067340406ddafc5b97fdc8d01a790ab42e75ceb42ac6dbad65e5a1747d",
+      "expected_extraction": {
+        "document_type": "gst_certificate",
+        "gstin": "36ZZZCC0003C1ZX",
+        "legal_name": "Cinderquill Demo Bearings Private Limited",
+        "trade_name": "Cinderquill Demo",
+        "constitution_of_business": "Private Limited Company",
+        "registered_address": "Unit C, Fictional Industrial Estate, Hyderabad, Telangana, India (fictional)",
+        "registration_type": "Regular",
+        "valid_from": "2022-04-01",
+        "valid_to": null,
+        "issue_date": "2022-04-01"
+      },
+      "date_display_format": "DD.MM.YYYY"
+    },
+    "VG-C-PAN": {
+      "path": "documents/03_tax_mismatch/company_pan.pdf",
+      "layout": "corporate_pan_card",
+      "sha256": "a59dad6a85da8fecdb2601e96a4787a17b941049ee3ae05eb4cbef4d1a438480",
+      "expected_extraction": {
+        "document_type": "pan_document",
+        "pan": "ZZZCC0099Z",
+        "legal_name": "Cinderquill Demo Bearings Private Limited",
+        "date_of_incorporation": "2020-09-10"
+      },
+      "date_display_format": "DD.MM.YYYY"
+    },
+    "VG-C-BANK": {
+      "path": "documents/03_tax_mismatch/bank_verification.pdf",
+      "layout": "bank_mandate",
+      "sha256": "a0954177f4d87aa4a7ae9a046d5c5dd08f51731e9f5a6488f1be43520dce630d",
+      "expected_extraction": {
+        "document_type": "bank_verification",
+        "account_holder_name": "Cinderquill Demo Bearings Private Limited",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Hyderabad Demo Branch",
+        "account_number": "000000000303",
+        "ifsc": "TEST0000101",
+        "account_type": "Current",
+        "micr": null,
+        "pan": null,
+        "certification_date": "2026-12-01"
+      },
+      "date_display_format": "DD.MM.YYYY"
+    },
+    "VG-C-PAN-V2": {
+      "path": "documents/03_tax_mismatch/company_pan_corrected.pdf",
+      "layout": "corporate_pan_card",
+      "sha256": "45f6b5676882114d1fc107c55efa653efc361e46a59a9fbe12fb5ee81a5024f3",
+      "expected_extraction": {
+        "document_type": "pan_document",
+        "pan": "ZZZCC0003C",
+        "legal_name": "Cinderquill Demo Bearings Private Limited",
+        "date_of_incorporation": "2020-09-10"
+      },
+      "date_display_format": "DD.MM.YYYY"
+    },
+    "VG-D-GST": {
+      "path": "documents/04_shared_bank_account/gst_registration.pdf",
+      "layout": "reg06_numbered_annexure",
+      "sha256": "adba1bec11936a92444a85a49772f514cb059a8b7484309c2a5453c7facd3a86",
+      "expected_extraction": {
+        "document_type": "gst_certificate",
+        "gstin": "36ZZZCD0004D1ZT",
+        "legal_name": "Duskweave Demo Packaging Private Limited",
+        "trade_name": "Duskweave Demo",
+        "constitution_of_business": "Private Limited Company",
+        "registered_address": "Unit D, Fictional Industrial Estate, Hyderabad, Telangana, India (fictional)",
+        "registration_type": "Regular",
+        "valid_from": "2022-04-01",
+        "valid_to": null,
+        "issue_date": "2022-04-01"
+      },
+      "date_display_format": "DD-MM-YYYY"
+    },
+    "VG-D-PAN": {
+      "path": "documents/04_shared_bank_account/company_pan.pdf",
+      "layout": "corporate_pan_card",
+      "sha256": "48c5d90f58c5bc36e9dca1ef375b6d66da0a5d490e71edc0bcfd23fcd5b30083",
+      "expected_extraction": {
+        "document_type": "pan_document",
+        "pan": "ZZZCD0004D",
+        "legal_name": "Duskweave Demo Packaging Private Limited",
+        "date_of_incorporation": "2021-04-05"
+      },
+      "date_display_format": "DD-MM-YYYY"
+    },
+    "VG-D-BANK": {
+      "path": "documents/04_shared_bank_account/bank_verification.pdf",
+      "layout": "bank_particulars",
+      "sha256": "56896059b1125a5efbc1d1cd626b1b02fe65b1d17a480283903a18b20c9fec4a",
+      "expected_extraction": {
+        "document_type": "bank_verification",
+        "account_holder_name": "Duskweave Demo Packaging Private Limited",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Hyderabad Demo Branch",
+        "account_number": "000000000101",
+        "ifsc": "TEST0000101",
+        "account_type": "Current",
+        "micr": null,
+        "pan": null,
+        "certification_date": "2026-12-01"
+      },
+      "date_display_format": "DD-MM-YYYY"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "A1",
+      "description": "Clean application, structured text documents",
+      "application_version": 1,
+      "previous_case_id": null,
+      "requires_prior_cases": [],
+      "form_input": {
+        "legal_name": "Asterforge Demo Components Private Limited",
+        "trade_name": "Asterforge Demo",
+        "entity_type": "Private Limited Company",
+        "registered_address": "Unit A, Fictional Industrial Estate, Hyderabad, Telangana, India (fictional)",
+        "date_of_incorporation": "2018-06-15",
+        "product_category": "Industrial components",
+        "pan": "ZZZCA0001A",
+        "gstin": "36ZZZCA0001A1Z5",
+        "account_holder_name": "Asterforge Demo Components Private Limited",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Hyderabad Demo Branch",
+        "account_number": "000000000101",
+        "ifsc": "TEST0000101",
+        "account_type": "Current",
+        "contact_person": "Demo Contact VG-A",
+        "email": "vg-a@vendorguard.example",
+        "phone_number": null
+      },
+      "document_ids": [
+        "VG-A-GST",
+        "VG-A-PAN",
+        "VG-A-BANK"
+      ],
+      "expected_decision": "APPROVED",
+      "expected_reason_codes": [],
+      "expected_vendor_master_write": true,
+      "expected_review_type": null,
+      "expected_notification": null
+    },
+    {
+      "case_id": "B1",
+      "description": "Equivalent legal names with case, punctuation and Pvt Ltd variations; narrative bank letter",
+      "application_version": 1,
+      "previous_case_id": null,
+      "requires_prior_cases": [],
+      "form_input": {
+        "legal_name": "Bramblearc Demo Motors Pvt. Ltd.",
+        "trade_name": "Bramblearc Demo",
+        "entity_type": "Private Limited Company",
+        "registered_address": "Unit B, Fictional Industrial Estate, Hyderabad, Telangana, India (fictional)",
+        "date_of_incorporation": "2019-03-12",
+        "product_category": "Industrial components",
+        "pan": "ZZZCB0002B",
+        "gstin": "36ZZZCB0002B1Z1",
+        "account_holder_name": "Bramblearc Demo Motors Pvt. Ltd.",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Secunderabad Demo Branch",
+        "account_number": "000000000202",
+        "ifsc": "TEST0000202",
+        "account_type": "Current",
+        "contact_person": "Demo Contact VG-B",
+        "email": "vg-b@vendorguard.example",
+        "phone_number": null
+      },
+      "document_ids": [
+        "VG-B-GST",
+        "VG-B-PAN",
+        "VG-B-BANK"
+      ],
+      "expected_decision": "APPROVED",
+      "expected_reason_codes": [],
+      "expected_vendor_master_write": true,
+      "expected_review_type": null,
+      "expected_notification": null
+    },
+    {
+      "case_id": "C1",
+      "description": "PAN document conflicts with both form PAN and GSTIN embedded PAN",
+      "application_version": 1,
+      "previous_case_id": null,
+      "requires_prior_cases": [],
+      "form_input": {
+        "legal_name": "Cinderquill Demo Bearings Private Limited",
+        "trade_name": "Cinderquill Demo",
+        "entity_type": "Private Limited Company",
+        "registered_address": "Unit C, Fictional Industrial Estate, Hyderabad, Telangana, India (fictional)",
+        "date_of_incorporation": "2020-09-10",
+        "product_category": "Industrial components",
+        "pan": "ZZZCC0003C",
+        "gstin": "36ZZZCC0003C1ZX",
+        "account_holder_name": "Cinderquill Demo Bearings Private Limited",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Hyderabad Demo Branch",
+        "account_number": "000000000303",
+        "ifsc": "TEST0000101",
+        "account_type": "Current",
+        "contact_person": "Demo Contact VG-C",
+        "email": "vg-c@vendorguard.example",
+        "phone_number": null
+      },
+      "document_ids": [
+        "VG-C-GST",
+        "VG-C-PAN",
+        "VG-C-BANK"
+      ],
+      "expected_decision": "PENDING",
+      "expected_reason_codes": [
+        "PAN_DOCUMENT_MISMATCH",
+        "GSTIN_PAN_DOCUMENT_MISMATCH"
+      ],
+      "expected_vendor_master_write": false,
+      "expected_review_type": "VENDOR_CORRECTION",
+      "expected_notification": "Provide a corrected corporate PAN document consistent with your GSTIN and application."
+    },
+    {
+      "case_id": "C2",
+      "description": "Corrected PAN only; retain GST and bank document from version 1",
+      "application_version": 2,
+      "previous_case_id": "C1",
+      "requires_prior_cases": [
+        "C1"
+      ],
+      "form_input": {
+        "legal_name": "Cinderquill Demo Bearings Private Limited",
+        "trade_name": "Cinderquill Demo",
+        "entity_type": "Private Limited Company",
+        "registered_address": "Unit C, Fictional Industrial Estate, Hyderabad, Telangana, India (fictional)",
+        "date_of_incorporation": "2020-09-10",
+        "product_category": "Industrial components",
+        "pan": "ZZZCC0003C",
+        "gstin": "36ZZZCC0003C1ZX",
+        "account_holder_name": "Cinderquill Demo Bearings Private Limited",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Hyderabad Demo Branch",
+        "account_number": "000000000303",
+        "ifsc": "TEST0000101",
+        "account_type": "Current",
+        "contact_person": "Demo Contact VG-C",
+        "email": "vg-c@vendorguard.example",
+        "phone_number": null
+      },
+      "document_ids": [
+        "VG-C-GST",
+        "VG-C-PAN-V2",
+        "VG-C-BANK"
+      ],
+      "expected_decision": "APPROVED",
+      "expected_reason_codes": [],
+      "expected_vendor_master_write": true,
+      "expected_review_type": null,
+      "expected_notification": null
+    },
+    {
+      "case_id": "D1",
+      "description": "Unrelated legal entity reuses approved A1 bank account and IFSC",
+      "application_version": 1,
+      "previous_case_id": null,
+      "requires_prior_cases": [
+        "A1"
+      ],
+      "form_input": {
+        "legal_name": "Duskweave Demo Packaging Private Limited",
+        "trade_name": "Duskweave Demo",
+        "entity_type": "Private Limited Company",
+        "registered_address": "Unit D, Fictional Industrial Estate, Hyderabad, Telangana, India (fictional)",
+        "date_of_incorporation": "2021-04-05",
+        "product_category": "Industrial components",
+        "pan": "ZZZCD0004D",
+        "gstin": "36ZZZCD0004D1ZT",
+        "account_holder_name": "Duskweave Demo Packaging Private Limited",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Hyderabad Demo Branch",
+        "account_number": "000000000101",
+        "ifsc": "TEST0000101",
+        "account_type": "Current",
+        "contact_person": "Demo Contact VG-D",
+        "email": "vg-d@vendorguard.example",
+        "phone_number": null
+      },
+      "document_ids": [
+        "VG-D-GST",
+        "VG-D-PAN",
+        "VG-D-BANK"
+      ],
+      "expected_decision": "PENDING",
+      "expected_reason_codes": [
+        "SHARED_BANK_ACCOUNT"
+      ],
+      "expected_vendor_master_write": false,
+      "expected_review_type": "HIGH_RISK_MANUAL_REVIEW",
+      "expected_notification": "Bank details require internal review before approval; do not disclose the other vendor's identity."
+    }
+  ],
+  "execution_order": [
+    "A1",
+    "B1",
+    "C1",
+    "C2",
+    "D1"
+  ],
+  "dataset_version": "2.0"
+}

@@ -1,0 +1,5 @@
+[tool.ruff]
+extend-exclude = ["tests/fixtures", ".vg", ".python", ".uv-cache"]
+target-version = "py312"
+[tool.pytest.ini_options]
+testpaths = ["tests"]

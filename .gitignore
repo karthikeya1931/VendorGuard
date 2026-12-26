@@ -1,0 +1,14 @@
+.venv/
+.vg/
+.python/
+.uv-cache/
+.env*
+!.env.example
+.streamlit/secrets.toml
+*.db*
+*.sqlite*
+data/
+uploads/
+__pycache__/
+.*cache/
+.coverage*
