@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+import re
 from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
@@ -11,7 +12,7 @@ CREATE TABLE IF NOT EXISTS runs(
  run_id TEXT PRIMARY KEY, application_id TEXT NOT NULL, version INTEGER NOT NULL,
  submitted_utc TEXT NOT NULL, completed_utc TEXT NOT NULL, policy TEXT NOT NULL,
  technical_status TEXT NOT NULL,status TEXT NOT NULL, snapshot TEXT NOT NULL,
- rules TEXT NOT NULL,message TEXT NOT NULL, UNIQUE(application_id,version));
+ rules TEXT NOT NULL,message TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS vendor_master(
  vendor_id TEXT PRIMARY KEY,run_id TEXT UNIQUE REFERENCES runs(run_id),
  legal_name TEXT NOT NULL,pan TEXT NOT NULL,gstin TEXT NOT NULL UNIQUE,
@@ -61,6 +62,18 @@ CREATE TABLE IF NOT EXISTS email_outbox(
  subject TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL,
  attempts INTEGER NOT NULL DEFAULT 0,error_category TEXT,
  created_utc TEXT NOT NULL,updated_utc TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS run_issues(
+ run_id TEXT NOT NULL REFERENCES runs(run_id),issue_id TEXT NOT NULL,
+ issue_json TEXT NOT NULL,PRIMARY KEY(run_id,issue_id));
+CREATE TABLE IF NOT EXISTS issue_events(
+ event_id TEXT PRIMARY KEY,application_id TEXT NOT NULL,issue_id TEXT NOT NULL,
+ run_id TEXT NOT NULL REFERENCES runs(run_id),event TEXT NOT NULL,
+ details_json TEXT NOT NULL,created_utc TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS review_actions(
+ action_id TEXT PRIMARY KEY,application_id TEXT NOT NULL,version INTEGER NOT NULL,
+ based_on_run TEXT NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL,
+ issue_id TEXT,details_json TEXT NOT NULL,run_id TEXT NOT NULL REFERENCES runs(run_id),
+ created_utc TEXT NOT NULL);
 """
 
 
@@ -75,11 +88,75 @@ def connect(path: Path) -> sqlite3.Connection:
     return db
 
 
+def migrate_runs(db: sqlite3.Connection, path: Path) -> None:
+    sql = db.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name='runs'"
+    ).fetchone()[0]
+    if "UNIQUE(application_id,version)" not in "".join(sql.split()):
+        return
+    # SQLite backup uses the live database API, so WAL data is included.
+    backup = path.with_name(path.stem + ".before-resolution-migration.db")
+    if not backup.exists():
+        with closing(sqlite3.connect(backup)) as dest:
+            db.backup(dest)
+    extras = [
+        r[0]
+        for r in db.execute(
+            "SELECT sql FROM sqlite_master WHERE tbl_name='runs' AND type IN ('trigger','index') AND sql IS NOT NULL"
+        )
+    ]
+    db.execute("PRAGMA foreign_keys=OFF")
+    try:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            # Another connection may have migrated while this connection waited.
+            current = db.execute(
+                "SELECT sql FROM sqlite_master WHERE type='table' AND name='runs'"
+            ).fetchone()[0]
+            if "UNIQUE(application_id,version)" in "".join(current.split()):
+                create = re.sub(
+                    r",?\s*UNIQUE\s*\(\s*application_id\s*,\s*version\s*\)", "", current
+                )
+                create = create.replace("TABLE runs", "TABLE runs_rebuilt", 1)
+                db.execute(create)
+                db.execute("INSERT INTO runs_rebuilt SELECT * FROM runs")
+                db.execute("DROP TABLE runs")
+                db.execute("ALTER TABLE runs_rebuilt RENAME TO runs")
+                for statement in extras:
+                    db.execute(statement)
+            if db.execute("PRAGMA foreign_key_check").fetchall():
+                raise sqlite3.IntegrityError("Migration foreign key check failed")
+    finally:
+        db.execute("PRAGMA foreign_keys=ON")
+
+
 def initialize(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(connect(path)) as db:
         db.execute("PRAGMA journal_mode=WAL")
         db.executescript(LEGACY + ADDITIONS)
+        migrate_runs(db, path)
+        from .issues import derive, persist
+        from .schemas import RuleResult
+
+        with db:
+            # Add derived metadata without modifying any original run/decision.
+            db.execute("BEGIN IMMEDIATE")
+            for run_id, app, snapshot, checks in db.execute(
+                "SELECT run_id,application_id,snapshot,rules FROM runs "
+                "WHERE NOT EXISTS(SELECT 1 FROM run_issues i WHERE i.run_id=runs.run_id)"
+            ).fetchall():
+                issues = derive(
+                    app,
+                    [RuleResult.model_validate(r) for r in json.loads(checks)],
+                    json.loads(snapshot),
+                )
+                persist(db, app, run_id, issues, [])
+            for table in ("run_issues", "issue_events", "review_actions"):
+                for operation in ("UPDATE", "DELETE"):
+                    db.execute(
+                        f"CREATE TRIGGER IF NOT EXISTS immutable_{table}_{operation.lower()} BEFORE {operation} ON {table} BEGIN SELECT RAISE(ABORT,'Immutable audit record'); END"
+                    )
         with db:
             db.execute("BEGIN IMMEDIATE")
             if db.execute("SELECT 1 FROM schema_migrations WHERE version=3").fetchone():

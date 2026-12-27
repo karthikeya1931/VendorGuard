@@ -60,7 +60,10 @@ before final submission, not classified as policy rejection.
 Choose the separate **Procurement dashboard** workspace and supply the configured
 internal access code. Counts use each application's latest version; run counts
 are separate. Latency, issue categories, extraction/cache/API attempts and known
-tokens come from SQLite. Missing usage remains unknown. No reviewer override.
+tokens come from SQLite. Missing usage remains unknown. The restricted review queue
+supports specific correction requests, scoped review-flag resolution, retain-pending
+and configured policy rejection. Mandatory tax/identity/document controls cannot be
+waived. See the [decision/action matrix and manual demo](docs/resolution_workflow.md).
 
 ## Verification
 

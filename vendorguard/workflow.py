@@ -9,7 +9,7 @@ from time import perf_counter
 from uuid import uuid4
 from collections.abc import Callable, Sequence
 from .parser import TYPES
-from .router import route
+from .router import route, configuration
 from .semantic import Settings, Client
 from .schemas import Form, Outcome, Document
 from .validators import (
@@ -26,7 +26,7 @@ from .database import initialize, connect, prior, now
 from .screening import screen
 from .communication import compose
 
-POLICY_VERSION = "decision-4.0"
+POLICY_VERSION = "decision-4.2"
 
 
 def existing_submission(
@@ -59,6 +59,9 @@ def run(
     parent_version: int | None = None,
     submission_id: str | None = None,
     portal_review: dict | None = None,
+    retry: bool = False,
+    review_action: dict | None = None,
+    resume_token: str | None = None,
 ) -> Outcome:
     """New submission or optimistic correction; explicit tokens guard retries.
 
@@ -91,6 +94,9 @@ def run(
             run_id,
             submitted,
             portal_review,
+            retry,
+            review_action,
+            resume_token,
         )
     except sqlite3.Error as exc:
         try:
@@ -126,6 +132,9 @@ def process(
     run_id,
     submitted,
     portal_review,
+    retry,
+    review_action,
+    resume_token,
 ):
     if token is not None and (not isinstance(token, str) or not 1 <= len(token) <= 128):
         raise ValueError(
@@ -141,11 +150,39 @@ def process(
         from .access import authorize
 
         authorize(path, target, portal_review.get("resume_token", ""))
+    from .issues import latest as current_application, enforce, derive, persist, summary
+
+    if review_action:
+        from .access import procurement
+
+        if not procurement(review_action.get("access_code", "")):
+            raise PermissionError("Procurement authorization required")
+    if retry and not target:
+        raise ValueError("Retry requires an existing application")
+    current = None
+    if target:
+        with closing(connect(path)) as db:
+            current = current_application(db, app)
+            protected = db.execute(
+                "SELECT 1 FROM application_access WHERE application_id=?", (app,)
+            ).fetchone()
+        if protected and not review_action:
+            from .access import authorize
+
+            authorize(
+                path,
+                app,
+                (portal_review or {}).get("resume_token") or resume_token or "",
+            )
     inherited = [None] * 3
     old_form = {}
     if target:
         old_form, inherited = prior(path, app, parent_version)
+    if retry and values is None:
+        old_form = current["snapshot"]["form"]
     raw = Form.model_validate(old_form if values is None else values).model_dump()
+    if raw.get("clarification") is None:
+        raw.pop("clarification", None)
     if raw.get("correspondence_address") is None:
         raw.pop("correspondence_address", None)
     preview = None
@@ -167,6 +204,8 @@ def process(
             [
                 target,
                 parent_version,
+                retry,
+                {k: v for k, v in (review_action or {}).items() if k != "access_code"},
                 raw,
                 (portal_review or {}).get("preview_token"),
                 bool((portal_review or {}).get("confirmed")),
@@ -188,6 +227,17 @@ def process(
         ).fetchone()
         if target and (not latest or latest[0] != parent_version):
             raise ValueError("Application changed; reload the latest version.")
+    if target:
+        if current["status"] != "PENDING":
+            raise ValueError(
+                "Application is closed; ordinary correction and retry are unavailable."
+            )
+        if review_action and (
+            raw != current["snapshot"]["form"] or actual != inherited
+        ):
+            raise ValueError("Reviewer actions cannot edit submitted information")
+        if not review_action:
+            enforce(current, raw, actual, inherited, retry)
     if portal_review is not None:
         from .portal import checked_preview
 
@@ -205,7 +255,7 @@ def process(
             raise ValueError(
                 "This review was already submitted; track the application for corrections."
             )
-    version = parent_version + 1 if target else 1
+    version = parent_version if retry else parent_version + 1 if target else 1
     f = {k: normalize(k, v) for k, v in raw.items()}
     checks = [intake(f)]
     event(f"Run {run_id} | application {app} | v{version} | Intake {checks[0].result}")
@@ -222,6 +272,23 @@ def process(
             )
         elif data is not None and len(data) > max_bytes:
             doc = Document(error="Missing or oversized PDF")
+        elif (
+            review_action is not None
+            and review_action.get("action") != "system_retry"
+            and current["snapshot"].get("extraction_config")
+            == configuration(settings, client)
+        ):
+            saved = current["snapshot"]["documents"][i]
+            doc = Document.model_validate(
+                {k: v for k, v in saved.items() if k not in {"duration_ms", "expected"}}
+            ).model_copy(
+                update={
+                    "llm_calls": 0,
+                    "tokens": None,
+                    "llm_ms": 0,
+                    "preview_reused": True,
+                }
+            )
         elif preview is not None:
             doc = Document.model_validate(
                 {
@@ -260,9 +327,17 @@ def process(
     origins, corrections = (
         provenance(raw, documents)
         if preview is not None
+        or (
+            retry
+            and current["snapshot"].get("confirmation", {}).get("mode")
+            == "document_first"
+        )
         else ({k: "vendor_declared" for k in raw}, {})
     )
-    if preview is not None:
+    if preview is not None or (
+        retry
+        and current["snapshot"].get("confirmation", {}).get("mode") == "document_first"
+    ):
         checks = adapt(checks, source_basis(raw, documents))
     checks.append(
         rule(
@@ -294,9 +369,50 @@ def process(
                 raise ValueError(
                     "Concurrent correction committed; reload latest version."
                 )
+        if target:
+            fresh = current_application(db, app)
+            if fresh["run_id"] != current["run_id"]:
+                raise ValueError("Application review changed; reload current state.")
+            if not review_action:
+                enforce(fresh, raw, actual, inherited, retry)
         checks.extend(screen(db, f, app, checks))
+        snapshot = {
+            "form": raw,
+            "normalized": f,
+            "documents": documents,
+            "normalized_documents": normalized,
+        }
+        from .reviewer import apply as apply_review
+
+        checks, requests, waiting, recorded_action = apply_review(
+            db, app, checks, snapshot, current, review_action
+        )
+        actionable = derive(app, checks, snapshot)
+        for issue in actionable:
+            if issue.rule_code in waiting and issue.human_review_required:
+                issue.resolution_status = "WAITING_VENDOR"
+        actionable.extend(requests)
+        checks = [
+            r.model_copy(
+                update={"issues": [i for i in actionable if i.rule_code == r.rule_id]}
+            )
+            for r in checks
+        ]
         event("Current vendor master and fictional policy screening complete")
         status = decide(checks)
+        if status == "APPROVED" and any(
+            i.blocking and i.resolution_status == "OPEN" for i in actionable
+        ):
+            status = "PENDING"
+        technical = (
+            "incomplete"
+            if any(
+                i.resolution_owner in {"SYSTEM", "SYSTEM_ADMINISTRATOR"}
+                and i.resolution_status == "OPEN"
+                for i in actionable
+            )
+            else "completed"
+        )
         previous = db.execute(
             """SELECT v.vendor_id FROM vendor_master v JOIN runs r ON r.run_id=v.run_id
                                  WHERE r.application_id=?""",
@@ -305,7 +421,9 @@ def process(
         vendor = (
             (previous[0] if previous else uuid4().hex) if status == "APPROVED" else None
         )
-        message, review, codes, actions = compose(status, checks, app, version, vendor)
+        message, review, codes, actions = compose(
+            status, checks, app, version, vendor, actionable
+        )
         snapshot = {
             "form": raw,
             "normalized": f,
@@ -318,7 +436,21 @@ def process(
                 "confirmed_utc": now() if preview is not None else None,
             },
             "preview_hash": None,
+            "extraction_config": configuration(settings, client),
+            "issues": [i.model_dump() for i in actionable],
+            "resolution_categories": summary(actionable, status)["categories"],
+            "operation": "review"
+            if review_action
+            else "retry"
+            if retry
+            else "correction"
+            if target
+            else "new",
         }
+        if retry:
+            snapshot["confirmation"] = current["snapshot"].get(
+                "confirmation", {"mode": "declared_form"}
+            )
         if preview is not None:
             from .access import digest as token_digest
 
@@ -333,6 +465,9 @@ def process(
             review_type=review,
             reason_codes=codes,
             vendor_id=vendor,
+            issues=actionable,
+            resolution_categories=summary(actionable, status)["categories"],
+            technical_status=technical,
         )
         if not target:
             db.execute(
@@ -348,25 +483,26 @@ def process(
                 submitted,
                 now(),
                 POLICY_VERSION,
-                "completed",
+                technical,
                 status,
                 json.dumps(snapshot),
                 json.dumps([r.model_dump() for r in checks]),
                 message,
             ),
         )
-        db.execute(
-            "INSERT INTO application_versions VALUES(?,?,?,?,?,?)",
-            (app, version, parent_version, run_id, json.dumps(raw), submitted),
-        )
-        for i, kind in enumerate(TYPES):
-            data = actual[i]
-            retain = data if data is not None and len(data) <= max_bytes else None
-            digest = hashlib.sha256(data).hexdigest() if data else ""
+        if not retry:
             db.execute(
-                "INSERT INTO version_documents VALUES(?,?,?,?,?,?)",
-                (app, version, kind, digest, retain, json.dumps(documents[i])),
+                "INSERT INTO application_versions VALUES(?,?,?,?,?,?)",
+                (app, version, parent_version, run_id, json.dumps(raw), submitted),
             )
+            for i, kind in enumerate(TYPES):
+                data = actual[i]
+                retain = data if data is not None and len(data) <= max_bytes else None
+                digest = hashlib.sha256(data).hexdigest() if data else ""
+                db.execute(
+                    "INSERT INTO version_documents VALUES(?,?,?,?,?,?)",
+                    (app, version, kind, digest, retain, json.dumps(documents[i])),
+                )
         db.execute(
             "INSERT INTO notifications VALUES(?,?,?,?,?,?,?,?,?,?)",
             (
@@ -382,6 +518,23 @@ def process(
                 now(),
             ),
         )
+        persist(db, app, run_id, actionable, current["issues"] if current else [])
+        if recorded_action:
+            db.execute(
+                "INSERT INTO review_actions VALUES(?,?,?,?,?,?,?,?,?,?)",
+                (
+                    recorded_action["action_id"],
+                    app,
+                    version,
+                    recorded_action["based_on_run"],
+                    recorded_action["actor"],
+                    recorded_action["action"],
+                    recorded_action["issue_id"],
+                    json.dumps(recorded_action),
+                    run_id,
+                    now(),
+                ),
+            )
         from .email_delivery import enqueue
 
         enqueue(db, run_id, raw["email"], app, version, status, message)

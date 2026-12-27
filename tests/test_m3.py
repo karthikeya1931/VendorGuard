@@ -299,18 +299,18 @@ def test_parent_conflict_and_replay(db):
     assert prior(db, c1.application_id, 1)[0] == CASES["C1"]["form_input"]
 
 
-def test_same_app_master_update(db):
+def test_approved_application_is_closed(db):
     a1 = submit()
-    updated = run(
-        None,
-        [None, None, None],
-        application_id=a1.application_id,
-        parent_version=1,
-        today=TODAY,
-    )
-    assert updated.status == "APPROVED" and updated.vendor_id == a1.vendor_id
+    with pytest.raises(ValueError, match="closed"):
+        run(
+            None,
+            [None, None, None],
+            application_id=a1.application_id,
+            parent_version=1,
+            today=TODAY,
+        )
     assert rows(db, "SELECT count(*) FROM vendor_master") == [(1,)]
-    assert rows(db, "SELECT count(*) FROM runs") == [(2,)]
+    assert rows(db, "SELECT count(*) FROM runs") == [(1,)]
 
 
 def test_decision_completeness():

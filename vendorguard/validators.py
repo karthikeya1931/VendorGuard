@@ -11,6 +11,7 @@ REQUIRED = set(Form.model_fields) - {
     "phone_number",
     "trade_name",
     "correspondence_address",
+    "clarification",
 }
 FORMATS = {
     "email": r"[^@\s.]+(?:\.[^@\s.]+)*@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}",
@@ -68,6 +69,9 @@ MANDATORY = (
         "CROSS_GST_PAN_NAME",
         "CROSS_GST_BANK_NAME",
         "VENDOR_CONFIRMATION",
+        "REVIEWER_ACTIONS",
+        "PROHIBITED_IDENTITY_REVIEW",
+        "REVIEWER_POLICY",
     }
     | set(FORMATS)
     | set(MATCHES)
@@ -287,7 +291,7 @@ def decide(checks: list[RuleResult]) -> str:
         MANDATORY
     )
     if any(
-        r.rule_id == "PROHIBITED_IDENTITY"
+        r.rule_id in {"PROHIBITED_IDENTITY", "REVIEWER_POLICY"}
         and r.severity == "blocking"
         and r.result == "FAIL"
         for r in checks

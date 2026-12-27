@@ -148,4 +148,24 @@ def screen(db, f: dict, app: str, checks: list[RuleResult]) -> list[RuleResult]:
             }
         )
     results.append(prohibited)
+    # A partial tax-identity relationship is investigation, never automatic rejection.
+    related = bool(
+        verified
+        and not match
+        and db.execute(
+            "SELECT 1 FROM prohibited_vendors WHERE pan=? OR gstin=? LIMIT 1",
+            (f["pan"], f["gstin"]),
+        ).fetchone()
+    )
+    results.append(
+        rule(
+            "PROHIBITED_IDENTITY_REVIEW",
+            "Policy",
+            not related,
+            "A partial fictional internal registry relationship requires identity investigation."
+            if related
+            else "No unresolved partial fictional registry relationship",
+            risk=related,
+        )
+    )
     return results

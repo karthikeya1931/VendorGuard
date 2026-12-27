@@ -143,7 +143,11 @@ def assist(
         and cfg.provider == "groq"
         and os.getenv("LLM_API_KEY")
     ):
-        doc.error += "; semantic extraction unavailable"
+        doc.error += (
+            "; semantic extraction unavailable"
+            if cfg.enabled
+            else "; semantic extraction unavailable (disabled)"
+        )
         return
     doc.provider, doc.model = cfg.provider, cfg.model
     excerpt = select_context(pages, missing, CONTEXT, cfg.chars)

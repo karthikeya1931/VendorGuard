@@ -11,7 +11,7 @@ from .parser import extract, LABELS, required, SCHEMAS, canonical
 from .schemas import Document
 from .semantic import Settings, Client, assist, PROMPT
 
-VERSION = "layout-2.1.schema-2"
+VERSION = "layout-4.3.schema-3"
 
 
 def configuration(cfg: Settings, client: Client | None = None) -> str:
@@ -54,6 +54,61 @@ def supported(doc: Document, kind: str) -> bool:
     return True
 
 
+def classified(doc: Document, kind: str) -> Document:
+    text = doc.error.lower()
+    if doc.fields.get("document_type") and doc.fields["document_type"] != kind:
+        doc.failure_type = "WRONG_TYPE"
+        doc.error = "Wrong document type for required upload slot"
+    elif not doc.error:
+        return doc
+    elif "(disabled)" in text:
+        doc.failure_type = "UNCERTAIN"
+    elif any(
+        x in text
+        for x in (
+            "http 400",
+            "http 401",
+            "http 403",
+            "http 404",
+            "http 422",
+            "unavailable",
+            "configuration",
+            "credentials",
+        )
+    ):
+        doc.failure_type = "CONFIGURATION"
+    elif any(
+        x in text
+        for x in (
+            "timeout",
+            "connection failure",
+            "http 429",
+            "http 408",
+            "http 500",
+            "http 502",
+            "http 503",
+            "http 504",
+            "call budget",
+        )
+    ):
+        doc.failure_type = "TRANSIENT"
+    elif any(x in text for x in ("encrypted", "damaged", "unreadable", "signature")):
+        doc.failure_type = "INVALID_FILE"
+    elif "page count" in text or "oversized" in text:
+        doc.failure_type = "LIMIT"
+    elif "scanned" in text or "empty" in text:
+        doc.failure_type = "SCANNED"
+    elif any(v == "conflicting candidates" for v in doc.ambiguity.values()):
+        doc.failure_type = "CONFLICT"
+    elif doc.ambiguity and all(
+        v == "explicitly absent" for v in doc.ambiguity.values()
+    ):
+        doc.failure_type = "MISSING_INFORMATION"
+    else:
+        doc.failure_type = "UNCERTAIN"
+    return doc
+
+
 def route(
     data: bytes,
     kind: str,
@@ -63,7 +118,10 @@ def route(
     budget: list[int],
 ) -> Document:
     if not data or len(data) > int(os.getenv("MAX_PDF_BYTES", "5242880")):
-        return Document(error="Missing or oversized PDF")
+        return Document(
+            error="Missing or oversized PDF",
+            failure_type="MISSING" if not data else "LIMIT",
+        )
     digest = hashlib.sha256(data).hexdigest()
     config = [
         VERSION,
@@ -102,7 +160,7 @@ def route(
     doc = extract(data, source=pages)
     doc.extractor_version = VERSION
     if doc.fields.get("document_type") != kind:
-        return doc
+        return classified(doc, kind)
     if doc.error:
         assist(doc, pages, cfg, client, budget)
     if supported(doc, kind):
@@ -113,4 +171,4 @@ def route(
             )
     elif not doc.error:
         doc.error = "Unsupported extraction evidence"
-    return doc
+    return classified(doc, kind)

@@ -1,5 +1,36 @@
 from typing import Literal
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
+from uuid import uuid4
+
+
+class Issue(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    issue_id: str = Field(default_factory=lambda: uuid4().hex)
+    rule_code: str
+    severity: str = "MEDIUM"
+    blocking: bool = True
+    resolution_owner: Literal[
+        "VENDOR", "PROCUREMENT_REVIEWER", "SYSTEM", "SYSTEM_ADMINISTRATOR", "NONE"
+    ]
+    action_type: Literal[
+        "UPLOAD_MISSING_DOCUMENT",
+        "REPLACE_DOCUMENT",
+        "EDIT_CONTACT_DETAILS",
+        "CONFIRM_EXTRACTED_DETAILS",
+        "REQUEST_CLARIFICATION",
+        "RETRY_PROCESSING",
+        "AWAIT_HUMAN_REVIEW",
+        "CONTACT_PROCUREMENT",
+        "NONE",
+    ]
+    affected_documents: list[str] = []
+    affected_fields: list[str] = []
+    reupload_allowed: bool = False
+    retry_allowed: bool = False
+    human_review_required: bool = False
+    vendor_message: str
+    internal_message: str = ""
+    resolution_status: Literal["OPEN", "WAITING_VENDOR", "RESOLVED"] = "OPEN"
 
 
 class Form(BaseModel):
@@ -22,6 +53,7 @@ class Form(BaseModel):
     email: str = ""
     phone_number: str | None = None
     correspondence_address: str | None = None
+    clarification: str | None = None
 
 
 class Document(BaseModel):
@@ -32,6 +64,7 @@ class Document(BaseModel):
     raw_values: dict[str, str] = {}
     quotes: dict[str, str] = {}
     error: str = ""
+    failure_type: str = ""
     method: Literal["deterministic", "failed", "llm-assisted"] = "failed"
     strategies: dict[str, str] = {}
     ambiguity: dict[str, str] = {}
@@ -54,7 +87,11 @@ class RuleResult(BaseModel, frozen=True):
     evidence: str
     explanation: str
     required_action: str
-    basis: Literal["independent", "same_document_source", "declaration"] = "independent"
+    basis: Literal[
+        "independent", "same_document_source", "declaration", "reviewer_resolution"
+    ] = "independent"
+
+    issues: list[Issue] = []
 
 
 class Outcome(BaseModel):
@@ -71,3 +108,7 @@ class Outcome(BaseModel):
     reason_codes: list[str] = []
     vendor_id: str | None = None
     replayed: bool = False
+
+    issues: list[Issue] = []
+    resolution_categories: list[str] = []
+    technical_status: str = "completed"

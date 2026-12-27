@@ -68,6 +68,10 @@ def result(outcome, token):
         else st.warning
     )
     display(outcome.status)
+    if outcome.technical_status == "incomplete":
+        st.warning(
+            "Verification temporarily incomplete — processing service action is required."
+        )
     st.subheader("Your application reference")
     st.code(outcome.application_id, language=None)
     st.caption(f"Version {outcome.version} · Verification {outcome.run_id}")
@@ -86,6 +90,7 @@ def result(outcome, token):
     if outcome.review_type:
         st.caption(outcome.review_type)
     st.markdown(outcome.message)
+    action_panel(outcome.issues, outcome.status)
     from .email_delivery import delivery
 
     try:
@@ -105,25 +110,78 @@ def result(outcome, token):
         st.info(
             "Email status is unavailable. Your committed application reference remains valid."
         )
-    st.dataframe(
-        masked([r.model_dump() for r in outcome.rules]),
-        hide_index=True,
-        width="stretch",
-    )
+    with st.expander("Detailed verification evidence"):
+        st.dataframe(
+            vendor_rules([r.model_dump() for r in outcome.rules]),
+            hide_index=True,
+            width="stretch",
+        )
+
+
+def vendor_rules(rules):
+    safe = []
+    for item in rules:
+        row = {k: v for k, v in item.items() if k != "issues"}
+        if any(
+            i.get("resolution_owner") == "SYSTEM_ADMINISTRATOR"
+            for i in item.get("issues", [])
+        ):
+            row["explanation"] = (
+                "Processing service temporarily unavailable; administrator action is required."
+            )
+            row["evidence"] = ""
+        safe.append(row)
+    return masked(safe)
+
+
+def action_panel(issues, status):
+    from .schemas import Issue
+    from .issues import summary
+
+    items = [i if isinstance(i, Issue) else Issue.model_validate(i) for i in issues]
+    if status == "APPROVED":
+        st.success(
+            "No further action is required. This application is closed to ordinary resubmission."
+        )
+        return
+    if status == "REJECTED":
+        st.info(
+            "This application is closed. Contact procurement for the permitted policy explanation; ordinary correction and retry are unavailable."
+        )
+        return
+    plan = summary(items, status)
+    shown = set()
+    for item in items:
+        if item.resolution_status != "OPEN" or item.vendor_message in shown:
+            continue
+        shown.add(item.vendor_message)
+        st.write(item.vendor_message)
+        if item.resolution_owner == "VENDOR" and item.affected_documents:
+            st.caption(
+                "Requested documents: "
+                + ", ".join(d.replace("_", " ") for d in item.affected_documents)
+            )
+        if item.resolution_owner == "VENDOR" and item.affected_fields:
+            st.caption("Requested fields: " + ", ".join(item.affected_fields))
+    if plan["human_review"] and not plan["documents"] and not plan["fields"]:
+        st.info(
+            "Under procurement review. No document upload or detail correction is currently requested."
+        )
 
 
 def history_view(package):
     latest = package["latest"]
     st.subheader("Current status: " + latest["status"])
-    st.code(latest["run_id"], language=None)
+    st.code(package["application_id"], language=None)
     st.caption(f"Version {latest['version']} · UTC {latest['submitted_utc']}")
     st.markdown(latest["message"])
-    with st.expander("Unresolved controls", expanded=latest["status"] == "PENDING"):
+    action_panel(latest["issues"], latest["status"])
+    with st.expander("Detailed unresolved controls", expanded=False):
         issues = [
             r for r in latest["rules"] if r["result"] not in {"PASS", "NOT_APPLICABLE"}
         ]
         if issues:
-            st.dataframe(masked(issues), hide_index=True, width="stretch")
+            st.dataframe(vendor_rules(issues), hide_index=True, width="stretch")
         else:
             st.caption("No unresolved controls in this version.")
     st.subheader("Notification inbox")
@@ -137,7 +195,7 @@ def history_view(package):
             st.markdown(notice["message"])
             st.caption(f"{notice['channel']} · {notice['delivery_state']}")
             record = next(
-                (r for r in package["history"] if r["version"] == notice["version"]),
+                (r for r in package["history"] if r["run_id"] == notice["run_id"]),
                 None,
             )
             if record:
@@ -152,7 +210,9 @@ def history_view(package):
     for record in reversed(package["history"]):
         with st.expander(f"Version {record['version']} — {record['status']}"):
             st.caption("Decision policy: " + record["policy"])
-            st.dataframe(masked(record["rules"]), hide_index=True, width="stretch")
+            st.dataframe(
+                vendor_rules(record["rules"]), hide_index=True, width="stretch"
+            )
             snapshot = record["snapshot"]
             st.json(
                 masked(
@@ -211,21 +271,38 @@ def tracking():
     if (
         last
         and last[0].application_id == authorized[0]
-        and last[0].version == package["latest"]["version"]
+        and last[0].run_id == package["latest"]["run_id"]
         and package["latest"]["status"] != "PENDING"
     ):
         result(last[0], last[1])
-    if package["latest"]["status"] == "PENDING":
+    plan = package["latest"]["actions"]
+    if package["latest"]["status"] == "PENDING" and plan["retry_allowed"]:
+        retry_key = "retry:" + package["latest"]["run_id"]
+        if st.button("Retry Verification"):
+            try:
+                outcome = portal.retry_verification(
+                    *authorized, submission_id=retry_key, emit=st.write
+                )
+                st.session_state["last_vendor_result"] = (outcome, authorized[1])
+                st.rerun()
+            except ERRORS:
+                st.error(
+                    "Retry could not commit. Existing information is retained; try again safely."
+                )
+    if package["latest"]["status"] == "PENDING" and (
+        plan["documents"] or plan["fields"]
+    ):
         if st.button("Prepare a corrected submission"):
             st.session_state.pop("active_draft", None)
             st.session_state["correction"] = authorized
-            for key in CONTACT:
+            for key in (*CONTACT, "clarification"):
                 st.session_state["contact_" + key] = (
                     package["latest"]["snapshot"]["form"].get(key) or ""
                 )
             st.session_state["upload_generation"] = uuid4().hex
         if st.session_state.get("correction") == authorized:
             return authorized
+
     return None
 
 
@@ -236,6 +313,8 @@ def intake(target=None):
             "Only replace documents that need correction. Unchanged PDFs will be retained."
         )
     contact = {}
+    plan = portal.retrieve(*target)["latest"]["actions"] if target else None
+    old = portal.retrieve(*target)["latest"]["snapshot"]["form"] if target else {}
     frozen = bool(st.session_state.get("active_draft", {}).get("outcome"))
     sample = None
     if not target and os.getenv("DEMO_MODE", "true").lower() == "true":
@@ -272,36 +351,47 @@ def intake(target=None):
             st.session_state.get("active_draft", {}).get("form", {}).get(key) or "",
         )
         contact[key] = cols[i % 2].text_input(
-            LABELS[key], key="contact_" + key, max_chars=500, disabled=frozen
+            LABELS[key],
+            key="contact_" + key,
+            max_chars=500,
+            disabled=frozen
+            or bool(target and old.get(key) and key not in plan["fields"]),
+        )
+    if target and "clarification" in plan["fields"]:
+        contact["clarification"] = st.text_input(
+            "Requested clarification", key="contact_clarification", max_chars=2000
         )
     _, issues = validate(contact)
     for key in ("email", "phone_number"):
         if contact[key] and key in issues:
             st.error(LABELS[key] + ": " + issues[key])
     generation = st.session_state.setdefault("upload_generation", uuid4().hex)
-    files = []
+    files = [None] * 3
     if sample is not None:
         try:
             files = samples.documents(sample)
         except (ValueError, OSError):
             st.error("Sample PDFs are unavailable. Use your own synthetic uploads.")
-            files = [None] * 3
-    for col, kind, title in (
-        []
-        if sample is not None
-        else zip(
-            st.columns(3),
-            TYPES,
-            ("GST certificate", "Company PAN", "Bank verification"),
-        )
-    ):
-        upload = col.file_uploader(
-            title + (" — replacement if needed" if target else ""),
-            type=["pdf"],
-            key="upload_" + kind + "_" + generation,
-            disabled=frozen,
-        )
-        files.append(upload.getvalue() if upload else None)
+    else:
+        visible = [
+            (i, k, t)
+            for i, (k, t) in enumerate(
+                zip(TYPES, ("GST certificate", "Company PAN", "Bank verification"))
+            )
+            if not target or k in plan["documents"]
+        ]
+        for col, (i, kind, title) in zip(st.columns(max(1, len(visible))), visible):
+            upload = col.file_uploader(
+                title + (" — requested replacement" if target else ""),
+                type=["pdf"],
+                key="upload_" + kind + "_" + generation,
+                disabled=frozen,
+            )
+            files[i] = upload.getvalue() if upload else None
+        if target and not visible:
+            st.caption(
+                "No document upload is requested. Correct only the indicated details."
+            )
     draft = st.session_state.get("active_draft")
     if (
         draft
@@ -346,7 +436,7 @@ def intake(target=None):
     return contact
 
 
-def review_view(contact):
+def review_view(contact, body=None):
     draft = st.session_state.get("active_draft")
     if not draft:
         return
@@ -357,12 +447,18 @@ def review_view(contact):
     frozen = draft.get("outcome") is not None
     values = dict(draft["form"])
     values.update(contact)
-    identity = [k for k in Form.model_fields if k not in CONTACT]
+    identity = [
+        k for k in Form.model_fields if k not in CONTACT and k != "clarification"
+    ]
     with st.expander("Review or correct extracted fields", expanded=True):
         cols = st.columns(2)
         for i, key in enumerate(identity):
             widget = "review_" + draft["preview_token"] + "_" + key
             initial = values.get(key) or ""
+            read_only = frozen or (
+                draft["application_id"] is not None
+                and key not in (draft.get("allowed_fields") or [])
+            )
             if key == "entity_type":
                 options = ["", *COMPANY_TYPES]
                 values[key] = cols[i % 2].selectbox(
@@ -370,7 +466,7 @@ def review_view(contact):
                     options,
                     index=options.index(initial) if initial in options else 0,
                     key=widget,
-                    disabled=frozen,
+                    disabled=read_only,
                     format_func=lambda x: x or "Unable to determine — needs correction",
                 )
             else:
@@ -379,7 +475,7 @@ def review_view(contact):
                     value=initial,
                     key=widget,
                     max_chars=500,
-                    disabled=frozen,
+                    disabled=read_only,
                     type="password" if key == "account_number" else "default",
                 )
     origins, corrections = provenance(values, draft["documents"])
@@ -457,12 +553,17 @@ def review_view(contact):
                         state="complete",
                     )
                     draft["outcome"] = outcome
+                    st.session_state["active_draft"] = draft
                     st.session_state["last_vendor_result"] = (
                         outcome,
                         draft["resume_token"],
                     )
                     if draft["application_id"]:
-                        st.rerun()
+                        st.session_state.pop("correction", None)
+                        st.session_state.pop("active_draft", None)
+                    if body is not None:
+                        body.empty()
+                    st.rerun()
     if draft.get("outcome"):
         result(draft["outcome"], draft["resume_token"])
 
@@ -482,13 +583,150 @@ def vendor():
         if st.button("Start another application"):
             st.session_state.pop("active_draft", None)
             st.session_state["upload_generation"] = uuid4().hex
-        contact = intake()
-        review_view(contact)
+        completed = st.session_state.get("active_draft", {}).get("outcome")
+        if completed:
+            result(completed, st.session_state["active_draft"]["resume_token"])
+
+            def track_own():
+                st.session_state["authorized_application"] = (
+                    completed.application_id,
+                    st.session_state["active_draft"]["resume_token"],
+                )
+                st.session_state["journey"] = "Track or correct existing application"
+
+            st.button("Track this application", on_click=track_own)
+        else:
+            body = st.empty()
+            with body.container():
+                contact = intake()
+                review_view(contact, body)
     else:
         target = tracking()
         if target:
-            contact = intake(target)
-            review_view(contact)
+            body = st.empty()
+            with body.container():
+                contact = intake(target)
+                review_view(contact, body)
+
+
+def review_queue(data, code):
+    from . import reviewer
+
+    st.subheader("Procurement review queue")
+    queue = data["review_queue"]
+    if not queue:
+        st.info("No unresolved human-review cases.")
+    else:
+        selected = st.selectbox(
+            "Review application", [a["application_id"] for a in queue]
+        )
+        current = reviewer.inspect(selected, code)
+        st.write(
+            {
+                "Application": selected,
+                "Version": current["version"],
+                "Status": current["status"],
+            }
+        )
+        with st.expander("Current source evidence and master conflicts"):
+            st.json(masked(current["snapshot"]))
+            st.dataframe(masked(current["master_conflicts"]), hide_index=True)
+            st.dataframe(masked(current["registry_relationships"]), hide_index=True)
+            st.dataframe(
+                masked([r.model_dump() for r in current["rules"]]), hide_index=True
+            )
+            st.write(current["communications"])
+        issues = [
+            i
+            for i in current["issues"]
+            if i.resolution_status == "OPEN" and i.human_review_required
+        ]
+        if not issues:
+            st.info("This review changed in another session. Reload the dashboard.")
+            return
+        chosen = st.selectbox(
+            "Review concern",
+            range(len(issues)),
+            format_func=lambda n: issues[n].vendor_message,
+        )
+        with st.form("procurement_action"):
+            actor = st.text_input("Reviewer identity")
+            action = st.selectbox(
+                "Review action",
+                ["retain_pending", "request_correction", "resolve", "reject"],
+            )
+            reason = st.text_area("Reason and justification")
+            evidence = st.text_area("Supporting evidence / investigation reference")
+            target = st.selectbox(
+                "Requested document or field", ["", *TYPES, *CONTACT, "clarification"]
+            )
+            instructions = st.text_area(
+                "Specific vendor-facing correction instructions"
+            )
+            policy = st.selectbox(
+                "Blocking policy (rejection only)", ["", *reviewer.POLICIES]
+            )
+            commit = st.form_submit_button("Record reviewer action")
+        if commit:
+            try:
+                outcome = reviewer.execute(
+                    selected,
+                    code,
+                    actor=actor,
+                    action=action,
+                    issue_id=issues[chosen].issue_id,
+                    reason=reason,
+                    evidence=evidence,
+                    based_on_run=current["run_id"],
+                    document=target if target in TYPES else "",
+                    field=target if target and target not in TYPES else "",
+                    instructions=instructions,
+                    policy_code=policy,
+                )
+                st.session_state["review_feedback"] = (
+                    "Review committed: " + outcome.status
+                )
+                st.rerun()
+            except ERRORS as exc:
+                st.error(
+                    str(exc)
+                    if isinstance(exc, (ValueError, PermissionError))
+                    else "Review could not commit. Reload and retry safely."
+                )
+    if st.session_state.get("review_feedback"):
+        st.success(st.session_state["review_feedback"])
+    with st.expander("Reviewer action audit"):
+        st.json(masked(data["review_history"]))
+    st.subheader("Processing-service queue")
+    for item in data["service_queue"]:
+        app = item["application_id"]
+        current = reviewer.inspect(app, code)
+        st.write(app + " — processing temporarily incomplete")
+        diagnostic = next(
+            i
+            for i in current["issues"]
+            if i.resolution_status == "OPEN"
+            and i.resolution_owner in {"SYSTEM", "SYSTEM_ADMINISTRATOR"}
+        )
+        st.caption(diagnostic.internal_message or diagnostic.vendor_message)
+        if st.button(
+            "Retry after service/configuration recovery", key="admin_retry_" + app
+        ):
+            try:
+                reviewer.execute(
+                    app,
+                    code,
+                    actor="Configured demo administrator",
+                    action="system_retry",
+                    issue_id=diagnostic.issue_id,
+                    reason="Service/configuration recovery retry requested",
+                    based_on_run=current["run_id"],
+                )
+                st.rerun()
+            except ERRORS:
+                st.error(
+                    "Processing retry could not commit. Retained evidence remains available."
+                )
 
 
 def internal():
@@ -506,6 +744,7 @@ def internal():
     except ERRORS:
         st.error("Could not read dashboard data.")
         return
+    review_queue(data, code)
     cols = st.columns(4)
     cols[0].metric("Unique applications", data["total"])
     for col, status in zip(cols[1:], ("APPROVED", "PENDING", "REJECTED")):

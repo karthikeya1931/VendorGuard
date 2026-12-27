@@ -255,6 +255,17 @@ def parse(pages: list[str], digest: str) -> Document:
             ):
                 doc.ambiguity[key] = "ambiguous context"
                 continue
+        if key in required(kind):
+            absent = [
+                e[0].strip().casefold()
+                in {"not provided", "not supplied", "not available", "not stated"}
+                for e in entries
+            ]
+            if any(absent):
+                doc.ambiguity[key] = (
+                    "explicitly absent" if all(absent) else "conflicting candidates"
+                )
+                continue
         try:
             values = [canonical(key, e[0]) for e in entries]
         except ValueError:

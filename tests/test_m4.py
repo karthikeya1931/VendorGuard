@@ -362,7 +362,8 @@ def check_ui_repeat(db, monkeypatch):
     ui_extract(app)
     ui_confirm(app)
     assert app.success
-    button(app, "Confirm and verify").click().run()
+    assert not any(b.label == "Confirm and verify" for b in app.button)
+    button(app, "Track this application").click().run()
     assert not app.exception and rows(db, "SELECT count(*) FROM runs") == [(1,)]
 
 

@@ -29,7 +29,7 @@ def dashboard(code: str) -> dict:
             "SELECT application_id,latest_version,status,created_utc FROM applications ORDER BY created_utc DESC"
         ).fetchall()
         records = db.execute(
-            "SELECT run_id,application_id,version,status,submitted_utc,completed_utc,snapshot,rules,message,policy FROM runs ORDER BY submitted_utc DESC"
+            "SELECT run_id,application_id,version,status,submitted_utc,completed_utc,snapshot,rules,message,policy FROM runs ORDER BY rowid DESC"
         ).fetchall()
         previews = [
             json.loads(r[0])
@@ -75,7 +75,22 @@ def dashboard(code: str) -> dict:
         histories.append(run)
     for preview in previews:
         docs.extend(preview["documents"])
-    latest = {(r["application_id"], r["version"]): r for r in histories}
+    latest = {}
+    for record in histories:
+        latest.setdefault((record["application_id"], record["version"]), record)
+    from .issues import latest as current_application, summary
+
+    current = {}
+    review_history = []
+    with closing(connect(path)) as db:
+        for app in apps:
+            current[app[0]] = current_application(db, app[0])
+        review_history = [
+            json.loads(r[0])
+            for r in db.execute(
+                "SELECT details_json FROM review_actions ORDER BY rowid DESC"
+            )
+        ]
     counts = Counter(a[2] for a in apps)
     failures = Counter()
     summaries = []
@@ -86,7 +101,8 @@ def dashboard(code: str) -> dict:
             for r in run.get("rules", [])
             if r["result"] not in {"PASS", "NOT_APPLICABLE"}
         ]
-        risk = any(r["severity"] == "high-risk" for r in issues)
+        plan = summary(current[app]["issues"], status)
+        risk = plan["human_review"]
         failures.update(r["rule_id"] for r in issues)
         summaries.append(
             {
@@ -104,6 +120,10 @@ def dashboard(code: str) -> dict:
                 if status == "PENDING"
                 else "",
                 "created_utc": stamp,
+                "resolution_categories": plan["categories"],
+                "review_required": plan["human_review"],
+                "run_id": current[app]["run_id"],
+                "technical_status": current[app]["technical_status"],
             }
         )
     times = [r["duration_ms"] for r in histories if r["duration_ms"] is not None]
@@ -119,7 +139,11 @@ def dashboard(code: str) -> dict:
         "run_count": len(histories),
         "approval_rate": counts["APPROVED"] / len(apps) if apps else None,
         "pending_corrections": sum(
-            s["review_type"] == "VENDOR_CORRECTION" for s in summaries
+            any(
+                c in s["resolution_categories"]
+                for c in ("AWAITING_VENDOR_DOCUMENTS", "AWAITING_VENDOR_DETAILS")
+            )
+            for s in summaries
         ),
         "high_risk": sum(
             s["review_type"] == "HIGH_RISK_MANUAL_REVIEW" for s in summaries
@@ -139,4 +163,14 @@ def dashboard(code: str) -> dict:
         "extraction_events": len(docs),
         "preview_count": len(previews),
         "technical_failures": technical,
+        "review_queue": [
+            s for s in summaries if s["status"] == "PENDING" and s["review_required"]
+        ],
+        "service_queue": [
+            s
+            for s in summaries
+            if s["status"] == "PENDING"
+            and "AWAITING_SYSTEM_RETRY" in s["resolution_categories"]
+        ],
+        "review_history": review_history,
     }

@@ -38,6 +38,8 @@ def prepare(
     path = db_path()
     initialize(path)
     inherited = [None] * 3
+    current = None
+    old_form = {}
     parent = None
     if application_id:
         access.authorize(path, application_id, resume_token or "")
@@ -46,7 +48,26 @@ def prepare(
                 "SELECT latest_version FROM applications WHERE application_id=?",
                 (application_id,),
             ).fetchone()[0]
-        _, inherited = prior(path, application_id, parent)
+        from .issues import latest, summary
+
+        with closing(connect(path)) as db:
+            current = latest(db, application_id)
+        if current["status"] != "PENDING":
+            raise ValueError(
+                "Application is closed; ordinary correction is unavailable"
+            )
+        plan = summary(current["issues"])
+        if not plan["documents"] and not plan["fields"]:
+            raise ValueError("No vendor correction is requested")
+        old_form, inherited = prior(path, application_id, parent)
+        old_form = current["snapshot"]["form"]
+        for i, kind in enumerate(TYPES):
+            if (
+                files[i] is not None
+                and files[i] != inherited[i]
+                and kind not in plan["documents"]
+            ):
+                raise ValueError("Replacement is not requested for " + kind)
     actual = [inherited[i] if data is None else data for i, data in enumerate(files)]
     settings = Settings()
     budget = [min(6, max(0, int(os.getenv("LLM_MAX_CALLS", "3"))))]
@@ -64,6 +85,18 @@ def prepare(
             + (doc.error or "extracted")
         )
     values, origins = prefill(documents)
+    if current:
+        from .issues import DOC_FIELDS
+
+        retained = dict(old_form)
+        for i, kind in enumerate(TYPES):
+            if files[i] is not None and files[i] != inherited[i]:
+                for field in DOC_FIELDS[kind]:
+                    if field in values:
+                        retained[field] = values[field]
+        values = retained
+    if "clarification" in contact:
+        values["clarification"] = str(contact["clarification"]).strip()
     form = Form.model_validate(values | clean).model_dump()
     preview_token = access.new_token()
     details = {
@@ -77,6 +110,13 @@ def prepare(
             hashlib.sha256(p).hexdigest() if p is not None else None for p in actual
         ],
         "extraction_config": configuration(settings, client),
+        "based_on_run": current["run_id"] if current else None,
+        "allowed_fields": sorted(
+            set(plan["fields"])
+            | set().union(*(DOC_FIELDS[k] for k in plan["documents"]))
+        )
+        if current
+        else None,
     }
     with closing(connect(path)) as db, db:
         db.execute(
@@ -124,6 +164,13 @@ def checked_preview(
         or details["hashes"] != hashes
     ):
         raise ValueError("Documents or application changed; extract and review again.")
+    if app and details.get("based_on_run"):
+        from .issues import latest
+
+        with closing(connect(path)) as db:
+            current = latest(db, app)
+        if current["run_id"] != details["based_on_run"]:
+            raise ValueError("Application review changed; reload and review again.")
     if details["extraction_config"] != configuration(Settings(), client):
         raise ValueError("Extraction settings changed; extract and review again.")
     return details | {"linked_run": row[1]}
@@ -152,11 +199,11 @@ def retrieve(application_id: str, resume_token: str) -> dict:
     access.authorize(path, application_id, resume_token)
     with closing(connect(path)) as db:
         runs = db.execute(
-            "SELECT run_id,version,status,submitted_utc,policy,snapshot,rules,message FROM runs WHERE application_id=? ORDER BY version",
+            "SELECT run_id,version,status,submitted_utc,policy,snapshot,rules,message,technical_status FROM runs WHERE application_id=? ORDER BY rowid",
             (application_id,),
         ).fetchall()
         notices = db.execute(
-            "SELECT version,message,channel,delivery_state,created_utc FROM notifications WHERE application_id=? ORDER BY version",
+            "SELECT version,message,channel,delivery_state,created_utc,run_id FROM notifications WHERE application_id=? ORDER BY rowid",
             (application_id,),
         ).fetchall()
     history = [
@@ -171,6 +218,7 @@ def retrieve(application_id: str, resume_token: str) -> dict:
                     "snapshot",
                     "rules",
                     "message",
+                    "technical_status",
                 ),
                 row,
             )
@@ -180,16 +228,71 @@ def retrieve(application_id: str, resume_token: str) -> dict:
     for record in history:
         record["snapshot"] = json.loads(record["snapshot"])
         record["rules"] = json.loads(record["rules"])
+        from .issues import derive, summary
+        from .schemas import RuleResult, Issue
+
+        with closing(connect(path)) as db:
+            stored = db.execute(
+                "SELECT issue_json FROM run_issues WHERE run_id=?", (record["run_id"],)
+            ).fetchall()
+        issues = (
+            [Issue.model_validate_json(r[0]) for r in stored]
+            if stored
+            else derive(
+                application_id,
+                [RuleResult.model_validate(r) for r in record["rules"]],
+                record["snapshot"],
+            )
+        )
+        record["issues"] = [i.model_dump() for i in issues]
+        record["actions"] = summary(issues, record["status"])
     return {
+        "application_id": application_id,
         "history": history,
         "latest": history[-1],
         "notifications": [
             dict(
                 zip(
-                    ("version", "message", "channel", "delivery_state", "created_utc"),
+                    (
+                        "version",
+                        "message",
+                        "channel",
+                        "delivery_state",
+                        "created_utc",
+                        "run_id",
+                    ),
                     row,
                 )
             )
             for row in notices
         ],
     }
+
+
+def retry_verification(
+    application_id: str,
+    resume_token: str,
+    *,
+    submission_id: str,
+    client=None,
+    emit=lambda _: None,
+):
+    path = db_path()
+    access.authorize(path, application_id, resume_token)
+    from .issues import latest
+
+    with closing(connect(path)) as db:
+        current = latest(db, application_id)
+    from .workflow import run
+
+    return run(
+        None,
+        [None] * 3,
+        emit,
+        application_id=application_id,
+        parent_version=current["version"],
+        submission_id=submission_id,
+        resume_token=resume_token,
+        retry=True,
+        client=client,
+    )
