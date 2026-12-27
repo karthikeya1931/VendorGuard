@@ -3,7 +3,8 @@
 Local synthetic vendor onboarding: document extraction, evidence-backed rules,
 versioned SQLite audit, vendor tracking and a gated procurement dashboard.
 **M4 implemented.** No real KYC, bank ownership, sanctions or document-authenticity
-claim. No OCR, production authentication, public hosting or email delivery.
+claim. No OCR, production authentication or public hosting. Optional SMTP
+application emails require local configuration; see [email setup](docs/email.md).
 
 ## Run in this Windows workspace
 

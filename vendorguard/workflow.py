@@ -77,7 +77,7 @@ def run(
         emit(f"{(perf_counter() - start) * 1000:.1f} ms | {label}")
 
     try:
-        return process(
+        outcome = process(
             values,
             files,
             event,
@@ -102,6 +102,14 @@ def run(
         except sqlite3.Error:
             pass
         raise
+    # Email failure must never change or roll back an already committed decision.
+    try:
+        from .email_delivery import dispatch
+
+        dispatch(path, outcome.run_id, (portal_review or {}).get("resume_token"))
+    except (sqlite3.Error, OSError, ValueError, PermissionError):
+        pass
+    return outcome
 
 
 def process(
@@ -374,6 +382,9 @@ def process(
                 now(),
             ),
         )
+        from .email_delivery import enqueue
+
+        enqueue(db, run_id, raw["email"], app, version, status, message)
         if preview is not None:
             if not target:
                 db.execute(

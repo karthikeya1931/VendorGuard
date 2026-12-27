@@ -86,6 +86,25 @@ def result(outcome, token):
     if outcome.review_type:
         st.caption(outcome.review_type)
     st.markdown(outcome.message)
+    from .email_delivery import delivery
+
+    try:
+        mail = delivery(portal.db_path(), outcome.run_id)
+        labels = {
+            "accepted": "Your application email was accepted by the mail server. Inbox delivery is not yet confirmed.",
+            "not_configured": "Email is not configured yet. Save the reference and private token shown above.",
+            "demo_address": "The sample email address cannot receive mail. Use an address you control for a real email test.",
+            "failed": "Email could not be sent. Your application result is saved; keep its reference and token.",
+            "unknown": "Email delivery is uncertain. No automatic resend will occur.",
+            "sending": "Email delivery is in progress or its outcome is uncertain. No automatic resend will occur.",
+            "pending": "Application email is queued.",
+            "not_requested": "No email was requested for this older submission.",
+        }
+        st.info(labels.get(mail["status"], "Email status unavailable."))
+    except sqlite3.Error:
+        st.info(
+            "Email status is unavailable. Your committed application reference remains valid."
+        )
     st.dataframe(
         masked([r.model_dump() for r in outcome.rules]),
         hide_index=True,
@@ -108,13 +127,27 @@ def history_view(package):
         else:
             st.caption("No unresolved controls in this version.")
     st.subheader("Notification inbox")
-    st.caption("In-app messages only. No email delivery is claimed.")
+    st.caption(
+        "Saved in-app messages. Email acceptance is shown separately; it does not guarantee inbox delivery."
+    )
     if not package["notifications"]:
         st.info("No persisted messages for this legacy application.")
     for notice in reversed(package["notifications"]):
         with st.expander(f"Version {notice['version']} · {notice['created_utc']} UTC"):
             st.markdown(notice["message"])
             st.caption(f"{notice['channel']} · {notice['delivery_state']}")
+            record = next(
+                (r for r in package["history"] if r["version"] == notice["version"]),
+                None,
+            )
+            if record:
+                from .email_delivery import delivery
+
+                try:
+                    mail = delivery(portal.db_path(), record["run_id"])
+                    st.caption("Email: " + mail["status"].replace("_", " "))
+                except sqlite3.Error:
+                    st.caption("Email status unavailable")
     st.subheader("Version history")
     for record in reversed(package["history"]):
         with st.expander(f"Version {record['version']} — {record['status']}"):
