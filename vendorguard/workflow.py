@@ -7,7 +7,9 @@ from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 from collections.abc import Callable, Sequence
-from .parser import TYPES, extract
+from .parser import TYPES
+from .router import route
+from .semantic import Settings, Client
 from .schemas import Form, Outcome
 from .validators import (
     normalize,
@@ -37,6 +39,8 @@ def run(
     files: Sequence[bytes],
     emit: Callable[[str], None] = lambda _: None,
     today: date | None = None,
+    *,
+    client: Client | None = None,
 ) -> Outcome:
     start = perf_counter()
     submitted = datetime.now(UTC)
@@ -53,9 +57,13 @@ def run(
     normalized = []
     path = Path(os.getenv("DB_PATH", "data/vendor.db"))
     path.parent.mkdir(parents=True, exist_ok=True)
+    settings = Settings()
+    budget = [min(6, max(0, int(os.getenv("LLM_MAX_CALLS", "3"))))]
     for i, kind in enumerate(TYPES):
         before = perf_counter()
-        doc = extract(files[i] if i < len(files) else b"")
+        doc = route(
+            files[i] if i < len(files) else b"", kind, path, settings, client, budget
+        )
         elapsed = (perf_counter() - before) * 1000
         check = document_rule(kind, doc)
         checks.append(check)
@@ -66,7 +74,7 @@ def run(
             else {}
         )
         event(
-            f"{kind} · safety and extraction · {doc.method} · {check.result} · {elapsed:.1f} ms"
+            f"{kind} · {doc.method} · cache {'hit' if doc.cache_hit else 'miss'} · LLM calls {doc.llm_calls} · {check.result} · {elapsed:.1f} ms"
         )
     checks.extend(structure(f, normalized, today or submitted.date()))
     event("Structural checks complete")

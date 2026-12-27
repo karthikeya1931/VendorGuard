@@ -31,7 +31,17 @@ class Document(BaseModel):
     raw_values: dict[str, str] = {}
     quotes: dict[str, str] = {}
     error: str = ""
-    method: Literal["deterministic", "failed"] = "failed"
+    method: Literal["deterministic", "failed", "llm-assisted"] = "failed"
+    strategies: dict[str, str] = {}
+    ambiguity: dict[str, str] = {}
+    candidate_counts: dict[str, int] = {}
+    cache_hit: bool = False
+    llm_calls: int = 0
+    llm_ms: float = 0
+    tokens: dict[str, int] | None = None
+    provider: str = ""
+    model: str = ""
+    extractor_version: str = ""
 
 
 class RuleResult(BaseModel, frozen=True):

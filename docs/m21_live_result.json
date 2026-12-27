@@ -1,0 +1,30 @@
+{
+  "status": "APPROVED",
+  "master_count": 1,
+  "workflow_ms": 2826.326499998686,
+  "llm_ms": 2721.752999999808,
+  "attempts": 1,
+  "tokens": {
+    "prompt_tokens": 623,
+    "completion_tokens": 1368
+  },
+  "error": "",
+  "fields": {
+    "document_type": "bank_verification",
+    "account_holder_name": "BRAMBLEARC DEMO MOTORS PVT LTD",
+    "bank_name": "VendorGuard Demo Bank",
+    "branch_name": "Secunderabad Demo Branch",
+    "account_number": "000000000202",
+    "ifsc": "TEST0000202",
+    "account_type": "current",
+    "micr": null,
+    "pan": null,
+    "certification_date": "2026-12-01"
+  },
+  "warm_cache_hit": true,
+  "warm_calls": 0,
+  "field_and_deterministic_checks": "passed",
+  "replay_status": "PENDING",
+  "configuration_invalidated": true,
+  "byte_change_invalidated": true
+}

@@ -157,27 +157,35 @@ def structure(
         )
     )
     dates = {}
+    invalid = set()
     for index, key in DATES:
         value = docs[index].get(key)
-        ok = None
         if value:
             try:
                 parsed = date.fromisoformat(value)
+                if parsed.isoformat() != value:
+                    raise ValueError("Noncanonical date")
                 dates[key] = parsed
-                ok = parsed.isoformat() == value and parsed <= today
-                if key == "valid_from":
-                    ok = ok and (
-                        parsed >= dates["date_of_incorporation"]
-                        if "date_of_incorporation" in dates
-                        else None
-                    )
-                if key == "valid_to":
-                    ok = parsed.isoformat() == value and parsed >= today
-                    ok = ok and (
-                        parsed >= dates["issue_date"] if "issue_date" in dates else None
-                    )
             except ValueError:
-                ok = False
+                invalid.add(key)
+    for index, key in DATES:
+        value = docs[index].get(key)
+        ok = None
+        if key in invalid:
+            ok = False
+        elif key in dates:
+            parsed = dates[key]
+            ok = parsed >= today if key == "valid_to" else parsed <= today
+            dependencies = {
+                "valid_from": ["date_of_incorporation"],
+                "issue_date": ["date_of_incorporation", "valid_from"],
+                "valid_to": ["issue_date", "valid_from"],
+            }.get(key, [])
+            for dependency in dependencies:
+                if dependency not in dates:
+                    ok = False if ok is False else None
+                elif parsed < dates[dependency]:
+                    ok = False
         elif key in ("valid_to", "certification_date"):
             ok = True
         checks.append(

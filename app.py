@@ -4,11 +4,17 @@ from pydantic import ValidationError
 from vendorguard.workflow import run
 from vendorguard.schemas import Form
 from vendorguard.parser import TYPES
-
+from vendorguard.config import load_local
+from vendorguard.semantic import Settings
 
 st.set_page_config(page_title="VendorGuard", layout="wide")
 st.title("VendorGuard")
-st.caption("Vendor onboarding / Offline verification · Private limited companies")
+ready = load_local()
+settings = Settings()
+if ready and settings.enabled and settings.provider == "groq" and settings.model:
+    st.caption("Groq fallback enabled · Unresolved document excerpts may be sent to Groq.")
+else:
+    st.caption("Offline verification · No external API calls")
 st.warning(
     "Synthetic data only. Approval is not identity verification or payment authorization."
 )
