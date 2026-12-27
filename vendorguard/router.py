@@ -14,6 +14,23 @@ from .semantic import Settings, Client, assist, PROMPT
 VERSION = "layout-2.1.schema-2"
 
 
+def configuration(cfg: Settings, client: Client | None = None) -> str:
+    return hashlib.sha256(
+        json.dumps(
+            [
+                VERSION,
+                PROMPT,
+                LABELS,
+                asdict(cfg),
+                os.getenv("MAX_PDF_PAGES", "5"),
+                os.getenv("MAX_PDF_BYTES", "5242880"),
+                client is not None,
+            ],
+            sort_keys=True,
+        ).encode()
+    ).hexdigest()
+
+
 def supported(doc: Document, kind: str) -> bool:
     """Enforce the same shape and evidence contract on fresh and cached facts."""
     fields = dict(doc.fields)

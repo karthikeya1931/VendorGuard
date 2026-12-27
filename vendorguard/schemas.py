@@ -21,6 +21,7 @@ class Form(BaseModel):
     contact_person: str = ""
     email: str = ""
     phone_number: str | None = None
+    correspondence_address: str | None = None
 
 
 class Document(BaseModel):
@@ -36,6 +37,7 @@ class Document(BaseModel):
     ambiguity: dict[str, str] = {}
     candidate_counts: dict[str, int] = {}
     cache_hit: bool = False
+    preview_reused: bool = False
     llm_calls: int = 0
     llm_ms: float = 0
     tokens: dict[str, int] | None = None
@@ -52,6 +54,7 @@ class RuleResult(BaseModel, frozen=True):
     evidence: str
     explanation: str
     required_action: str
+    basis: Literal["independent", "same_document_source", "declaration"] = "independent"
 
 
 class Outcome(BaseModel):

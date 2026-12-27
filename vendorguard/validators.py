@@ -7,7 +7,11 @@ from .parser import TYPES
 
 PAN = r"[A-Z]{3}C[A-Z][0-9]{4}[A-Z]"
 ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-REQUIRED = set(Form.model_fields) - {"phone_number", "trade_name"}
+REQUIRED = set(Form.model_fields) - {
+    "phone_number",
+    "trade_name",
+    "correspondence_address",
+}
 FORMATS = {
     "email": r"[^@\s.]+(?:\.[^@\s.]+)*@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}",
     "phone_number": r"\+?[0-9]{7,15}",
@@ -61,6 +65,9 @@ MANDATORY = (
         "SHARED_BANK_ACCOUNT",
         "APPROVED_IDENTITY_CHANGE",
         "PROHIBITED_IDENTITY",
+        "CROSS_GST_PAN_NAME",
+        "CROSS_GST_BANK_NAME",
+        "VENDOR_CONFIRMATION",
     }
     | set(FORMATS)
     | set(MATCHES)
@@ -75,7 +82,15 @@ def normalize(key: str, value: str | None) -> str:
         return value.upper()
     if key in {"legal_name", "account_holder_name", "entity_type"}:
         words = re.findall(r"\w+", value.casefold())
-        return " ".join({"pvt": "private", "ltd": "limited"}.get(w, w) for w in words)
+        normalized = " ".join(
+            {"pvt": "private", "ltd": "limited"}.get(w, w) for w in words
+        )
+        if key == "entity_type" and normalized in {
+            "private limited",
+            "private limited company",
+        }:
+            return "private limited company"
+        return normalized
     return value.casefold()
 
 
@@ -284,6 +299,11 @@ def decide(checks: list[RuleResult]) -> str:
         and all(
             r.result == "PASS"
             or (r.rule_id == "PAN_MULTIPLE_GSTIN" and r.result == "NOT_APPLICABLE")
+            or (
+                r.rule_id in set(MATCHES) | {"GSTIN_FORM_PAN"}
+                and r.result == "NOT_APPLICABLE"
+                and r.basis == "same_document_source"
+            )
             for r in checks
         )
         else "PENDING"

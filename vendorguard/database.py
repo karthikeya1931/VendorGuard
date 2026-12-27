@@ -50,6 +50,12 @@ CREATE INDEX IF NOT EXISTS master_pan ON vendor_master(pan);
 CREATE INDEX IF NOT EXISTS master_bank ON vendor_master(account_number,ifsc);
 CREATE INDEX IF NOT EXISTS runs_application ON runs(application_id,version);
 CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS application_access(
+ application_id TEXT PRIMARY KEY REFERENCES applications(application_id),
+ token_hash TEXT NOT NULL,created_utc TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS review_previews(
+ preview_hash TEXT PRIMARY KEY,created_utc TEXT NOT NULL,
+ details_json TEXT NOT NULL,run_id TEXT UNIQUE REFERENCES runs(run_id));
 """
 
 

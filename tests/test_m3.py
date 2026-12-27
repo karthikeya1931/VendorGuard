@@ -6,7 +6,6 @@ from datetime import date
 from pathlib import Path
 from threading import Barrier
 import pytest
-from streamlit.testing.v1 import AppTest
 from vendorguard.workflow import run, POLICY_VERSION
 from vendorguard.database import LEGACY as SCHEMA
 from vendorguard.database import initialize, connect, add_prohibited, prior
@@ -354,50 +353,16 @@ def test_decision_completeness():
     )
 
 
-def test_ui_repeat(db):
-    app = AppTest.from_file("app.py", default_timeout=30).run()
-    app.button[0].click().run()
-    app.button[0].click().run()
-    assert not app.exception
-    assert rows(db, "SELECT count(*) FROM runs") == [(1,)]
+def test_ui_repeat(db, monkeypatch):
+    from tests.test_m4 import check_ui_repeat
+
+    check_ui_repeat(db, monkeypatch)
 
 
 def test_ui_correction(db, monkeypatch):
-    import io
-    from streamlit.delta_generator import DeltaGenerator
+    from tests.test_m4 import check_ui_correction
 
-    uploaded = dict(
-        zip(
-            ("gst_certificate", "pan_document", "bank_verification"), files(CASES["C1"])
-        )
-    )
-    monkeypatch.setattr(
-        DeltaGenerator,
-        "file_uploader",
-        lambda self, label, **kw: io.BytesIO(uploaded[kw["key"]])
-        if uploaded.get(kw["key"])
-        else None,
-    )
-    app = AppTest.from_file("app.py", default_timeout=30).run()
-    for field in app.text_input:
-        field.set_value(CASES["C1"]["form_input"][field.key] or "")
-    app.button[0].click().run()
-    assert not app.exception
-    app_id = rows(db, "SELECT application_id FROM applications")[0][0]
-    app.checkbox[0].check().run()
-    next(f for f in app.text_input if f.key == "correction_id").set_value(app_id)
-    next(b for b in app.button if b.label == "Load latest submission").click().run()
-    assert not app.exception
-    uploaded.clear()
-    uploaded["pan_document"] = files(CASES["C2"])[1]
-    app.run()
-    next(b for b in app.button if b.label == "Verify vendor").click().run()
-    assert not app.exception and app.success
-    assert rows(
-        db, "SELECT application_id,version,status FROM runs ORDER BY version"
-    ) == [(app_id, 1, "PENDING"), (app_id, 2, "APPROVED")]
-    next(b for b in app.button if b.label == "Verify vendor").click().run()
-    assert not app.exception and rows(db, "SELECT count(*) FROM runs") == [(2,)]
+    check_ui_correction(db, monkeypatch)
 
 
 def test_concurrent_corrections(db, monkeypatch):

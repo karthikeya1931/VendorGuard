@@ -5,8 +5,28 @@
 			"label": "Run VendorGuard V2 Demo",
 			"type": "process",
 			"command": "${workspaceFolder}/.vg/Scripts/python.exe",
-			"args": ["-m", "streamlit", "run", "app.py", "--server.address", "127.0.0.1", "--server.port", "8502", "--server.headless", "true", "--server.maxUploadSize", "5", "--browser.gatherUsageStats", "false"],
-			"options": {"cwd": "${workspaceFolder}", "env": {"DB_PATH": "data/v2-demo.db"}},
+			"args": [
+				"-m",
+				"streamlit",
+				"run",
+				"app.py",
+				"--server.address",
+				"127.0.0.1",
+				"--server.port",
+				"8502",
+				"--server.headless",
+				"true",
+				"--server.maxUploadSize",
+				"5",
+				"--browser.gatherUsageStats",
+				"false"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}",
+				"env": {
+					"DB_PATH": "data/v2-demo.db"
+				}
+			},
 			"isBackground": true,
 			"problemMatcher": []
 		},
@@ -30,6 +50,20 @@
 				"--browser.gatherUsageStats",
 				"false"
 			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run VendorGuard M3 Demo",
+			"type": "shell",
+			"command": "$env:DB_PATH='data/m3-demo.db'; $env:LLM_ENABLED='true'; $env:LLM_MODEL='openai/gpt-oss-20b'; .\\.vg\\Scripts\\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8503 --server.headless true --server.maxUploadSize 5 --browser.gatherUsageStats false",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run VendorGuard M4 Demo",
+			"type": "shell",
+			"command": "$env:DB_PATH='data/m4-demo.db'; $env:LLM_ENABLED='true'; $env:LLM_MODEL='openai/gpt-oss-20b'; .\\.vg\\Scripts\\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8504 --server.headless true --server.maxUploadSize 5 --browser.gatherUsageStats false",
 			"isBackground": true,
 			"problemMatcher": []
 		}

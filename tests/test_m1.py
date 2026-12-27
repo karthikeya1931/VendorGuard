@@ -5,7 +5,6 @@ from pathlib import Path
 
 import pytest
 import pymupdf
-from streamlit.testing.v1 import AppTest
 from vendorguard.workflow import run
 from vendorguard.validators import gst_valid, decide, normalize
 from vendorguard.parser import extract
@@ -129,9 +128,7 @@ def test_rollback(db):
 
 
 def test_ui(db):
-    app = AppTest.from_file("app.py", default_timeout=30).run()
-    assert not app.exception
-    app.button[0].click().run()
-    assert not app.exception
-    with sqlite3.connect(db) as con:
-        assert con.execute("select status from runs").fetchone() == ("PENDING",)
+    # Same smoke-test intent; M4 blocks invalid contact before a verification.
+    from tests.test_m4 import check_ui_invalid_contact
+
+    check_ui_invalid_contact(db)

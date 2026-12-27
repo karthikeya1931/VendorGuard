@@ -114,7 +114,13 @@ def screen(db, f: dict, app: str, checks: list[RuleResult]) -> list[RuleResult]:
         "GST_NAME",
         "PAN_NAME",
     }
-    identity = {r.rule_id for r in checks if r.result == "PASS"}
+    identity = {
+        r.rule_id
+        for r in checks
+        if r.result == "PASS"
+        or (r.result == "NOT_APPLICABLE" and r.basis == "same_document_source")
+    }
+    identity_rules |= {"CROSS_GST_PAN_NAME"}
     verified = identity_rules <= identity
     match = (
         db.execute(

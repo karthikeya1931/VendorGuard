@@ -19,13 +19,14 @@ from .validators import (
     reconcile,
     decide,
     document_rule,
+    rule,
 )
 
 from .database import initialize, connect, prior, now
 from .screening import screen
 from .communication import compose
 
-POLICY_VERSION = "decision-3.0"
+POLICY_VERSION = "decision-4.0"
 
 
 def existing_submission(
@@ -57,6 +58,7 @@ def run(
     application_id: str | None = None,
     parent_version: int | None = None,
     submission_id: str | None = None,
+    portal_review: dict | None = None,
 ) -> Outcome:
     """New submission or optimistic correction; explicit tokens guard retries.
 
@@ -88,6 +90,7 @@ def run(
             path,
             run_id,
             submitted,
+            portal_review,
         )
     except sqlite3.Error as exc:
         try:
@@ -114,6 +117,7 @@ def process(
     path,
     run_id,
     submitted,
+    portal_review,
 ):
     if token is not None and (not isinstance(token, str) or not 1 <= len(token) <= 128):
         raise ValueError(
@@ -125,11 +129,25 @@ def process(
         raise ValueError("Correction requires current parent version")
     if not target and parent_version is not None:
         raise ValueError("Parent version requires an application")
+    if portal_review is not None and target:
+        from .access import authorize
+
+        authorize(path, target, portal_review.get("resume_token", ""))
     inherited = [None] * 3
     old_form = {}
     if target:
         old_form, inherited = prior(path, app, parent_version)
     raw = Form.model_validate(old_form if values is None else values).model_dump()
+    if raw.get("correspondence_address") is None:
+        raw.pop("correspondence_address", None)
+    preview = None
+    if portal_review is not None:
+        from .contact import validate
+
+        clean, errors = validate(raw)
+        if errors:
+            raise ValueError("; ".join(f"{k}: {v}" for k, v in errors.items()))
+        raw.update(clean)
     supplied = list(files) + [None] * (3 - len(files))
     actual = [
         inherited[i] if value is None else value for i, value in enumerate(supplied)
@@ -142,6 +160,8 @@ def process(
                 target,
                 parent_version,
                 raw,
+                (portal_review or {}).get("preview_token"),
+                bool((portal_review or {}).get("confirmed")),
                 [
                     hashlib.sha256(v).hexdigest() if v is not None else None
                     for v in actual
@@ -160,6 +180,23 @@ def process(
         ).fetchone()
         if target and (not latest or latest[0] != parent_version):
             raise ValueError("Application changed; reload the latest version.")
+    if portal_review is not None:
+        from .portal import checked_preview
+
+        preview = checked_preview(
+            path, portal_review, actual, target, parent_version, client
+        )
+        if preview["linked_run"]:
+            with closing(connect(path)) as db:
+                replay = existing_submission(db, token, payload)
+                if replay:
+                    event(
+                        "Previously committed submission returned without new processing"
+                    )
+                    return replay
+            raise ValueError(
+                "This review was already submitted; track the application for corrections."
+            )
     version = parent_version + 1 if target else 1
     f = {k: normalize(k, v) for k, v in raw.items()}
     checks = [intake(f)]
@@ -177,6 +214,22 @@ def process(
             )
         elif data is not None and len(data) > max_bytes:
             doc = Document(error="Missing or oversized PDF")
+        elif preview is not None:
+            doc = Document.model_validate(
+                {
+                    k: v
+                    for k, v in preview["documents"][i].items()
+                    if k not in {"duration_ms", "expected"}
+                }
+            )
+            doc = doc.model_copy(
+                update={
+                    "preview_reused": True,
+                    "llm_calls": 0,
+                    "llm_ms": 0,
+                    "tokens": None,
+                }
+            )
         else:
             doc = route(data or b"", kind, path, settings, client, budget)
         checks.append(document_rule(kind, doc))
@@ -193,6 +246,32 @@ def process(
     checks.extend(structure(f, normalized, today))
     event("Structural checks complete")
     checks.extend(reconcile(f, normalized))
+    from .review import cross_checks, provenance, adapt, source_basis
+
+    checks.extend(cross_checks(normalized))
+    origins, corrections = (
+        provenance(raw, documents)
+        if preview is not None
+        else ({k: "vendor_declared" for k in raw}, {})
+    )
+    if preview is not None:
+        checks = adapt(checks, source_basis(raw, documents))
+    checks.append(
+        rule(
+            "VENDOR_CONFIRMATION",
+            "Confirmation",
+            True,
+            "Vendor explicitly confirmed the reviewed fields; this is an attestation, not independent document evidence."
+            if preview is not None
+            else "Trusted declared-form submission (legacy interface).",
+        )
+    )
+    checks = [
+        r.model_copy(update={"basis": "declaration"})
+        if r.rule_id == "VENDOR_CONFIRMATION"
+        else r
+        for r in checks
+    ]
     event("Cross-document checks complete")
     with closing(connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
@@ -224,7 +303,18 @@ def process(
             "normalized": f,
             "documents": documents,
             "normalized_documents": normalized,
+            "field_origins": origins,
+            "vendor_corrections": corrections,
+            "confirmation": {
+                "mode": "document_first" if preview is not None else "declared_form",
+                "confirmed_utc": now() if preview is not None else None,
+            },
+            "preview_hash": None,
         }
+        if preview is not None:
+            from .access import digest as token_digest
+
+            snapshot["preview_hash"] = token_digest(portal_review["preview_token"])
         outcome = Outcome(
             run_id=run_id,
             application_id=app,
@@ -284,6 +374,18 @@ def process(
                 now(),
             ),
         )
+        if preview is not None:
+            if not target:
+                db.execute(
+                    "INSERT INTO application_access VALUES(?,?,?)",
+                    (app, token_digest(portal_review["resume_token"]), now()),
+                )
+            linked = db.execute(
+                "UPDATE review_previews SET run_id=? WHERE preview_hash=? AND run_id IS NULL",
+                (run_id, snapshot["preview_hash"]),
+            )
+            if linked.rowcount != 1:
+                raise ValueError("Review was already committed by another submission.")
         if status == "APPROVED":
             if previous:
                 db.execute(

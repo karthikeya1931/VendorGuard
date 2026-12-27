@@ -1,0 +1,58 @@
+[
+  {
+    "label": "Asterforge Demo Components Private Limited",
+    "contact": {
+      "contact_person": "Demo Contact VG-A",
+      "email": "vg-a@vendorguard.example",
+      "phone_number": null,
+      "product_category": "Industrial components"
+    },
+    "documents": [
+      "documents/01_happy_path/gst_registration.pdf",
+      "documents/01_happy_path/company_pan.pdf",
+      "documents/01_happy_path/bank_verification.pdf"
+    ]
+  },
+  {
+    "label": "Bramblearc Demo Motors Pvt. Ltd.",
+    "contact": {
+      "contact_person": "Demo Contact VG-B",
+      "email": "vg-b@vendorguard.example",
+      "phone_number": null,
+      "product_category": "Industrial components"
+    },
+    "documents": [
+      "documents/02_name_variations/gst_registration.pdf",
+      "documents/02_name_variations/company_pan.pdf",
+      "documents/02_name_variations/bank_verification.pdf"
+    ]
+  },
+  {
+    "label": "Cinderquill Demo Bearings Private Limited",
+    "contact": {
+      "contact_person": "Demo Contact VG-C",
+      "email": "vg-c@vendorguard.example",
+      "phone_number": null,
+      "product_category": "Industrial components"
+    },
+    "documents": [
+      "documents/03_tax_mismatch/gst_registration.pdf",
+      "documents/03_tax_mismatch/company_pan.pdf",
+      "documents/03_tax_mismatch/bank_verification.pdf"
+    ]
+  },
+  {
+    "label": "Duskweave Demo Packaging Private Limited",
+    "contact": {
+      "contact_person": "Demo Contact VG-D",
+      "email": "vg-d@vendorguard.example",
+      "phone_number": null,
+      "product_category": "Industrial components"
+    },
+    "documents": [
+      "documents/04_shared_bank_account/gst_registration.pdf",
+      "documents/04_shared_bank_account/company_pan.pdf",
+      "documents/04_shared_bank_account/bank_verification.pdf"
+    ]
+  }
+]
