@@ -1,0 +1,129 @@
+{
+  "synthetic_only": true,
+  "mode": "live Groq",
+  "policy": "decision-3.0",
+  "runs": [
+    {
+      "case": "A1",
+      "application_id": "721a7271654c4038a74d508cbefe3115",
+      "version": 1,
+      "status": "APPROVED",
+      "review_type": null,
+      "reason_codes": [],
+      "methods": [
+        "deterministic",
+        "deterministic",
+        "deterministic"
+      ],
+      "cache_hits": [
+        false,
+        false,
+        false
+      ],
+      "llm_calls": 0,
+      "master_count": 1
+    },
+    {
+      "case": "B1",
+      "application_id": "536293a9d71c4ab8bf1b52ce7d0607e8",
+      "version": 1,
+      "status": "APPROVED",
+      "review_type": null,
+      "reason_codes": [],
+      "methods": [
+        "deterministic",
+        "deterministic",
+        "llm-assisted"
+      ],
+      "cache_hits": [
+        false,
+        false,
+        false
+      ],
+      "llm_calls": 1,
+      "master_count": 2
+    },
+    {
+      "case": "C1",
+      "application_id": "81a9f357e61f4aefa3e26002a6819054",
+      "version": 1,
+      "status": "PENDING",
+      "review_type": "VENDOR_CORRECTION",
+      "reason_codes": [
+        "PAN_DOCUMENT_MISMATCH",
+        "GSTIN_PAN_DOCUMENT_MISMATCH"
+      ],
+      "methods": [
+        "deterministic",
+        "deterministic",
+        "deterministic"
+      ],
+      "cache_hits": [
+        false,
+        false,
+        false
+      ],
+      "llm_calls": 0,
+      "master_count": 2
+    },
+    {
+      "case": "C2",
+      "application_id": "81a9f357e61f4aefa3e26002a6819054",
+      "version": 2,
+      "status": "APPROVED",
+      "review_type": null,
+      "reason_codes": [],
+      "methods": [
+        "deterministic",
+        "deterministic",
+        "deterministic"
+      ],
+      "cache_hits": [
+        true,
+        false,
+        true
+      ],
+      "llm_calls": 0,
+      "master_count": 3
+    },
+    {
+      "case": "D1",
+      "application_id": "52f5672ab43a4c56864cbd26243ed2ae",
+      "version": 1,
+      "status": "PENDING",
+      "review_type": "HIGH_RISK_MANUAL_REVIEW",
+      "reason_codes": [
+        "SHARED_BANK_ACCOUNT"
+      ],
+      "methods": [
+        "deterministic",
+        "deterministic",
+        "deterministic"
+      ],
+      "cache_hits": [
+        false,
+        false,
+        false
+      ],
+      "llm_calls": 0,
+      "master_count": 3
+    }
+  ],
+  "counts": {
+    "applications": 5,
+    "application_versions": 6,
+    "runs": 6,
+    "vendor_master": 3,
+    "notifications": 6,
+    "submissions": 6,
+    "version_documents": 18
+  },
+  "rejection": {
+    "status": "REJECTED",
+    "codes": [
+      "DUPLICATE_GSTIN",
+      "PROHIBITED_IDENTITY"
+    ]
+  },
+  "passed": true
+}

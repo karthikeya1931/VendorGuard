@@ -56,6 +56,11 @@ MANDATORY = (
         "GSTIN_PAN_DOCUMENT_MISMATCH",
         "BANK_PAN",
         "MASTER",
+        "DUPLICATE_GSTIN",
+        "PAN_MULTIPLE_GSTIN",
+        "SHARED_BANK_ACCOUNT",
+        "APPROVED_IDENTITY_CHANGE",
+        "PROHIBITED_IDENTITY",
     }
     | set(FORMATS)
     | set(MATCHES)
@@ -266,8 +271,20 @@ def decide(checks: list[RuleResult]) -> str:
     complete = {r.rule_id for r in checks} == MANDATORY and len(checks) == len(
         MANDATORY
     )
+    if any(
+        r.rule_id == "PROHIBITED_IDENTITY"
+        and r.severity == "blocking"
+        and r.result == "FAIL"
+        for r in checks
+    ):
+        return "REJECTED"
     return (
         "APPROVED"
-        if complete and all(r.result == "PASS" for r in checks)
+        if complete
+        and all(
+            r.result == "PASS"
+            or (r.rule_id == "PAN_MULTIPLE_GSTIN" and r.result == "NOT_APPLICABLE")
+            for r in checks
+        )
         else "PENDING"
     )

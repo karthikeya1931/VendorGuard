@@ -223,7 +223,7 @@ def assist(
             value = grounded(claim, excerpt)
             # Do not let an excerpt boundary create a quotation that never
             # existed contiguously on the original page.
-            grounded(claim,dict(enumerate(pages,1)))
+            grounded(claim, dict(enumerate(pages, 1)))
             if claim.field in PATTERNS:
                 pattern = (
                     PATTERNS[claim.field]

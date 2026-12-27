@@ -47,8 +47,8 @@ class Document(BaseModel):
 class RuleResult(BaseModel, frozen=True):
     rule_id: str
     stage: str
-    result: Literal["PASS", "FAIL", "UNABLE_TO_VERIFY"]
-    severity: Literal["info", "correctable", "high-risk"]
+    result: Literal["PASS", "FAIL", "WARNING", "UNABLE_TO_VERIFY", "NOT_APPLICABLE"]
+    severity: Literal["info", "correctable", "high-risk", "blocking"]
     evidence: str
     explanation: str
     required_action: str
@@ -57,6 +57,14 @@ class RuleResult(BaseModel, frozen=True):
 class Outcome(BaseModel):
     run_id: str
     application_id: str
-    status: Literal["APPROVED", "PENDING"]
+    status: Literal["APPROVED", "PENDING", "REJECTED"]
     message: str
     rules: list[RuleResult]
+    version: int = 1
+    review_type: (
+        Literal["VENDOR_CORRECTION", "HIGH_RISK_MANUAL_REVIEW", "INTERNAL_REVIEW"]
+        | None
+    ) = None
+    reason_codes: list[str] = []
+    vendor_id: str | None = None
+    replayed: bool = False
