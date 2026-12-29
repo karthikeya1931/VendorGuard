@@ -38,6 +38,8 @@ Sources: [Turso pricing](https://turso.tech/pricing), [Turso Python driver choic
 
 The official Turso documentation distinguishes stable libSQL from the newer SQLite-compatible rewrite, and its Python reference distinguishes `libsql`, `pyturso` and `turso_serverless`. API resemblance does not certify this application's transactions or migration routines. A local file followed by a periodic push is **not** equivalent to durably committing the business decision remotely. [Engine distinction](https://docs.turso.tech/libsql), [Python quickstart and remote access](https://docs.turso.tech/sdk/python/quickstart)
 
+Confirmed incompatibility: Turso Cloud documents `busy_timeout` and `journal_mode` as unsupported; the current app explicitly sets both. Its SQLite `application_id`/`user_version` PRAGMAs are read-only there, although VendorGuard already uses tables for application IDs and migration versions. Verify network request/frame limits and a maximum-size PDF BLOB round-trip in the spike; file-size acceptance must not be silently reduced to conceal a transport limitation. [Official Cloud limitations](https://docs.turso.tech/cloud/limitations)
+
 ## Likely affected files after a separately approved migration
 
 - `database.py`: connection adapter, DDL, migrations, backup/recovery and audit triggers.

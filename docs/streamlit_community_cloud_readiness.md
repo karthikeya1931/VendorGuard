@@ -75,7 +75,7 @@ The SMTP transport supports authenticated STARTTLS/587 or SSL/465. Mocked transp
 3. Choose Create app -> Existing repository: `karthikeya1931/VendorGuard`; branch **master**; main file **community_cloud/streamlit_app.py**. Enter the coordinates manually if not suggested.
 4. Advanced settings: **Python 3.12**; paste the private secrets template with strong distinct codes. Keep live services disabled.
 5. **Wait for explicit public deployment approval before clicking Deploy.** No app URL is claimed before that step.
-6. After approval, deploy and inspect installation/startup logs privately. Confirm installation uses the entry-directory requirements file and pinned/hash-locked dependencies.
+6. After approval, deploy and inspect installation/startup logs privately. Confirm installation uses the entry-directory requirements file and pinned/hash-locked dependencies. `/_stcore/health` is a liveness check only: it can return 200 while a missing review-code configuration intentionally stops the application, so also verify the access gate and actual vendor UI.
 7. Apps from private repos start private. If public reachability is approved, change **app Sharing** to public; this does not require changing repository visibility. The private review-code gate remains. [Official app sharing instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app)
 8. Test without secrets exposed: missing/wrong review code denied; correct code opens vendor UI; missing/wrong procurement code reveals no dashboard. Upload original A1 -> Approved; C1 -> PAN correction; C2 same application/version 2; D1 after A1 -> Under review with no reupload. Test fictional rejection separately using the existing explicit operator-controlled synthetic registry, never a fake approved record. Cloud has no assumed public shell; do not invent a registry administration screen that does not exist.
 9. Verify actual stored latest statuses, notifications and dashboard counts. Check outbox says disabled/not configured and API calls are zero. Record references/tokens privately. Do not send emails or make inference as health checks.
@@ -84,6 +84,8 @@ The SMTP transport supports authenticated STARTTLS/587 or SSL/465. Mocked transp
 Official Cloud documentation notes that local files can be deleted and inactive apps can sleep; account/OAuth access and service availability remain external dependencies. No wake-up guarantee is made for the recording deadline. [Persistence](https://docs.streamlit.io/develop/concepts/connections/connecting-to-data), [app management](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
 
 ## Remaining decisions and indicative time
+
+Local readiness verification: **390 tests passed / 93% coverage** (including 13 new guard/configuration tests), Ruff passed, original fixture integrity passed. Linux Docker validated the Cloud requirements include against the existing hash lock with networking disabled; no new dependency was installed. No live inference, SMTP delivery, remote database access or database migration was used for these checks. Hosted CI for the merged UI release passed as recorded above; subsequent preparation commits must also pass the actual hosted workflow before deployment.
 
 - Approve ephemeral SQLite for the assignment public preview, or approve a scoped remote-storage spike. No migration has begun.
 - Approve public deployment and privately configure the two codes/account access.
