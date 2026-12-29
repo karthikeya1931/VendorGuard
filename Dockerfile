@@ -8,6 +8,7 @@ RUN pip install --no-cache-dir --require-hashes -r requirements.lock \
     && mkdir -p /app/data && chown app:app /app/data
 COPY --chown=app:app app.py demo_inputs.json ./
 COPY --chown=app:app vendorguard ./vendorguard
+COPY --chown=app:app .streamlit/config.toml ./.streamlit/config.toml
 COPY --chown=app:app scripts/start.py scripts/healthcheck.py scripts/demo_registry.py ./scripts/
 COPY --chown=app:app tests/fixtures/vendorguard_test_dataset ./tests/fixtures/vendorguard_test_dataset
 USER app

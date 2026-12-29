@@ -1,0 +1,9 @@
+{
+  "baseline": "628cf4c7c3641386a6f2e0e430404d16370512ab",
+  "baseline_files_checked": 287,
+  "authorized_existing_module_changes": [
+    "vendorguard/email_delivery.py",
+    "vendorguard/ui.py"
+  ],
+  "all_other_baseline_files_byte_identical": true
+}

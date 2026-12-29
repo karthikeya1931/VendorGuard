@@ -9,20 +9,27 @@ def main():
     from vendorguard.ui import vendor, internal
 
     st.set_page_config(page_title="VendorGuard", page_icon="\U0001f6e1", layout="wide")
-    st.title("VendorGuard")
-    st.caption("Vendor onboarding | Synthetic-data demonstration")
-    st.caption("Demonstration only - Use fictional data.")
-    with st.expander("About this demonstration"):
-        st.write(
-            "Document checks do not independently verify identity, authenticity or bank ownership. Synthetic data only."
-        )
-    st.sidebar.caption("Evidence-grounded onboarding | Synthetic demonstration")
+    from vendorguard.design import apply_theme, brand, hero
+
+    apply_theme()
+    with st.sidebar:
+        brand()
+    st.sidebar.caption("YOUR WORKSPACE")
     workspace = st.sidebar.radio(
-        "Workspace", ["Vendor portal", "Procurement dashboard"]
+        "Workspace",
+        ["Vendor portal", "Procurement dashboard"],
+        key="workspace",
+        label_visibility="collapsed",
     )
     st.sidebar.caption(
-        "Vendors: submit or securely resume an application. Procurement: authorized review and history."
+        "Vendor portal: submit and track. Procurement: authorized review and operations."
     )
+    with st.sidebar.expander("About this demonstration"):
+        st.write(
+            "Synthetic data only. Document checks do not independently verify identity, authenticity or bank ownership."
+        )
+    st.sidebar.caption("DEMONSTRATION · FICTIONAL DATA ONLY")
+    hero(internal=workspace != "Vendor portal")
     if workspace == "Vendor portal":
         vendor()
     else:

@@ -1,7 +1,7 @@
 """Post-commit SMTP delivery. Accepted by SMTP is not proof of inbox delivery."""
 
 import os
-from html import escape
+from .email_templates import render_email
 from urllib.parse import urlsplit, urlunsplit
 import smtplib
 import ssl
@@ -29,8 +29,8 @@ def enqueue(
     from .presentation import status_view
 
     view = status_view(status, issues)
-    event = "Corrected application received ? " if corrected else ""
-    subject = f"VendorGuard: {event}{view['title']} ? application {application_id}"
+    event = "Corrected application received - " if corrected else ""
+    subject = f"VendorGuard: {event}{view['title']} - application {application_id}"
     body = (
         f"Hello {contact_name},\n\n{event}{view['message']}\n\n"
         f"Application reference: {application_id}\nStatus: {view['title']} ({status})\n\n"
@@ -186,9 +186,7 @@ def dispatch(
         message["Message-ID"] = "<" + run_id + "@vendorguard.local>"
         message.set_content(body)
         message.add_alternative(
-            "<html><body><h2>VendorGuard application update</h2><p>"
-            + escape(body).replace("\n", "<br>")
-            + "</p></body></html>",
+            render_email(body),
             subtype="html",
         )
         db.execute(
