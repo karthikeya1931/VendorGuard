@@ -96,16 +96,6 @@ def result(outcome, token):
         st.caption("Application reference ? copy and save")
         st.code(token, language=None)
         st.caption("Private resume token ? never share publicly")
-    try:
-        saved_workflow(portal.retrieve(outcome.application_id, token))
-    except ERRORS:
-        st.caption(
-            "Processing summary is temporarily unavailable. Your decision is saved."
-        )
-    if outcome.replayed:
-        st.caption(
-            "Your saved submission is shown. No duplicate application was created."
-        )
 
 
 def saved_workflow(package):
@@ -134,7 +124,6 @@ def history_view(package):
     status_panel(latest["status"], latest["issues"])
     with st.expander("Application reference"):
         st.code(package["application_id"], language=None)
-    saved_workflow(package)
     st.subheader("Notification history")
     if not package["notifications"]:
         st.caption("No notifications yet.")
@@ -383,22 +372,20 @@ def intake(target=None):
                 initial,
                 set_stage,
                 event_update,
-                render,
-                document_stages,
             )
 
             trace = initial()
             set_stage(trace, 0, "active", "Receiving your documents")
             set_stage(trace, 1, "active", "Reading your documents")
-            with st.status("Reading your documents", expanded=True) as status:
+            with st.status("Reading your documents", expanded=False) as status:
                 detail = st.empty()
                 with detail.container():
-                    render(trace)
+                    st.caption("Processing your documents securely.")
 
                 def extraction_event(event):
                     event_update(trace, event)
                     with detail.container():
-                        render(trace)
+                        st.caption("Processing your documents securely.")
 
                 try:
                     draft = portal.prepare(
@@ -416,7 +403,7 @@ def intake(target=None):
                 else:
                     st.session_state["active_draft"] = draft
                     with detail.container():
-                        render(document_stages(draft["documents"]))
+                        st.caption("Your documents are ready for review.")
                     status.update(
                         label="Extraction completed — review required", state="complete"
                     )
@@ -498,19 +485,19 @@ def review_view(contact, body=None):
             for key, message in errors.items():
                 st.error(LABELS[key] + ": " + message)
         else:
-            from .ui_workflow import document_stages, event_update, render, set_stage
+            from .ui_workflow import document_stages, event_update, set_stage
 
             trace = document_stages(draft["documents"])
             progress = st.progress(0.0)
-            with st.status("Checking your application", expanded=True) as status:
+            with st.status("Checking your application", expanded=False) as status:
                 detail = st.empty()
                 with detail.container():
-                    render(trace)
+                    st.caption("Processing your documents securely.")
 
                 def update(line):
                     event_update(trace, line)
                     with detail.container():
-                        render(trace)
+                        st.caption("Processing your documents securely.")
                     finished = sum(
                         r["state"] in {"completed", "skipped", "failed"} for r in trace
                     )
@@ -540,7 +527,7 @@ def review_view(contact, body=None):
                     )
                     set_stage(trace, active, "failed", "Processing could not complete")
                     with detail.container():
-                        render(trace)
+                        st.caption("Processing your documents securely.")
                     status.update(
                         label="Technical failure — no completed decision returned",
                         state="error",
@@ -830,23 +817,24 @@ def application_workspace(data, code):
             if recovered and recovered[0] == selected:
                 st.code(recovered[1], language=None)
         records = [r for r in data["history"] if r["application_id"] == selected]
-        st.dataframe(
-            [
-                {
-                    k: v
-                    for k, v in r.items()
-                    if k not in {"snapshot", "rules", "message"}
-                }
-                for r in records
-            ],
-            hide_index=True,
-            width="stretch",
-        )
-        for record in records:
-            with st.expander(f"Version {record['version']} · {record['status']}"):
-                st.markdown(record["message"])
-                st.dataframe(masked(record["rules"]), hide_index=True, width="stretch")
-                st.json(masked(record["snapshot"]))
+        if records:
+            current = records[0]
+            st.subheader("Current decision")
+            st.write(current["status"])
+            st.markdown(current["message"])
+            st.subheader("Validation findings")
+            st.dataframe(masked(current["rules"]), hide_index=True, width="stretch")
+            with st.expander("Audit history and extraction evidence"):
+                for index, record in enumerate(records):
+                    st.markdown(
+                        f"**Verification {len(records) - index} - "
+                        f"Submission version {record['version']} - {record['status']}**"
+                    )
+                    st.markdown(record["message"])
+                    st.dataframe(
+                        masked(record["rules"]), hide_index=True, width="stretch"
+                    )
+                    st.json(masked(record["snapshot"]))
 
 
 def operations_workspace(data):

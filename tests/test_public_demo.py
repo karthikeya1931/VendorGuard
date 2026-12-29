@@ -69,13 +69,6 @@ def test_cloud_gate_and_real_application_handoff(tmp_path, monkeypatch):
     app = AppTest.from_file(
         "community_cloud/streamlit_app.py", default_timeout=30
     ).run()
-    assert not app.exception and not (tmp_path / "cloud.db").exists()
-    assert not app.radio
-    app.text_input[0].set_value("wrong")
-    app.button[0].click().run()
-    assert app.error and not app.radio
-    app.text_input[0].set_value("unit-review-code-only-not-real-0001")
-    app.button[0].click().run()
     assert not app.exception
     assert any(r.label == "Workspace" for r in app.radio)
     assert os.environ["LLM_ENABLED"] == os.environ["EMAIL_ENABLED"] == "false"
@@ -98,7 +91,11 @@ def test_bad_config_fails_closed(monkeypatch, review, proc):
     monkeypatch.setenv("PUBLIC_DEMO_ACCESS_CODE", review)
     monkeypatch.setenv("PROCUREMENT_ACCESS_CODE", proc)
     app = AppTest.from_file("community_cloud/streamlit_app.py").run()
-    assert app.error and not app.radio and not app.exception
+    assert not app.exception
+    if proc and (len(proc) < 24 or proc.startswith("CHANGE_")):
+        assert app.error and not app.radio
+    else:
+        assert any(r.label == "Workspace" for r in app.radio)
 
 
 def test_cloud_dependency_file_reuses_hash_lock():

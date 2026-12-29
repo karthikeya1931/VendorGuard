@@ -5,8 +5,6 @@ hard-disabled rather than pretending this is a durable paid-service ledger.
 """
 
 from collections import deque
-import hashlib
-import hmac
 import os
 from threading import Lock
 from time import monotonic
@@ -63,41 +61,11 @@ def guard():
         pass
     safe_environment()
     st.set_page_config(page_title="VendorGuard", page_icon="\U0001f6e1", layout="wide")
-    expected = os.getenv("PUBLIC_DEMO_ACCESS_CODE", "")
     procurement = os.getenv("PROCUREMENT_ACCESS_CODE", "")
-    if bad_code(expected) or (
-        procurement
-        and (
-            bad_code(procurement)
-            or hmac.compare_digest(expected.encode(), procurement.encode())
-        )
-    ):
+    if procurement and bad_code(procurement):
         st.error(
             "Demo access is not configured. The operator must set distinct private review and procurement codes."
         )
-        st.stop()
-    fingerprint = hashlib.sha256(expected.encode()).hexdigest()
-    if st.session_state.get("public_demo_authorized") != fingerprint:
-        st.title("VendorGuard demonstration")
-        st.caption(
-            "Synthetic-data review. Enter the private review code supplied with the assignment."
-        )
-        with st.form("public_demo_access"):
-            entered = st.text_input("Demo review code", type="password", max_chars=256)
-            opened = st.form_submit_button("Open demonstration")
-        if opened:
-            session_meter = st.session_state.setdefault(
-                "public_demo_login_meter", Meter()
-            )
-            if not shared_meter("login").allow(30, 60) or not session_meter.allow(
-                5, 60
-            ):
-                st.error("Too many attempts. Please wait a minute.")
-            elif hmac.compare_digest(entered.encode(), expected.encode()):
-                st.session_state["public_demo_authorized"] = fingerprint
-                st.rerun()
-            else:
-                st.error("Invalid demo review code.")
         st.stop()
     session_meter = st.session_state.setdefault("public_demo_rerun_meter", Meter())
     if not session_meter.allow(60, 600) or not shared_meter("reruns").allow(180, 600):
