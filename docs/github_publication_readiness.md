@@ -1,5 +1,7 @@
 # GitHub publication readiness — 29 December 2026
 
+**Publication update:** the verified UI branch was merged into master and pushed with authorization. Merge `03a2c8d0dd4ad0e31126c697ab469c58bcd30ddd`; [hosted CI](https://github.com/karthikeya1931/VendorGuard/actions/runs/52473574062) passed both jobs, **377 tests / 93% coverage**. Visibility remains private and the default branch remains main. The pre-publication checklist below is retained as historical evidence. Current Cloud preparation is [documented here](streamlit_community_cloud_readiness.md); no public app or database migration was created.
+
 ## Repository and release scope
 
 - Existing origin: https://github.com/karthikeya1931/VendorGuard

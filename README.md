@@ -1,6 +1,6 @@
 # VendorGuard
 
-[![VendorGuard CI](https://github.com/karthikeya1931/VendorGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/karthikeya1931/VendorGuard/actions/workflows/ci.yml)
+[![VendorGuard CI](https://github.com/karthikeya1931/VendorGuard/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/karthikeya1931/VendorGuard/actions/workflows/ci.yml)
 
 **An evidence-grounded, AI-assisted vendor-onboarding and compliance-workflow prototype.**
 
@@ -190,7 +190,13 @@ python tests/fixtures/vendorguard_test_dataset/verify_fixtures.py
 python scripts/check_repository.py
 ```
 
-The prepared **VendorGuard CI** workflow runs on pushes and pull requests on Ubuntu/Python 3.12, with 20-minute job timeouts. It installs hash-locked dependencies, runs Ruff lint/format, the full Pytest suite, coverage, original fixture integrity and the candidate secret scan. A separate Docker job builds, checks health and proves SQLite persistence across restart and recreation using an isolated CI-only volume. Always-run diagnostics and cleanup handle only CI resources. JUnit, XML/HTML coverage and sanitized container logs are workflow artifacts. AI/email tests use mocks; real credentials are not required. No CD is configured. **Hosted CI has not yet run for this prepared commit**; the badge is a status link, not a claim of success. See [publication readiness and approval steps](docs/github_publication_readiness.md).
+**VendorGuard CI** runs on pushes and pull requests on Ubuntu/Python 3.12, with 20-minute job timeouts. It installs hash-locked dependencies, runs Ruff lint/format, the full Pytest suite, coverage, original fixture integrity and the candidate secret scan. A separate Docker job builds, checks health and proves SQLite persistence across restart and recreation using an isolated CI-only volume. Always-run diagnostics and cleanup handle only CI resources. JUnit, XML/HTML coverage and sanitized container logs are workflow artifacts. AI/email tests use mocks; real credentials are not required. No CD is configured. The [first actual hosted release run](https://github.com/karthikeya1931/VendorGuard/actions/runs/52473574062) passed both jobs with **377 tests and 93% coverage**. The badge tracks **master**, not the unchanged default branch main; inspect the latest run for subsequent changes. See [publication history](docs/github_publication_readiness.md).
+
+## Streamlit Community Cloud preparation
+
+Deployment instructions and private secrets template: [guarded Cloud readiness](docs/streamlit_community_cloud_readiness.md). Select branch **master**, Python **3.12**, entry **community_cloud/streamlit_app.py**. This profile enforces zero live AI/SMTP requests and adds a private review-code gate and bounded activity/upload limits. It does not change the normal local application's extraction or business rules.
+
+Cloud SQLite storage is **ephemeral**, so tracking history is not guaranteed after restarts or redeployment. [Database feasibility and recommendation](docs/database_feasibility_and_cloud_plan.md) compares SQLite, Turso/libSQL, Supabase and Neon. No database migration or public deployment has been performed. Public app visibility and GitHub repository visibility are separate; the repository remains private.
 
 ## Actual evaluation results
 
