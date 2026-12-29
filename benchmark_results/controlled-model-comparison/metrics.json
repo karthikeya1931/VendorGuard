@@ -1,0 +1,113 @@
+[
+  {
+    "model": "openai/gpt-oss-20b",
+    "task": "V05_classification",
+    "elapsed_ms": 705.9260000096401,
+    "attempts": 1,
+    "classification_correct": false,
+    "evidence_quotes": 0,
+    "rejected_claims": 1
+  },
+  {
+    "model": "openai/gpt-oss-120b",
+    "task": "V05_classification",
+    "elapsed_ms": 784.4378000008874,
+    "attempts": 1,
+    "classification_correct": true,
+    "evidence_quotes": 3,
+    "rejected_claims": 0
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "task": "B1_bank",
+    "elapsed_ms": 59891.21459999296,
+    "attempts": 1,
+    "correct_present": 6,
+    "present_total": 7,
+    "mandatory_present": 6,
+    "mandatory_total": 6,
+    "complete": true,
+    "rejected_claims": 0,
+    "nonnull_semantic_claims": 5,
+    "accepted_semantic_claims": 5
+  },
+  {
+    "model": "openai/gpt-oss-120b",
+    "task": "B1_bank",
+    "elapsed_ms": 1131.284900009632,
+    "attempts": 1,
+    "correct_present": 6,
+    "present_total": 7,
+    "mandatory_present": 5,
+    "mandatory_total": 6,
+    "complete": false,
+    "rejected_claims": 1,
+    "nonnull_semantic_claims": 5,
+    "accepted_semantic_claims": 4
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "task": "B1_onboarding",
+    "elapsed_ms": 179.74410000897478,
+    "attempts": 0,
+    "decision": "APPROVED"
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "task": "B1_warm",
+    "elapsed_ms": 7.238399994093925,
+    "attempts": 0,
+    "cache_hit": true,
+    "complete": true
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "task": "V04_targeted",
+    "elapsed_ms": 59113.51000001014,
+    "attempts": 1,
+    "correct_present": 1,
+    "present_total": 1,
+    "nonnull_semantic_claims": 1,
+    "accepted_semantic_claims": 1,
+    "rejected_claims": 0
+  },
+  {
+    "model": "openai/gpt-oss-120b",
+    "task": "V04_targeted",
+    "elapsed_ms": 1156.5308999997796,
+    "attempts": 1,
+    "correct_present": 1,
+    "present_total": 1,
+    "nonnull_semantic_claims": 1,
+    "accepted_semantic_claims": 1,
+    "rejected_claims": 0
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "task": "V03_difficult",
+    "elapsed_ms": 59513.478799999575,
+    "attempts": 1,
+    "correct_present": 4,
+    "present_total": 7,
+    "mandatory_present": 4,
+    "mandatory_total": 6,
+    "complete": false,
+    "rejected_claims": 2,
+    "nonnull_semantic_claims": 5,
+    "accepted_semantic_claims": 3
+  },
+  {
+    "model": "openai/gpt-oss-120b",
+    "task": "V03_difficult",
+    "elapsed_ms": 1357.272599998396,
+    "attempts": 1,
+    "correct_present": 3,
+    "present_total": 7,
+    "mandatory_present": 4,
+    "mandatory_total": 6,
+    "complete": false,
+    "rejected_claims": 2,
+    "nonnull_semantic_claims": 5,
+    "accepted_semantic_claims": 3
+  }
+]

@@ -43,7 +43,14 @@ def submit(client=None):
 def controlled(payload, timeout):
     request = json.loads(payload["messages"][1]["content"])
     assert "form" not in request and "certification_date" not in request["fields"]
-    assert len(request["fields"]) == 6
+    assert request["fields"] and set(request["fields"]) <= {
+        "account_holder_name",
+        "bank_name",
+        "branch_name",
+        "account_number",
+        "ifsc",
+        "account_type",
+    }
     expected = DATA["documents"][CASE["document_ids"][2]]["expected_extraction"]
     text = " ".join(request["pages"]["1"].split())
     claims = []
@@ -54,7 +61,8 @@ def controlled(payload, timeout):
         i = text.index(value)
         quote = text[max(0, i - 35) : i + len(value) + 23]
         claims.append(dict(field=key, value=value, page=1, quote=quote))
-    return {"choices": [{"message": {"content": json.dumps({"claims": claims})}}]}
+    body = {"claims": claims}
+    return {"choices": [{"message": {"content": json.dumps(body)}}]}
 
 
 def test_b1_and_recheck(db, monkeypatch):
@@ -177,7 +185,9 @@ def test_ambiguous_role(extra):
         + "\nIFSC: TEST0123456\nAccount type: Current"
     ]
     doc = parse(pages, "")
-    assert doc.ambiguity == {"account_number": "ambiguous context"}
+    assert doc.ambiguity == {
+        "account_number": "conflicting candidates" if extra else "ambiguous context"
+    }
 
     def client(payload, timeout):
         assert json.loads(payload["messages"][1]["content"])["fields"] == [

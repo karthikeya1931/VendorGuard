@@ -1,0 +1,86 @@
+name: VendorGuard CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LLM_ENABLED: "false"
+      GROQ_API_KEY: ""
+      LLM_API_KEY: ""
+      EMAIL_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - run: python -m pip install --require-hashes -r requirements-dev.lock
+      - run: python -m ruff check .
+      - run: python -m ruff format --check .
+      - run: python tests/fixtures/vendorguard_test_dataset/verify_fixtures.py
+      - run: python scripts/check_repository.py
+      - run: mkdir -p ci-reports
+      - run: python -m pytest -q --junitxml=ci-reports/pytest.xml --cov=vendorguard --cov-report=term --cov-report=xml:ci-reports/coverage.xml --cov-report=html:ci-reports/htmlcov
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: python-test-reports
+          path: ci-reports/
+          if-no-files-found: warn
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t vendorguard:ci .
+      - run: docker run --rm vendorguard:ci python -c "import pymupdf, rapidfuzz, streamlit; print('Runtime imports passed')"
+      - name: Offline health, restart and recreation persistence
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker volume create vg-ci-data
+          docker run -d --name vg-ci -p 127.0.0.1:18501:8501 -v vg-ci-data:/app/data -e LLM_ENABLED=false -e GROQ_API_KEY= -e LLM_API_KEY= -e EMAIL_ENABLED=false -e SMTP_PASSWORD= vendorguard:ci
+          for attempt in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:18501/_stcore/health; then break; fi
+            sleep 2
+          done
+          curl --fail http://127.0.0.1:18501/_stcore/health
+          docker exec vg-ci python -c "import sqlite3; c=sqlite3.connect('/app/data/vendor.db'); c.execute('CREATE TABLE ci_persistence_probe(id INTEGER)'); c.execute('INSERT INTO ci_persistence_probe VALUES(1)'); c.commit()"
+          docker restart vg-ci
+          for attempt in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:18501/_stcore/health; then break; fi
+            sleep 2
+          done
+          curl --fail http://127.0.0.1:18501/_stcore/health
+          docker exec vg-ci python -c "import sqlite3; c=sqlite3.connect('/app/data/vendor.db'); assert c.execute('SELECT count(*) FROM ci_persistence_probe').fetchone()[0]==1"
+          docker rm -f vg-ci
+          docker run -d --name vg-ci -p 127.0.0.1:18501:8501 -v vg-ci-data:/app/data -e LLM_ENABLED=false -e GROQ_API_KEY= -e LLM_API_KEY= -e EMAIL_ENABLED=false -e SMTP_PASSWORD= vendorguard:ci
+          for attempt in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:18501/_stcore/health; then break; fi
+            sleep 2
+          done
+          curl --fail http://127.0.0.1:18501/_stcore/health
+          docker exec vg-ci python -c "import sqlite3; c=sqlite3.connect('/app/data/vendor.db'); assert c.execute('SELECT count(*) FROM ci_persistence_probe').fetchone()[0]==1"
+      - name: Collect container diagnostics
+        if: always()
+        run: |
+          mkdir -p ci-reports
+          docker logs vg-ci > ci-reports/container.log 2>&1 || true
+          docker inspect --format '{{json .State}}' vg-ci > ci-reports/container-state.json || true
+          docker image inspect --format '{{.Size}}' vendorguard:ci > ci-reports/image-size.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-diagnostics
+          path: ci-reports/
+      - name: Clean isolated CI resources
+        if: always()
+        run: |
+          docker rm -f vg-ci || true
+          docker volume rm vg-ci-data || true

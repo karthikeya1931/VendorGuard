@@ -60,6 +60,18 @@ def iso_date(value: str) -> str:
         return date(int(year), int(month), int(day)).isoformat()
     named = re.fullmatch(r"([0-9]{2})-([a-zA-Z]{3})-([0-9]{4})", value)
     if not named:
+        long = re.fullmatch(
+            r"([0-9]{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+),?\s+([0-9]{4})", value, re.I
+        )
+        first = re.fullmatch(r"([A-Za-z]+)\s+([0-9]{1,2}),?\s+([0-9]{4})", value)
+        if long or first:
+            day, month, year = long.groups() if long else (first[2], first[1], first[3])
+            names = "january february march april may june july august september october november december".split()
+            matches = [
+                i + 1 for i, m in enumerate(names) if month.casefold() in {m, m[:3]}
+            ]
+            if len(matches) == 1:
+                return date(int(year), matches[0], int(day)).isoformat()
         raise ValueError("Unsupported date")
     day, abbr, year = named.groups()
     months = "jan feb mar apr may jun jul aug sep oct nov dec".split()
@@ -68,6 +80,17 @@ def iso_date(value: str) -> str:
 
 def label_key(text: str) -> str | None:
     return LABELS.get(" ".join(text.casefold().strip(" :").split()))
+
+
+def labelled(text):
+    """Longest configured label prefix, independent of vendor/layout."""
+    for label in sorted(LABELS, key=len, reverse=True):
+        match = re.match(
+            re.escape(label) + r"(?:\s*[:|=]\s*|\s+[-–]\s+|\s+)(.+)$", text, re.I
+        )
+        if match:
+            return LABELS[label], match[1].strip(), label
+    return None
 
 
 def page_text(page: pymupdf.Page) -> str:
@@ -152,6 +175,10 @@ PATTERNS = {
 
 
 def canonical(key: str, value: str) -> str | None:
+    if not any(c.isalnum() for c in value) or re.search(
+        r"for software testing only|not an issued document", value, re.I
+    ):
+        raise ValueError("Unreliable field context")
     if key == "valid_to" and value.casefold() in {"not applicable", "n/a"}:
         return None
     if key in DATE_KEYS:
@@ -182,6 +209,10 @@ def parse(pages: list[str], digest: str) -> Document:
                 continue
             parts = re.split(r"\s*[:|=]\s*|\s{2,}|\s+[-–]\s+", line, maxsplit=1)
             key = label_key(parts[0])
+            prefix = labelled(line) if not key else None
+            if prefix:
+                key, value, label = prefix
+                parts = [label, value]
             if not key:
                 continue
             if (
@@ -194,34 +225,75 @@ def parse(pages: list[str], digest: str) -> Document:
                 continue
             candidates.setdefault(key, [])
             if len(parts) > 1 and parts[1]:
+                value = parts[1]
+                if key in {"registered_address", "legal_name", "account_holder_name"}:
+                    for extra in lines[i + 1 : i + 6]:
+                        if (
+                            extra.isdigit()
+                            or label_key(extra)
+                            or labelled(extra)
+                            or re.search(
+                                r"synthetic|testing only|reference|acknowledg|jurisdiction|certificate reflects",
+                                extra,
+                                re.I,
+                            )
+                        ):
+                            break
+                        if key != "registered_address" and re.search(
+                            r"\b(?:limited|ltd\.?|company)\s*$", value, re.I
+                        ):
+                            break
+                        value += " " + extra
                 add(
                     key,
-                    parts[1],
+                    value,
                     number,
-                    line.replace(" | ", "\n"),
+                    line.replace(" | ", "\n")
+                    + (
+                        "\n" + value[len(parts[1]) :].strip()
+                        if value != parts[1]
+                        else ""
+                    ),
                     "table" if "|" in line else "inline",
                 )
             elif i + 1 < len(lines):
                 value = lines[i + 1]
                 if label_key(re.split(r"[:|=]", value)[0]):
                     continue
-                if key == "registered_address":
+                if key in {"registered_address", "legal_name", "account_holder_name"}:
                     for extra in lines[i + 2 : i + 6]:
                         if (
                             extra.isdigit()
                             or label_key(extra.split(":")[0])
+                            or labelled(extra)
                             or ":" in extra
                             or extra.casefold()
                             in {"date of liability", "period of validity"}
                         ):
                             break
-                        if value.endswith(",") or extra.startswith("("):
+                        if key != "registered_address" and re.search(
+                            r"\b(?:limited|ltd\.?|company)\s*$", value, re.I
+                        ):
+                            break
+                        if (
+                            key != "registered_address"
+                            or value.endswith(",")
+                            or extra.startswith("(")
+                        ):
                             value += " " + extra
                         else:
                             break
                 add(key, value, number, line + "\n" + value, "adjacent")
 
     content = " ".join(" ".join(pages).lower().split())
+    # Bank names often appear as a letterhead, not a labelled field.
+    if "bank_name" not in candidates and ("account" in content and "ifsc" in content):
+        for number, text in enumerate(pages, 1):
+            for line in text.splitlines():
+                if re.fullmatch(
+                    r"[A-Za-z][A-Za-z &.'-]{3,90}\bBank", line.strip(), re.I
+                ):
+                    add("bank_name", line.strip(), number, line.strip(), "heading")
     signals = [
         "gstin" in candidates or "gst registration" in content,
         "date_of_incorporation" in candidates or "corporate tax identity" in content,
@@ -229,12 +301,78 @@ def parse(pages: list[str], digest: str) -> Document:
         or ("ifsc" in content and re.search(r"\baccount\b", content)),
     ]
     kinds = [k for k, signal in zip(TYPES, signals) if signal]
+    if "bank_verification" in kinds and re.search(r"bank|ifsc", content):
+        kinds = (
+            ["bank_verification"]
+            if not re.search(
+                r"certificate of registration|gst registration certificate", content
+            )
+            else kinds
+        )
+    if (
+        not kinds
+        and re.search(r"\bpan\b|permanent account number", content)
+        and re.search(r"incorporat|formation|income tax|company", content)
+    ):
+        kinds = ["pan_document"]
+    from .evidence import enforce
+
     if len(kinds) != 1:
-        return Document(digest=digest, error="Unknown or mixed document type")
+        classification = (
+            "OTHER"
+            if not kinds
+            and re.search(
+                r"(?im)^(?:purchase order|invoice|delivery note)\b", "\n".join(pages)
+            )
+            else "AMBIGUOUS"
+        )
+        return enforce(
+            Document(
+                digest=digest,
+                classification=classification,
+                error="Unknown or mixed document type",
+                deterministic_candidates={
+                    k: [
+                        dict(value=e[0], page=e[1], quote=e[2], strategy=e[3])
+                        for e in v
+                    ]
+                    for k, v in candidates.items()
+                },
+            ),
+            pages,
+        )
     kind = kinds[0]
     doc = Document(
-        digest=digest, fields={"document_type": kind}, method="deterministic"
+        digest=digest,
+        fields={"document_type": kind},
+        method="deterministic",
+        classification=dict(zip(TYPES, ("GST", "PAN", "BANK")))[kind],
+        deterministic_candidates={
+            k: [dict(value=e[0], page=e[1], quote=e[2], strategy=e[3]) for e in v]
+            for k, v in candidates.items()
+        },
     )
+    from .evidence import TYPE_SIGNALS
+
+    for number, text in enumerate(pages, 1):
+        line = next(
+            (
+                s
+                for s in text.splitlines()
+                if re.search(TYPE_SIGNALS[doc.classification], s, re.I)
+            ),
+            None,
+        )
+        if line:
+            doc.classification_evidence.append(
+                dict(
+                    source="deterministic",
+                    detected_type=doc.classification,
+                    page=number,
+                    quote=line,
+                )
+            )
+            break
     for key in KEYS[kind]:
         entries = candidates.get(key, [])
         doc.candidate_counts[key] = len(entries)
@@ -268,8 +406,12 @@ def parse(pages: list[str], digest: str) -> Document:
                 continue
         try:
             values = [canonical(key, e[0]) for e in entries]
-        except ValueError:
-            doc.ambiguity[key] = "invalid source value"
+        except ValueError as exc:
+            doc.ambiguity[key] = (
+                "ambiguous context"
+                if str(exc) == "Unreliable field context"
+                else "invalid source value"
+            )
             continue
         if len({" ".join((v or "").casefold().split()) for v in values}) > 1:
             doc.ambiguity[key] = "conflicting candidates"
@@ -280,7 +422,7 @@ def parse(pages: list[str], digest: str) -> Document:
         )
     if doc.ambiguity:
         doc.error = "; ".join(f"{k}: {v}" for k, v in doc.ambiguity.items())
-    return doc
+    return enforce(doc, pages)
 
 
 def extract(data: bytes, *, source: list[str] | None = None) -> Document:

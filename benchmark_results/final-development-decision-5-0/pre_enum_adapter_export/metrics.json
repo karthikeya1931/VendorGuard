@@ -1,0 +1,885 @@
+{
+  "summary": [
+    {
+      "configuration": "deterministic",
+      "vendors": 10,
+      "documents": 30,
+      "classification_correct": 24,
+      "present_fields": 185,
+      "raw_exact_correct": 82,
+      "canonical_correct": 77,
+      "cacheable_complete_documents": 3,
+      "all_present_raw_documents": 2,
+      "all_present_canonical_documents": 2,
+      "mandatory_total": 160,
+      "mandatory_present": 75,
+      "mandatory_correct": 64,
+      "ambiguous_fields": 1,
+      "ambiguity_true_positive": 1,
+      "ambiguity_false_positives": 1,
+      "approved": 0,
+      "false_approvals": 0,
+      "straight_through_rate": 0.0,
+      "human_review_rate": 1.0,
+      "vendor_correction_rate": 0.2,
+      "revised_decision_agreement": 5,
+      "original_decision_agreement": 3,
+      "required_reason_case_agreement": 2,
+      "action_agreement": 2,
+      "specified_action_cases": 9,
+      "required_action_correct": 4,
+      "required_action_total": 6,
+      "median_vendor_ms": 208.55670000310056,
+      "p95_vendor_ms": 377.30399999418296,
+      "median_document_ms": 34.93624999828171,
+      "p95_document_ms": 53.7456000020029,
+      "actual_api_attempts": 0,
+      "primary_api_attempts": 0,
+      "api_errors": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "complete_cache_hits": 0,
+      "partial_cache_hits": 0,
+      "budget_limited_cases": 0,
+      "dependency_V09_demonstrated": false,
+      "raw_exact_accuracy": 0.44324324324324327,
+      "canonical_accuracy": 0.41621621621621624,
+      "classification_accuracy": 0.8,
+      "mandatory_completeness": 0.46875,
+      "mandatory_accuracy": 0.4,
+      "complete_cache_hit_rate": 0.0,
+      "provider_median_ms": null,
+      "provider_p95_ms": null
+    },
+    {
+      "configuration": "cold",
+      "vendors": 10,
+      "documents": 30,
+      "classification_correct": 25,
+      "present_fields": 185,
+      "raw_exact_correct": 108,
+      "canonical_correct": 102,
+      "cacheable_complete_documents": 7,
+      "all_present_raw_documents": 4,
+      "all_present_canonical_documents": 3,
+      "mandatory_total": 160,
+      "mandatory_present": 101,
+      "mandatory_correct": 88,
+      "ambiguous_fields": 1,
+      "ambiguity_true_positive": 1,
+      "ambiguity_false_positives": 1,
+      "approved": 0,
+      "false_approvals": 0,
+      "straight_through_rate": 0.0,
+      "human_review_rate": 1.0,
+      "vendor_correction_rate": 0.2,
+      "revised_decision_agreement": 5,
+      "original_decision_agreement": 3,
+      "required_reason_case_agreement": 2,
+      "action_agreement": 2,
+      "specified_action_cases": 9,
+      "required_action_correct": 4,
+      "required_action_total": 6,
+      "median_vendor_ms": 123390.07660000061,
+      "p95_vendor_ms": 244708.9330000017,
+      "median_document_ms": 60419.00750000059,
+      "p95_document_ms": 64381.55459999689,
+      "actual_api_attempts": 25,
+      "primary_api_attempts": 23,
+      "api_errors": 0,
+      "input_tokens": 14368,
+      "output_tokens": 4137,
+      "reasoning_tokens": 1574,
+      "estimated_cost_usd": 0.0039318800000000004,
+      "complete_cache_hits": 0,
+      "partial_cache_hits": 0,
+      "budget_limited_cases": 0,
+      "dependency_V09_demonstrated": false,
+      "raw_exact_accuracy": 0.5837837837837838,
+      "canonical_accuracy": 0.5513513513513514,
+      "classification_accuracy": 0.8333333333333334,
+      "mandatory_completeness": 0.63125,
+      "mandatory_accuracy": 0.55,
+      "complete_cache_hit_rate": 0.0,
+      "provider_median_ms": 703.7407000025269,
+      "provider_p95_ms": 2747.860999996192
+    },
+    {
+      "configuration": "warm",
+      "vendors": 10,
+      "documents": 30,
+      "classification_correct": 27,
+      "present_fields": 185,
+      "raw_exact_correct": 110,
+      "canonical_correct": 105,
+      "cacheable_complete_documents": 8,
+      "all_present_raw_documents": 5,
+      "all_present_canonical_documents": 3,
+      "mandatory_total": 160,
+      "mandatory_present": 103,
+      "mandatory_correct": 91,
+      "ambiguous_fields": 1,
+      "ambiguity_true_positive": 1,
+      "ambiguity_false_positives": 1,
+      "approved": 0,
+      "false_approvals": 0,
+      "straight_through_rate": 0.0,
+      "human_review_rate": 0.7,
+      "vendor_correction_rate": 0.2,
+      "revised_decision_agreement": 5,
+      "original_decision_agreement": 3,
+      "required_reason_case_agreement": 2,
+      "action_agreement": 2,
+      "specified_action_cases": 9,
+      "required_action_correct": 4,
+      "required_action_total": 6,
+      "median_vendor_ms": 90138.24845000636,
+      "p95_vendor_ms": 181905.1860000036,
+      "median_document_ms": 351.95440000097733,
+      "p95_document_ms": 120894.52150001307,
+      "actual_api_attempts": 12,
+      "primary_api_attempts": 12,
+      "api_errors": 0,
+      "input_tokens": 7446,
+      "output_tokens": 2017,
+      "reasoning_tokens": 630,
+      "estimated_cost_usd": 0.00199194,
+      "complete_cache_hits": 7,
+      "partial_cache_hits": 12,
+      "budget_limited_cases": 4,
+      "dependency_V09_demonstrated": false,
+      "raw_exact_accuracy": 0.5945945945945946,
+      "canonical_accuracy": 0.5675675675675675,
+      "classification_accuracy": 0.9,
+      "mandatory_completeness": 0.64375,
+      "mandatory_accuracy": 0.56875,
+      "complete_cache_hit_rate": 0.23333333333333334,
+      "provider_median_ms": 630.157550003787,
+      "provider_p95_ms": 1045.6558000005316,
+      "primary_api_calls_delta_vs_cold": 11,
+      "cache_comparison_unlimited_cases": 6,
+      "api_calls_avoided_unlimited_pairs": 2
+    }
+  ],
+  "robustness": [
+    {
+      "configuration": "deterministic",
+      "document_id": "R-scanned_gst",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "SCANNED",
+      "ambiguity": {},
+      "fields": {},
+      "reasons": [
+        "gst_certificate"
+      ],
+      "actions": [
+        {
+          "rule_code": "gst_certificate",
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "reupload_allowed": true,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "deterministic",
+      "document_id": "R-encrypted_pan",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "INVALID_FILE",
+      "ambiguity": {},
+      "fields": {},
+      "reasons": [
+        "pan_document"
+      ],
+      "actions": [
+        {
+          "rule_code": "pan_document",
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "reupload_allowed": true,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "deterministic",
+      "document_id": "R-incomplete_bank",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "UNCERTAIN",
+      "ambiguity": {
+        "account_holder_name": "missing",
+        "branch_name": "missing",
+        "account_number": "missing",
+        "ifsc": "missing",
+        "account_type": "missing"
+      },
+      "fields": {
+        "document_type": "bank_verification",
+        "account_holder_name": null,
+        "bank_name": "Sagarika Union Bank",
+        "branch_name": null,
+        "account_number": null,
+        "ifsc": null,
+        "account_type": null,
+        "micr": null,
+        "pan": null,
+        "certification_date": null
+      },
+      "reasons": [
+        "bank_verification"
+      ],
+      "actions": [
+        {
+          "rule_code": "bank_verification",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "deterministic",
+      "document_id": "R-invalid_gstin",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "UNCERTAIN",
+      "ambiguity": {
+        "registered_address": "missing"
+      },
+      "fields": {
+        "document_type": "gst_certificate",
+        "gstin": "24AABCL7712E1ZW",
+        "legal_name": "Lodestar Ceramics Private Limited",
+        "trade_name": "Lodestar Ceramics",
+        "constitution_of_business": "Private Limited Company",
+        "registered_address": null,
+        "registration_type": "Regular",
+        "valid_from": "2019-04-01",
+        "valid_to": null,
+        "issue_date": "2019-04-05"
+      },
+      "reasons": [
+        "gst_certificate",
+        "GSTIN_CHECKSUM",
+        "PAN_DOCUMENT_MISMATCH",
+        "PAN_NAME",
+        "BANK_HOLDER",
+        "GSTIN_PAN_DOCUMENT_MISMATCH",
+        "CROSS_GST_PAN_NAME",
+        "CROSS_GST_BANK_NAME"
+      ],
+      "actions": [
+        {
+          "rule_code": "gst_certificate",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "GSTIN_CHECKSUM",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "PAN_DOCUMENT_MISMATCH",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "BANK_HOLDER",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "GSTIN_PAN_DOCUMENT_MISMATCH",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "CROSS_GST_PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "CROSS_GST_BANK_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "deterministic",
+      "document_id": "R-conflicting_pan",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "CONFLICT",
+      "ambiguity": {
+        "pan": "conflicting candidates"
+      },
+      "fields": {
+        "document_type": "pan_document",
+        "pan": null,
+        "legal_name": "Quillstone Media Private Limited",
+        "date_of_incorporation": "2018-10-20"
+      },
+      "reasons": [
+        "pan_document",
+        "PAN_NAME",
+        "CROSS_GST_PAN_NAME"
+      ],
+      "actions": [
+        {
+          "rule_code": "pan_document",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "CROSS_GST_PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "deterministic",
+      "document_id": "R-unrelated_document",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "WRONG_TYPE",
+      "ambiguity": {},
+      "fields": {},
+      "reasons": [
+        "bank_verification"
+      ],
+      "actions": [
+        {
+          "rule_code": "bank_verification",
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "reupload_allowed": true,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "cold",
+      "document_id": "R-scanned_gst",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "SCANNED",
+      "ambiguity": {},
+      "fields": {},
+      "reasons": [
+        "gst_certificate"
+      ],
+      "actions": [
+        {
+          "rule_code": "gst_certificate",
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "reupload_allowed": true,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "cold",
+      "document_id": "R-encrypted_pan",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "INVALID_FILE",
+      "ambiguity": {},
+      "fields": {},
+      "reasons": [
+        "pan_document"
+      ],
+      "actions": [
+        {
+          "rule_code": "pan_document",
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "reupload_allowed": true,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "cold",
+      "document_id": "R-incomplete_bank",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "UNCERTAIN",
+      "ambiguity": {
+        "account_holder_name": "missing",
+        "account_number": "missing"
+      },
+      "fields": {
+        "document_type": "bank_verification",
+        "account_holder_name": null,
+        "bank_name": "Sagarika Union Bank",
+        "branch_name": "Harbour Road",
+        "account_number": null,
+        "ifsc": "SGUB0000221",
+        "account_type": "current",
+        "micr": null,
+        "pan": null,
+        "certification_date": null
+      },
+      "reasons": [
+        "bank_verification"
+      ],
+      "actions": [
+        {
+          "rule_code": "bank_verification",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "cold",
+      "document_id": "R-invalid_gstin",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "UNCERTAIN",
+      "ambiguity": {
+        "registered_address": "missing"
+      },
+      "fields": {
+        "document_type": "gst_certificate",
+        "gstin": "24AABCL7712E1ZW",
+        "legal_name": "Lodestar Ceramics Private Limited",
+        "trade_name": "Lodestar Ceramics",
+        "constitution_of_business": "Private Limited Company",
+        "registered_address": null,
+        "registration_type": "Regular",
+        "valid_from": "2019-04-01",
+        "valid_to": null,
+        "issue_date": "2019-04-05"
+      },
+      "reasons": [
+        "gst_certificate",
+        "GSTIN_CHECKSUM",
+        "PAN_DOCUMENT_MISMATCH",
+        "PAN_NAME",
+        "BANK_HOLDER",
+        "GSTIN_PAN_DOCUMENT_MISMATCH",
+        "CROSS_GST_PAN_NAME",
+        "CROSS_GST_BANK_NAME"
+      ],
+      "actions": [
+        {
+          "rule_code": "gst_certificate",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "GSTIN_CHECKSUM",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "PAN_DOCUMENT_MISMATCH",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "BANK_HOLDER",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "GSTIN_PAN_DOCUMENT_MISMATCH",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "CROSS_GST_PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "CROSS_GST_BANK_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "cold",
+      "document_id": "R-conflicting_pan",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "CONFLICT",
+      "ambiguity": {
+        "pan": "conflicting candidates"
+      },
+      "fields": {
+        "document_type": "pan_document",
+        "pan": null,
+        "legal_name": "Quillstone Media Private Limited",
+        "date_of_incorporation": "2018-10-20"
+      },
+      "reasons": [
+        "pan_document",
+        "PAN_NAME",
+        "CROSS_GST_PAN_NAME"
+      ],
+      "actions": [
+        {
+          "rule_code": "pan_document",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "CROSS_GST_PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "cold",
+      "document_id": "R-unrelated_document",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "WRONG_TYPE",
+      "ambiguity": {},
+      "fields": {},
+      "reasons": [
+        "bank_verification"
+      ],
+      "actions": [
+        {
+          "rule_code": "bank_verification",
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "reupload_allowed": true,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "warm",
+      "document_id": "R-scanned_gst",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "SCANNED",
+      "ambiguity": {},
+      "fields": {},
+      "reasons": [
+        "gst_certificate"
+      ],
+      "actions": [
+        {
+          "rule_code": "gst_certificate",
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "reupload_allowed": true,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "warm",
+      "document_id": "R-encrypted_pan",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "INVALID_FILE",
+      "ambiguity": {},
+      "fields": {},
+      "reasons": [
+        "pan_document"
+      ],
+      "actions": [
+        {
+          "rule_code": "pan_document",
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "reupload_allowed": true,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "warm",
+      "document_id": "R-incomplete_bank",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "TRANSIENT",
+      "ambiguity": {
+        "account_holder_name": "missing",
+        "account_number": "missing"
+      },
+      "fields": {
+        "document_type": "bank_verification",
+        "account_holder_name": null,
+        "bank_name": "Sagarika Union Bank",
+        "branch_name": "Harbour Road",
+        "account_number": null,
+        "ifsc": "SGUB0000221",
+        "account_type": "current",
+        "micr": null,
+        "pan": null,
+        "certification_date": null
+      },
+      "reasons": [
+        "bank_verification"
+      ],
+      "actions": [
+        {
+          "rule_code": "bank_verification",
+          "resolution_owner": "SYSTEM",
+          "action_type": "RETRY_PROCESSING",
+          "reupload_allowed": false,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": true
+    },
+    {
+      "configuration": "warm",
+      "document_id": "R-invalid_gstin",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "TRANSIENT",
+      "ambiguity": {
+        "registered_address": "missing"
+      },
+      "fields": {
+        "document_type": "gst_certificate",
+        "gstin": "24AABCL7712E1ZW",
+        "legal_name": "Lodestar Ceramics Private Limited",
+        "trade_name": "Lodestar Ceramics",
+        "constitution_of_business": "Private Limited Company",
+        "registered_address": null,
+        "registration_type": "Regular",
+        "valid_from": "2019-04-01",
+        "valid_to": null,
+        "issue_date": "2019-04-05"
+      },
+      "reasons": [
+        "gst_certificate",
+        "GSTIN_CHECKSUM",
+        "PAN_DOCUMENT_MISMATCH",
+        "PAN_NAME",
+        "BANK_HOLDER",
+        "GSTIN_PAN_DOCUMENT_MISMATCH",
+        "CROSS_GST_PAN_NAME",
+        "CROSS_GST_BANK_NAME"
+      ],
+      "actions": [
+        {
+          "rule_code": "gst_certificate",
+          "resolution_owner": "SYSTEM",
+          "action_type": "RETRY_PROCESSING",
+          "reupload_allowed": false,
+          "human_review_required": false
+        },
+        {
+          "rule_code": "GSTIN_CHECKSUM",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "PAN_DOCUMENT_MISMATCH",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "BANK_HOLDER",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "GSTIN_PAN_DOCUMENT_MISMATCH",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "CROSS_GST_PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "CROSS_GST_BANK_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        }
+      ],
+      "budget_limited": true
+    },
+    {
+      "configuration": "warm",
+      "document_id": "R-conflicting_pan",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "CONFLICT",
+      "ambiguity": {
+        "pan": "conflicting candidates"
+      },
+      "fields": {
+        "document_type": "pan_document",
+        "pan": null,
+        "legal_name": "Quillstone Media Private Limited",
+        "date_of_incorporation": "2018-10-20"
+      },
+      "reasons": [
+        "pan_document",
+        "PAN_NAME",
+        "CROSS_GST_PAN_NAME"
+      ],
+      "actions": [
+        {
+          "rule_code": "pan_document",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        },
+        {
+          "rule_code": "CROSS_GST_PAN_NAME",
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "reupload_allowed": false,
+          "human_review_required": true
+        }
+      ],
+      "budget_limited": false
+    },
+    {
+      "configuration": "warm",
+      "document_id": "R-unrelated_document",
+      "decision": "PENDING",
+      "approval_prevented": true,
+      "failure_type": "WRONG_TYPE",
+      "ambiguity": {},
+      "fields": {},
+      "reasons": [
+        "bank_verification"
+      ],
+      "actions": [
+        {
+          "rule_code": "bank_verification",
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "reupload_allowed": true,
+          "human_review_required": false
+        }
+      ],
+      "budget_limited": false
+    }
+  ]
+}

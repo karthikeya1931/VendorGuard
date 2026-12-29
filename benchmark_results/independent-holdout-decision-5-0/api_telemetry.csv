@@ -1,0 +1,10 @@
+cumulative_request_index,vendor,status,schema,requested_fields,provider_ms,input_tokens,output_tokens,reasoning_tokens,estimated_cost_usd
+38,H01,response_received,document_classification,[],657.9052000015508,676,117,43,0.00015704
+39,H01,response_received,document_extraction,"[""constitution_of_business"", ""gstin"", ""issue_date"", ""legal_name"", ""registered_address"", ""registration_type"", ""valid_from""]",770.6217000086326,775,300,22,0.00023975
+40,H02,response_received,document_extraction,"[""date_of_incorporation"", ""legal_name"", ""pan""]",649.8204999952577,550,164,17,0.00015254
+41,H02,response_received,document_classification,[],730.9795000037411,614,182,35,0.0001699
+42,H02,response_received,document_extraction,"[""account_holder_name"", ""account_number"", ""account_type"", ""bank_name"", ""branch_name"", ""ifsc""]",1053.4486999968067,687,410,172,0.00026439
+43,H03,response_received,extraction,"[""valid_from""]",570.0460999942152,556,59,10,0.00011576
+44,H03,response_received,document_extraction,"[""date_of_incorporation"", ""legal_name"", ""pan""]",499.1604999959236,510,147,10,0.00013962
+45,H03,response_received,document_extraction,"[""account_holder_name"", ""account_number"", ""account_type"", ""branch_name"", ""ifsc""]",729.317399993306,780,252,27,0.00022332000000000002
+46,H04,response_received,document_extraction,"[""account_holder_name"", ""certification_date""]",598.7140999932308,582,99,14,0.00013458

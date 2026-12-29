@@ -1,0 +1,35 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED_FOR_LIVE",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "semantic-3.3",
+  "extractor": "layout-5.3.schema-7",
+  "policy": "decision-5.0",
+  "reference_date": "2026-12-28",
+  "development_primary_pdfs": 30,
+  "development_challenges": 6,
+  "independent_vendors": 5,
+  "independent_pdfs": 15,
+  "recommended": {
+    "inference_attempts": 96,
+    "preflight_attempts": 2,
+    "total_http_attempts": 98,
+    "estimated_cap_usd": 0.35,
+    "allocations": {
+      "development_cold": 60,
+      "holdout_cold": 24,
+      "warm_unresolved": 12
+    },
+    "time_forecast_minutes": [
+      30,
+      120
+    ]
+  },
+  "pessimistic": {
+    "inference_attempts": 408,
+    "preflight_attempts": 2,
+    "total_http_attempts": 410,
+    "estimated_cap_usd": 1.5,
+    "min_daily_windows_at_100_rpd": 5
+  },
+  "new_live_calls": 0
+}

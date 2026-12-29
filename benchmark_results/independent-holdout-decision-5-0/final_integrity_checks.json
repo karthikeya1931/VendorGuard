@@ -1,0 +1,9 @@
+{
+  "dataset_freeze.json": true,
+  "development_artifact_freeze.json": true,
+  "production": true,
+  "original_artifacts": true,
+  "inference_authorization": true,
+  "warm_zero_inference": true,
+  "approved_model_only": true
+}

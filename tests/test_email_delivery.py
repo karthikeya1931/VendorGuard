@@ -49,9 +49,9 @@ def test_mail_after_commit_and_retry_dedup(db, smtp, monkeypatch):
     monkeypatch.setattr(mail, "smtp_send", sender)
     result = portal.submit(review, values, True)
     assert result.status == "APPROVED" and len(observed) == 1
-    body = observed[0].get_content()
+    body = observed[0].get_body(preferencelist=("plain",)).get_content()
     assert result.application_id in body and "APPROVED" in body
-    assert review["resume_token"] in body
+    assert review["resume_token"] not in body
     assert "000000000101" not in body
     persisted = rows(db, "SELECT body,status,attempts FROM email_outbox")[0]
     assert review["resume_token"] not in persisted[0]
@@ -65,8 +65,14 @@ def test_pending_mail_has_correction_instructions(db, smtp):
         review, review["form"] | {"email": "vendor@inbox.local"}, True
     )
     assert result.status == "PENDING"
-    assert "corrected corporate PAN" in smtp[0].get_content()
-    assert result.application_id in smtp[0].get_content()
+    assert (
+        "corrected corporate PAN"
+        in smtp[0].get_body(preferencelist=("plain",)).get_content()
+    )
+    assert (
+        result.application_id
+        in smtp[0].get_body(preferencelist=("plain",)).get_content()
+    )
 
 
 @pytest.mark.parametrize("state", ["failed", "unknown"])

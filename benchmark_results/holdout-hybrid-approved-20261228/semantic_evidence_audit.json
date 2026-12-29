@@ -1,0 +1,50 @@
+[
+  {
+    "configuration": "hybrid_cold",
+    "vendor_id": "V01",
+    "document_type": "gst_certificate",
+    "field": "valid_from",
+    "original_page_grounded": true,
+    "cache_hit": false
+  },
+  {
+    "configuration": "hybrid_cold",
+    "vendor_id": "V01",
+    "document_type": "bank_verification",
+    "field": "bank_name",
+    "original_page_grounded": true,
+    "cache_hit": false
+  },
+  {
+    "configuration": "hybrid_cold",
+    "vendor_id": "V08",
+    "document_type": "gst_certificate",
+    "field": "valid_from",
+    "original_page_grounded": true,
+    "cache_hit": false
+  },
+  {
+    "configuration": "hybrid_warm",
+    "vendor_id": "V01",
+    "document_type": "gst_certificate",
+    "field": "valid_from",
+    "original_page_grounded": true,
+    "cache_hit": true
+  },
+  {
+    "configuration": "hybrid_warm",
+    "vendor_id": "V01",
+    "document_type": "bank_verification",
+    "field": "bank_name",
+    "original_page_grounded": true,
+    "cache_hit": true
+  },
+  {
+    "configuration": "hybrid_warm",
+    "vendor_id": "V08",
+    "document_type": "gst_certificate",
+    "field": "valid_from",
+    "original_page_grounded": true,
+    "cache_hit": true
+  }
+]

@@ -12,3 +12,9 @@ uploads/
 __pycache__/
 .*cache/
 .coverage*
+*.log
+*.tmp
+htmlcov/
+coverage.xml
+.vscode/settings.json
+ci-reports/

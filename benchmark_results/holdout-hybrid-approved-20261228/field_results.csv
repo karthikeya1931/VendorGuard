@@ -1,0 +1,631 @@
+configuration,document_id,field,runtime_field,status,expected,actual,correct,strict_equal,evidence_contract_valid,ambiguity,strategy
+deterministic_only,V01-gst_certificate,gstin,gstin,present,33AAKCK4182M1Z5,33AAKCK4182M1Z5,True,True,True,,table
+deterministic_only,V01-gst_certificate,legal_name,legal_name,present,KAVERI LOOMWORKS PRIVATE LIMITED,Kaveri Loomworks Private Limited,True,False,True,,table
+deterministic_only,V01-gst_certificate,trade_name,trade_name,present,KAVERI LOOMWORKS,SYNTHETIC — FOR SOFTWARE TESTING ONLY,False,False,True,,table
+deterministic_only,V01-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,Private Limited Company,True,False,True,,table
+deterministic_only,V01-gst_certificate,registered_address,registered_address,present,"Plot 14, Weavers Industrial Estate, Perundurai Road Thenmalai Nagar, Erode, Tamil Nadu - 638999","Plot 14, Weavers Industrial Estate, Perundurai Road, Thenmalai",False,False,True,,adjacent
+deterministic_only,V01-gst_certificate,registration_type,registration_type,present,REGULAR,Regular,True,False,True,,table
+deterministic_only,V01-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,missing,
+deterministic_only,V01-gst_certificate,validity_end_date,valid_to,not_applicable_marker,,,True,True,,,
+deterministic_only,V01-gst_certificate,certificate_issue_date,issue_date,present,2017-07-12,2017-07-12,True,True,True,,table
+deterministic_only,V01-pan_document,pan,pan,present,AAKCK4182M,,False,False,,,
+deterministic_only,V01-pan_document,legal_name,legal_name,present,KAVERI LOOMWORKS PRIVATE LIMITED,,False,False,,,
+deterministic_only,V01-pan_document,date_of_incorporation,date_of_incorporation,present,2015-06-18,,False,False,,,
+deterministic_only,V01-bank_verification,legal_name,account_holder_name,present,KAVERI LOOMWORKS PRIVATE LIMITED,Kaveri Loomworks Private Limited,True,False,True,,table
+deterministic_only,V01-bank_verification,bank_name,bank_name,present,NARMADA CREST BANK,,False,False,,missing,
+deterministic_only,V01-bank_verification,branch_name,branch_name,present,ERODE TEXTILE MARKET,Erode Textile Market,True,False,True,,table
+deterministic_only,V01-bank_verification,account_number,account_number,present,004512309876,004512309876,True,True,True,,table
+deterministic_only,V01-bank_verification,ifsc,ifsc,present,NCRB0000417,NCRB0000417,True,True,True,,table
+deterministic_only,V01-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+deterministic_only,V01-bank_verification,micr,micr,present,638999002,,False,False,,,
+deterministic_only,V01-bank_verification,pan,pan,present,AAKCK4182M,,False,False,,,
+deterministic_only,V01-bank_verification,certification_date,certification_date,present,2026-11-04,2026-11-04,True,True,True,,inline
+deterministic_only,V02-gst_certificate,gstin,gstin,present,27AAHCB7351Q1Z1,,False,False,,,
+deterministic_only,V02-gst_certificate,legal_name,legal_name,present,BRIGHTFORGE COMPONENTS PRIVATE LIMITED,,False,False,,,
+deterministic_only,V02-gst_certificate,trade_name,trade_name,present,BRIGHTFORGE,,False,False,,,
+deterministic_only,V02-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+deterministic_only,V02-gst_certificate,registered_address,registered_address,present,"Gat No. 221, Sahyadri Tooling Park, Chakri Phata Taluka Khed, Pune District, Maharashtra - 410999",,False,False,,,
+deterministic_only,V02-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+deterministic_only,V02-gst_certificate,validity_start_date,valid_from,present,2018-04-16,,False,False,,,
+deterministic_only,V02-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+deterministic_only,V02-gst_certificate,certificate_issue_date,issue_date,present,2018-04-20,,False,False,,,
+deterministic_only,V02-pan_document,pan,pan,present,AAHCB7351Q,,False,False,,,
+deterministic_only,V02-pan_document,legal_name,legal_name,present,BRIGHTFORGE COMPONENTS PRIVATE LIMITED,,False,False,,,
+deterministic_only,V02-pan_document,date_of_incorporation,date_of_incorporation,present,2018-02-09,,False,False,,,
+deterministic_only,V02-bank_verification,legal_name,account_holder_name,present,BRIGHTFORGE COMPONENTS PRIVATE LIMITED,,False,False,,,
+deterministic_only,V02-bank_verification,bank_name,bank_name,present,DECCAN MERIDIAN BANK,,False,False,,,
+deterministic_only,V02-bank_verification,branch_name,branch_name,present,CHAKRI INDUSTRIAL AREA,,False,False,,,
+deterministic_only,V02-bank_verification,account_number,account_number,present,000078451236,,False,False,,,
+deterministic_only,V02-bank_verification,ifsc,ifsc,present,DMRD0001093,,False,False,,,
+deterministic_only,V02-bank_verification,account_type,account_type,present,CASH_CREDIT,,False,False,,,
+deterministic_only,V02-bank_verification,micr,micr,missing,,,True,True,,,
+deterministic_only,V02-bank_verification,pan,pan,missing,,,True,True,,,
+deterministic_only,V02-bank_verification,certification_date,certification_date,present,2026-10-28,,False,False,,,
+deterministic_only,V03-gst_certificate,gstin,gstin,present,19ABDCS2904H1ZD,,False,False,,,
+deterministic_only,V03-gst_certificate,legal_name,legal_name,present,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,,False,False,,,
+deterministic_only,V03-gst_certificate,trade_name,trade_name,present,SUNDARBAN FRESHLINK,,False,False,,,
+deterministic_only,V03-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+deterministic_only,V03-gst_certificate,registered_address,registered_address,present,"Unit 3B, Second Floor, Harit Vanijya Bhawan Block EN, Sector 7, Lavanhrad New Town North 24 Parganas, West Bengal - 700999",,False,False,,,
+deterministic_only,V03-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+deterministic_only,V03-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,,
+deterministic_only,V03-gst_certificate,validity_end_date,valid_to,not_applicable_marker,,,True,True,,,
+deterministic_only,V03-gst_certificate,certificate_issue_date,issue_date,present,2019-01-08,,False,False,,,
+deterministic_only,V03-pan_document,pan,pan,present,ABDCS2904H,ABDCS2904H,True,True,True,,table
+deterministic_only,V03-pan_document,legal_name,legal_name,present,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,True,True,True,,table
+deterministic_only,V03-pan_document,date_of_incorporation,date_of_incorporation,present,2016-11-23,2016-11-23,True,True,True,,adjacent
+deterministic_only,V03-bank_verification,legal_name,account_holder_name,present,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V03-bank_verification,bank_name,bank_name,present,EASTERN DELTA CO-OPERATIVE BANK,,False,False,,missing,
+deterministic_only,V03-bank_verification,branch_name,branch_name,present,LAVANHRAD NEW TOWN SECTOR 7,,False,False,,missing,
+deterministic_only,V03-bank_verification,account_number,account_number,present,0923100045678,0923100045678,True,True,True,,adjacent
+deterministic_only,V03-bank_verification,ifsc,ifsc,present,EDCB0000092,,False,False,,missing,
+deterministic_only,V03-bank_verification,account_type,account_type,present,CURRENT,,False,False,,missing,
+deterministic_only,V03-bank_verification,micr,micr,present,700999014,700999014,True,True,True,,adjacent
+deterministic_only,V03-bank_verification,pan,pan,missing,,,True,True,,,
+deterministic_only,V03-bank_verification,certification_date,certification_date,missing,,,True,True,,,
+deterministic_only,V04-gst_certificate,gstin,gstin,present,08AAJCA6620F1ZT,08AAJCA6620F1ZT,True,True,True,,table
+deterministic_only,V04-gst_certificate,legal_name,legal_name,present,ARAVALLI DIGITAL PRINT PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V04-gst_certificate,trade_name,trade_name,present,ARAVALLI PRINTS,Aravalli Prints,True,False,True,,table
+deterministic_only,V04-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,missing,
+deterministic_only,V04-gst_certificate,registered_address,registered_address,present,"E-47, Gulmohar Udyog Vihar Amerpur Extension, Jaipur, Rajasthan - 302999",,False,False,,missing,
+deterministic_only,V04-gst_certificate,registration_type,registration_type,present,REGULAR,Regular,True,False,True,,table
+deterministic_only,V04-gst_certificate,validity_start_date,valid_from,present,2019-10-01,,False,False,,missing,
+deterministic_only,V04-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+deterministic_only,V04-gst_certificate,certificate_issue_date,issue_date,present,2019-10-09,,False,False,,missing,
+deterministic_only,V04-pan_document,pan,pan,present,AAJCA6620F,,False,False,,,
+deterministic_only,V04-pan_document,legal_name,legal_name,present,ARAVALLI DIGITAL PRINT PRIVATE LIMITED,,False,False,,,
+deterministic_only,V04-pan_document,date_of_incorporation,date_of_incorporation,present,2019-08-05,,False,False,,,
+deterministic_only,V04-bank_verification,legal_name,account_holder_name,present,ARAVALLI DIGITAL PRINT PRIVATE LIMITED,,False,False,,,
+deterministic_only,V04-bank_verification,bank_name,bank_name,present,THAR UNITY BANK,,False,False,,,
+deterministic_only,V04-bank_verification,branch_name,branch_name,present,AMERPUR EXTENSION,,False,False,,,
+deterministic_only,V04-bank_verification,account_number,account_number,present,60210004387,,False,False,,,
+deterministic_only,V04-bank_verification,ifsc,ifsc,present,THUB0006021,,False,False,,,
+deterministic_only,V04-bank_verification,account_type,account_type,present,CURRENT,,False,False,,,
+deterministic_only,V04-bank_verification,micr,micr,missing,,,True,True,,,
+deterministic_only,V04-bank_verification,pan,pan,missing,,,True,True,,,
+deterministic_only,V04-bank_verification,certification_date,certification_date,present,2026-12-02,,False,False,,,
+deterministic_only,V05-gst_certificate,gstin,gstin,present,29AAFCN8013K1Z6,,False,False,,,
+deterministic_only,V05-gst_certificate,legal_name,legal_name,present,NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED,,False,False,,,
+deterministic_only,V05-gst_certificate,trade_name,trade_name,present,NILGIRI BIOPACK,,False,False,,,
+deterministic_only,V05-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+deterministic_only,V05-gst_certificate,registered_address,registered_address,present,"Survey No. 88/2, Kadamba Green Industrial Layout Hosahalli Cross, Mysuru, Karnataka - 570999",,False,False,,,
+deterministic_only,V05-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+deterministic_only,V05-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,,
+deterministic_only,V05-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+deterministic_only,V05-gst_certificate,certificate_issue_date,issue_date,present,2021-05-14,,False,False,,,
+deterministic_only,V05-pan_document,pan,pan,present,AAFCN8013K,,False,False,,missing,
+deterministic_only,V05-pan_document,legal_name,legal_name,present,NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V05-pan_document,date_of_incorporation,date_of_incorporation,present,2014-03-27,2014-03-27,True,True,True,,table
+deterministic_only,V05-bank_verification,legal_name,account_holder_name,present,NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED,Nilgiri Biopack Industries Private Limited,True,False,True,,table
+deterministic_only,V05-bank_verification,bank_name,bank_name,present,CAUVERY TRUST BANK,,False,False,,missing,
+deterministic_only,V05-bank_verification,branch_name,branch_name,present,MYSURU HOSAHALLI,Mysuru Hosahalli,True,False,True,,table
+deterministic_only,V05-bank_verification,account_number,account_number,present,001700560034,,False,False,,missing,
+deterministic_only,V05-bank_verification,ifsc,ifsc,present,CVTB0000017,CVTB0000017,True,True,True,,table
+deterministic_only,V05-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+deterministic_only,V05-bank_verification,micr,micr,present,570999003,570999003,True,True,True,,table
+deterministic_only,V05-bank_verification,pan,pan,present,AAFCN8013K,,False,False,,,
+deterministic_only,V05-bank_verification,certification_date,certification_date,present,2026-09-30,,False,False,,invalid source value,
+deterministic_only,V06-gst_certificate,gstin,gstin,present,23AAECV5097R1ZJ,23AAECV5097R1ZJ,True,True,True,,table
+deterministic_only,V06-gst_certificate,legal_name,legal_name,present,VINDHYA INFRA SERVICES PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V06-gst_certificate,trade_name,trade_name,present,VINDHYA INFRA,Vindhya Infra,True,False,True,,table
+deterministic_only,V06-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,missing,
+deterministic_only,V06-gst_certificate,registered_address,registered_address,present,"302, Shilpa Trade Centre, Ring Road Square Narmadapur Colony, Indore, Madhya Pradesh - 452999",,False,False,,missing,
+deterministic_only,V06-gst_certificate,registration_type,registration_type,present,CASUAL_TAXABLE_PERSON,,False,False,,missing,
+deterministic_only,V06-gst_certificate,validity_start_date,valid_from,present,2023-04-01,,False,False,,missing,
+deterministic_only,V06-gst_certificate,validity_end_date,valid_to,present,2028-03-31,,False,False,,,
+deterministic_only,V06-gst_certificate,certificate_issue_date,issue_date,present,2023-03-22,,False,False,,invalid source value,
+deterministic_only,V06-pan_document,pan,pan,present,AAECV5097R,,False,False,,,
+deterministic_only,V06-pan_document,legal_name,legal_name,present,VINDHYA INFRA SERVICES PRIVATE LIMITED,,False,False,,,
+deterministic_only,V06-pan_document,date_of_incorporation,date_of_incorporation,present,2012-09-14,,False,False,,,
+deterministic_only,V06-bank_verification,legal_name,account_holder_name,present,VINDHYA INFRA SERVICES PRIVATE LIMITED,Vindhya Infra Services Pvt Ltd,True,False,True,,adjacent
+deterministic_only,V06-bank_verification,bank_name,bank_name,present,MALWA SAHYOG BANK,,False,False,,missing,
+deterministic_only,V06-bank_verification,branch_name,branch_name,present,RING ROAD INDORE,Ring Road Indore,True,False,True,,adjacent
+deterministic_only,V06-bank_verification,account_number,account_number,present,35001200077810,35001200077810,True,True,True,,adjacent
+deterministic_only,V06-bank_verification,ifsc,ifsc,present,MLSB0000350,MLSB0000350,True,True,True,,adjacent
+deterministic_only,V06-bank_verification,account_type,account_type,present,OVERDRAFT,,False,False,,missing,
+deterministic_only,V06-bank_verification,micr,micr,missing,,,True,True,,,
+deterministic_only,V06-bank_verification,pan,pan,missing,,,True,True,,,
+deterministic_only,V06-bank_verification,certification_date,certification_date,present,2026-12-03,,False,False,,,
+deterministic_only,V07-gst_certificate,gstin,gstin,present,30AAGCK3348B1Z4,,False,False,,,
+deterministic_only,V07-gst_certificate,legal_name,legal_name,present,KONKAN MARINE SUPPLIES PRIVATE LIMITED,,False,False,,,
+deterministic_only,V07-gst_certificate,trade_name,trade_name,present,KONKAN MARINE,,False,False,,,
+deterministic_only,V07-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+deterministic_only,V07-gst_certificate,registered_address,registered_address,present,"Shed 9, Harbourline Estate, Zuari Jetty Road Vasco da Gama, South Goa, Goa - 403999",,False,False,,,
+deterministic_only,V07-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+deterministic_only,V07-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,,
+deterministic_only,V07-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+deterministic_only,V07-gst_certificate,certificate_issue_date,issue_date,present,2017-08-02,,False,False,,,
+deterministic_only,V07-pan_document,pan,pan,present,AAGCK3348B,,False,False,,missing,
+deterministic_only,V07-pan_document,legal_name,legal_name,present,KONKAN MARINE SUPPLIES PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V07-pan_document,date_of_incorporation,date_of_incorporation,present,2017-01-31,2017-01-31,True,True,True,,adjacent
+deterministic_only,V07-bank_verification,legal_name,account_holder_name,present,KONKAN MARINE SUPPLIES PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V07-bank_verification,bank_name,bank_name,present,WESTCOAST MERCANTILE BANK,,False,False,,missing,
+deterministic_only,V07-bank_verification,branch_name,branch_name,present,ZUARI JETTY ROAD,,False,False,,missing,
+deterministic_only,V07-bank_verification,account_number,account_number,present,007890012345,,False,False,,missing,
+deterministic_only,V07-bank_verification,ifsc,ifsc,present,WCMB0000789,WCMB0000789,True,True,True,,table
+deterministic_only,V07-bank_verification,account_type,account_type,present,CURRENT,,False,False,,missing,
+deterministic_only,V07-bank_verification,micr,micr,present,403999007,403999007,True,True,True,,table
+deterministic_only,V07-bank_verification,pan,pan,missing,,,True,True,,,
+deterministic_only,V07-bank_verification,certification_date,certification_date,present,2026-11-19,,False,False,,,
+deterministic_only,V08-gst_certificate,gstin,gstin,present,22AAMCS9175D1Z6,22AAMCS9175D1Z6,True,True,True,,adjacent
+deterministic_only,V08-gst_certificate,legal_name,legal_name,present,SATPURA ELECTRICALS PRIVATE LIMITED,Satpura Electricals Private Limited,True,False,True,,table
+deterministic_only,V08-gst_certificate,trade_name,trade_name,present,SATPURA ELECTRICALS,Satpura Electricals,True,False,True,,table
+deterministic_only,V08-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,Private Limited Company,True,False,True,,table
+deterministic_only,V08-gst_certificate,registered_address,registered_address,present,"Khasra 45/1, Urla Link Road Bhanpuri, Raipur, Chhattisgarh - 492999","Khasra 45/1, Urla Link Road, Bhanpuri, Raipur, Chhattisgarh - 492999",True,False,True,,table
+deterministic_only,V08-gst_certificate,registration_type,registration_type,present,REGULAR,Regular,True,False,True,,table
+deterministic_only,V08-gst_certificate,validity_start_date,valid_from,present,2020-09-01,,False,False,,missing,
+deterministic_only,V08-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+deterministic_only,V08-gst_certificate,certificate_issue_date,issue_date,present,2020-09-07,2020-09-07,True,True,True,,table
+deterministic_only,V08-pan_document,pan,pan,present,AAMCS9157D,AAMCS9157D,True,True,True,,adjacent
+deterministic_only,V08-pan_document,legal_name,legal_name,present,SATPURA ELECTRICALS PRIVATE LIMITED,Satpura Electricals Private Limited,True,False,True,,adjacent
+deterministic_only,V08-pan_document,date_of_incorporation,date_of_incorporation,present,2020-07-22,,False,False,,invalid source value,
+deterministic_only,V08-bank_verification,legal_name,account_holder_name,present,SATPURA ELECTRICALS PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V08-bank_verification,bank_name,bank_name,present,MAHANADI NATIONAL BANK,,False,False,,missing,
+deterministic_only,V08-bank_verification,branch_name,branch_name,present,BHANPURI,:,False,False,True,,table
+deterministic_only,V08-bank_verification,account_number,account_number,present,50100234567890,,False,False,,invalid source value,
+deterministic_only,V08-bank_verification,ifsc,ifsc,present,MHNB0000501,,False,False,,invalid source value,
+deterministic_only,V08-bank_verification,account_type,account_type,present,CURRENT,,False,False,,missing,
+deterministic_only,V08-bank_verification,micr,micr,missing,,,True,True,,,
+deterministic_only,V08-bank_verification,pan,pan,present,AAMCS9175D,,False,False,,invalid source value,
+deterministic_only,V08-bank_verification,certification_date,certification_date,missing,,,True,True,,,
+deterministic_only,V09-gst_certificate,gstin,gstin,present,36AANCP2286J1ZW,,False,False,,,
+deterministic_only,V09-gst_certificate,legal_name,legal_name,present,PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED,,False,False,,,
+deterministic_only,V09-gst_certificate,trade_name,trade_name,present,PEREGRINE OFFICE MART,,False,False,,,
+deterministic_only,V09-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+deterministic_only,V09-gst_certificate,registered_address,registered_address,present,"H.No. 6-3-19/A, Falcon Enclave Madhuvan Colony, Hyderabad, Telangana - 500999",,False,False,,,
+deterministic_only,V09-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+deterministic_only,V09-gst_certificate,validity_start_date,valid_from,present,2021-06-01,,False,False,,,
+deterministic_only,V09-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+deterministic_only,V09-gst_certificate,certificate_issue_date,issue_date,present,2021-06-10,,False,False,,,
+deterministic_only,V09-pan_document,pan,pan,present,AANCP2286J,,False,False,,,
+deterministic_only,V09-pan_document,legal_name,legal_name,present,PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED,,False,False,,,
+deterministic_only,V09-pan_document,date_of_incorporation,date_of_incorporation,present,2021-04-12,,False,False,,,
+deterministic_only,V09-bank_verification,legal_name,account_holder_name,present,PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V09-bank_verification,bank_name,bank_name,present,NARMADA CREST BANK,,False,False,,missing,
+deterministic_only,V09-bank_verification,branch_name,branch_name,present,ERODE TEXTILE MARKET,Erode Textile Market,True,False,True,,table
+deterministic_only,V09-bank_verification,account_number,account_number,present,004512309876,,False,False,,missing,
+deterministic_only,V09-bank_verification,ifsc,ifsc,present,NCRB0000417,NCRB0000417,True,True,True,,table
+deterministic_only,V09-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+deterministic_only,V09-bank_verification,micr,micr,missing,,,True,True,,,
+deterministic_only,V09-bank_verification,pan,pan,missing,,,True,True,,,
+deterministic_only,V09-bank_verification,certification_date,certification_date,present,2026-12-10,,False,False,,,
+deterministic_only,V10-gst_certificate,gstin,gstin,present,05AAQCH4471N1ZZ,,False,False,,missing,
+deterministic_only,V10-gst_certificate,legal_name,legal_name,present,HIMADRI SAFETY GEAR PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V10-gst_certificate,trade_name,trade_name,present,HIMADRI SAFETYWORKS,Himadri SafetyWorks,True,False,True,,table
+deterministic_only,V10-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,missing,
+deterministic_only,V10-gst_certificate,registered_address,registered_address,present,"Khata 112, Selaqui Extension, Chakrata Road Dehradun, Uttarakhand - 248999",,False,False,,missing,
+deterministic_only,V10-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,missing,
+deterministic_only,V10-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,missing,
+deterministic_only,V10-gst_certificate,validity_end_date,valid_to,not_applicable_marker,,,True,True,,,
+deterministic_only,V10-gst_certificate,certificate_issue_date,issue_date,present,2018-02-19,,False,False,,missing,
+deterministic_only,V10-pan_document,pan,pan,present,AAQCH4471N,AAQCH4471N,True,True,True,,table
+deterministic_only,V10-pan_document,legal_name,legal_name,present,HIMADRI SAFETY GEAR PRIVATE LIMITED,,False,False,,missing,
+deterministic_only,V10-pan_document,date_of_incorporation,date_of_incorporation,present,2016-05-03,2016-05-03,True,True,True,,table
+deterministic_only,V10-bank_verification,legal_name,account_holder_name,present,HIMADRI SAFETY GEAR PRIVATE LIMITED,Himadri Safety Gear Private Limited,True,False,True,,table
+deterministic_only,V10-bank_verification,bank_name,bank_name,present,GANGA VALLEY BANK,,False,False,,missing,
+deterministic_only,V10-bank_verification,branch_name,branch_name,present,SELAQUI,Selaqui,True,False,True,,table
+deterministic_only,V10-bank_verification,account_number,account_number,ambiguous,,009812004567,False,False,True,,table
+deterministic_only,V10-bank_verification,ifsc,ifsc,present,GGVB0000098,GGVB0000098,True,True,True,,table
+deterministic_only,V10-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+deterministic_only,V10-bank_verification,micr,micr,present,248999004,248999004,True,True,True,,table
+deterministic_only,V10-bank_verification,pan,pan,missing,,,True,True,,,
+deterministic_only,V10-bank_verification,certification_date,certification_date,missing,,,True,True,,,
+hybrid_cold,V01-gst_certificate,gstin,gstin,present,33AAKCK4182M1Z5,33AAKCK4182M1Z5,True,True,True,,table
+hybrid_cold,V01-gst_certificate,legal_name,legal_name,present,KAVERI LOOMWORKS PRIVATE LIMITED,Kaveri Loomworks Private Limited,True,False,True,,table
+hybrid_cold,V01-gst_certificate,trade_name,trade_name,present,KAVERI LOOMWORKS,SYNTHETIC — FOR SOFTWARE TESTING ONLY,False,False,True,,table
+hybrid_cold,V01-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,Private Limited Company,True,False,True,,table
+hybrid_cold,V01-gst_certificate,registered_address,registered_address,present,"Plot 14, Weavers Industrial Estate, Perundurai Road Thenmalai Nagar, Erode, Tamil Nadu - 638999","Plot 14, Weavers Industrial Estate, Perundurai Road, Thenmalai",False,False,True,,adjacent
+hybrid_cold,V01-gst_certificate,registration_type,registration_type,present,REGULAR,Regular,True,False,True,,table
+hybrid_cold,V01-gst_certificate,validity_start_date,valid_from,present,2017-07-01,2017-07-01,True,True,True,missing,semantic
+hybrid_cold,V01-gst_certificate,validity_end_date,valid_to,not_applicable_marker,,,True,True,,,
+hybrid_cold,V01-gst_certificate,certificate_issue_date,issue_date,present,2017-07-12,2017-07-12,True,True,True,,table
+hybrid_cold,V01-pan_document,pan,pan,present,AAKCK4182M,,False,False,,,
+hybrid_cold,V01-pan_document,legal_name,legal_name,present,KAVERI LOOMWORKS PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V01-pan_document,date_of_incorporation,date_of_incorporation,present,2015-06-18,,False,False,,,
+hybrid_cold,V01-bank_verification,legal_name,account_holder_name,present,KAVERI LOOMWORKS PRIVATE LIMITED,Kaveri Loomworks Private Limited,True,False,True,,table
+hybrid_cold,V01-bank_verification,bank_name,bank_name,present,NARMADA CREST BANK,Narmada Crest Bank,True,False,True,missing,semantic
+hybrid_cold,V01-bank_verification,branch_name,branch_name,present,ERODE TEXTILE MARKET,Erode Textile Market,True,False,True,,table
+hybrid_cold,V01-bank_verification,account_number,account_number,present,004512309876,004512309876,True,True,True,,table
+hybrid_cold,V01-bank_verification,ifsc,ifsc,present,NCRB0000417,NCRB0000417,True,True,True,,table
+hybrid_cold,V01-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+hybrid_cold,V01-bank_verification,micr,micr,present,638999002,,False,False,,,
+hybrid_cold,V01-bank_verification,pan,pan,present,AAKCK4182M,,False,False,,,
+hybrid_cold,V01-bank_verification,certification_date,certification_date,present,2026-11-04,2026-11-04,True,True,True,,inline
+hybrid_cold,V02-gst_certificate,gstin,gstin,present,27AAHCB7351Q1Z1,,False,False,,,
+hybrid_cold,V02-gst_certificate,legal_name,legal_name,present,BRIGHTFORGE COMPONENTS PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V02-gst_certificate,trade_name,trade_name,present,BRIGHTFORGE,,False,False,,,
+hybrid_cold,V02-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_cold,V02-gst_certificate,registered_address,registered_address,present,"Gat No. 221, Sahyadri Tooling Park, Chakri Phata Taluka Khed, Pune District, Maharashtra - 410999",,False,False,,,
+hybrid_cold,V02-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_cold,V02-gst_certificate,validity_start_date,valid_from,present,2018-04-16,,False,False,,,
+hybrid_cold,V02-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_cold,V02-gst_certificate,certificate_issue_date,issue_date,present,2018-04-20,,False,False,,,
+hybrid_cold,V02-pan_document,pan,pan,present,AAHCB7351Q,,False,False,,,
+hybrid_cold,V02-pan_document,legal_name,legal_name,present,BRIGHTFORGE COMPONENTS PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V02-pan_document,date_of_incorporation,date_of_incorporation,present,2018-02-09,,False,False,,,
+hybrid_cold,V02-bank_verification,legal_name,account_holder_name,present,BRIGHTFORGE COMPONENTS PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V02-bank_verification,bank_name,bank_name,present,DECCAN MERIDIAN BANK,,False,False,,,
+hybrid_cold,V02-bank_verification,branch_name,branch_name,present,CHAKRI INDUSTRIAL AREA,,False,False,,,
+hybrid_cold,V02-bank_verification,account_number,account_number,present,000078451236,,False,False,,,
+hybrid_cold,V02-bank_verification,ifsc,ifsc,present,DMRD0001093,,False,False,,,
+hybrid_cold,V02-bank_verification,account_type,account_type,present,CASH_CREDIT,,False,False,,,
+hybrid_cold,V02-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_cold,V02-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_cold,V02-bank_verification,certification_date,certification_date,present,2026-10-28,,False,False,,,
+hybrid_cold,V03-gst_certificate,gstin,gstin,present,19ABDCS2904H1ZD,,False,False,,,
+hybrid_cold,V03-gst_certificate,legal_name,legal_name,present,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V03-gst_certificate,trade_name,trade_name,present,SUNDARBAN FRESHLINK,,False,False,,,
+hybrid_cold,V03-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_cold,V03-gst_certificate,registered_address,registered_address,present,"Unit 3B, Second Floor, Harit Vanijya Bhawan Block EN, Sector 7, Lavanhrad New Town North 24 Parganas, West Bengal - 700999",,False,False,,,
+hybrid_cold,V03-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_cold,V03-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,,
+hybrid_cold,V03-gst_certificate,validity_end_date,valid_to,not_applicable_marker,,,True,True,,,
+hybrid_cold,V03-gst_certificate,certificate_issue_date,issue_date,present,2019-01-08,,False,False,,,
+hybrid_cold,V03-pan_document,pan,pan,present,ABDCS2904H,ABDCS2904H,True,True,True,,table
+hybrid_cold,V03-pan_document,legal_name,legal_name,present,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,True,True,True,,table
+hybrid_cold,V03-pan_document,date_of_incorporation,date_of_incorporation,present,2016-11-23,2016-11-23,True,True,True,,adjacent
+hybrid_cold,V03-bank_verification,legal_name,account_holder_name,present,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V03-bank_verification,bank_name,bank_name,present,EASTERN DELTA CO-OPERATIVE BANK,,False,False,,missing,
+hybrid_cold,V03-bank_verification,branch_name,branch_name,present,LAVANHRAD NEW TOWN SECTOR 7,,False,False,,missing,
+hybrid_cold,V03-bank_verification,account_number,account_number,present,0923100045678,0923100045678,True,True,True,,adjacent
+hybrid_cold,V03-bank_verification,ifsc,ifsc,present,EDCB0000092,,False,False,,missing,
+hybrid_cold,V03-bank_verification,account_type,account_type,present,CURRENT,,False,False,,missing,
+hybrid_cold,V03-bank_verification,micr,micr,present,700999014,700999014,True,True,True,,adjacent
+hybrid_cold,V03-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_cold,V03-bank_verification,certification_date,certification_date,missing,,,True,True,,,
+hybrid_cold,V04-gst_certificate,gstin,gstin,present,08AAJCA6620F1ZT,08AAJCA6620F1ZT,True,True,True,,table
+hybrid_cold,V04-gst_certificate,legal_name,legal_name,present,ARAVALLI DIGITAL PRINT PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V04-gst_certificate,trade_name,trade_name,present,ARAVALLI PRINTS,Aravalli Prints,True,False,True,,table
+hybrid_cold,V04-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,missing,
+hybrid_cold,V04-gst_certificate,registered_address,registered_address,present,"E-47, Gulmohar Udyog Vihar Amerpur Extension, Jaipur, Rajasthan - 302999",,False,False,,missing,
+hybrid_cold,V04-gst_certificate,registration_type,registration_type,present,REGULAR,Regular,True,False,True,,table
+hybrid_cold,V04-gst_certificate,validity_start_date,valid_from,present,2019-10-01,,False,False,,missing,
+hybrid_cold,V04-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_cold,V04-gst_certificate,certificate_issue_date,issue_date,present,2019-10-09,,False,False,,missing,
+hybrid_cold,V04-pan_document,pan,pan,present,AAJCA6620F,,False,False,,,
+hybrid_cold,V04-pan_document,legal_name,legal_name,present,ARAVALLI DIGITAL PRINT PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V04-pan_document,date_of_incorporation,date_of_incorporation,present,2019-08-05,,False,False,,,
+hybrid_cold,V04-bank_verification,legal_name,account_holder_name,present,ARAVALLI DIGITAL PRINT PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V04-bank_verification,bank_name,bank_name,present,THAR UNITY BANK,,False,False,,,
+hybrid_cold,V04-bank_verification,branch_name,branch_name,present,AMERPUR EXTENSION,,False,False,,,
+hybrid_cold,V04-bank_verification,account_number,account_number,present,60210004387,,False,False,,,
+hybrid_cold,V04-bank_verification,ifsc,ifsc,present,THUB0006021,,False,False,,,
+hybrid_cold,V04-bank_verification,account_type,account_type,present,CURRENT,,False,False,,,
+hybrid_cold,V04-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_cold,V04-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_cold,V04-bank_verification,certification_date,certification_date,present,2026-12-02,,False,False,,,
+hybrid_cold,V05-gst_certificate,gstin,gstin,present,29AAFCN8013K1Z6,,False,False,,,
+hybrid_cold,V05-gst_certificate,legal_name,legal_name,present,NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V05-gst_certificate,trade_name,trade_name,present,NILGIRI BIOPACK,,False,False,,,
+hybrid_cold,V05-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_cold,V05-gst_certificate,registered_address,registered_address,present,"Survey No. 88/2, Kadamba Green Industrial Layout Hosahalli Cross, Mysuru, Karnataka - 570999",,False,False,,,
+hybrid_cold,V05-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_cold,V05-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,,
+hybrid_cold,V05-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_cold,V05-gst_certificate,certificate_issue_date,issue_date,present,2021-05-14,,False,False,,,
+hybrid_cold,V05-pan_document,pan,pan,present,AAFCN8013K,,False,False,,missing,
+hybrid_cold,V05-pan_document,legal_name,legal_name,present,NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V05-pan_document,date_of_incorporation,date_of_incorporation,present,2014-03-27,2014-03-27,True,True,True,,table
+hybrid_cold,V05-bank_verification,legal_name,account_holder_name,present,NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED,Nilgiri Biopack Industries Private Limited,True,False,True,,table
+hybrid_cold,V05-bank_verification,bank_name,bank_name,present,CAUVERY TRUST BANK,,False,False,,missing,
+hybrid_cold,V05-bank_verification,branch_name,branch_name,present,MYSURU HOSAHALLI,Mysuru Hosahalli,True,False,True,,table
+hybrid_cold,V05-bank_verification,account_number,account_number,present,001700560034,,False,False,,missing,
+hybrid_cold,V05-bank_verification,ifsc,ifsc,present,CVTB0000017,CVTB0000017,True,True,True,,table
+hybrid_cold,V05-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+hybrid_cold,V05-bank_verification,micr,micr,present,570999003,570999003,True,True,True,,table
+hybrid_cold,V05-bank_verification,pan,pan,present,AAFCN8013K,,False,False,,,
+hybrid_cold,V05-bank_verification,certification_date,certification_date,present,2026-09-30,,False,False,,invalid source value,
+hybrid_cold,V06-gst_certificate,gstin,gstin,present,23AAECV5097R1ZJ,23AAECV5097R1ZJ,True,True,True,,table
+hybrid_cold,V06-gst_certificate,legal_name,legal_name,present,VINDHYA INFRA SERVICES PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V06-gst_certificate,trade_name,trade_name,present,VINDHYA INFRA,Vindhya Infra,True,False,True,,table
+hybrid_cold,V06-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,missing,
+hybrid_cold,V06-gst_certificate,registered_address,registered_address,present,"302, Shilpa Trade Centre, Ring Road Square Narmadapur Colony, Indore, Madhya Pradesh - 452999",,False,False,,missing,
+hybrid_cold,V06-gst_certificate,registration_type,registration_type,present,CASUAL_TAXABLE_PERSON,,False,False,,missing,
+hybrid_cold,V06-gst_certificate,validity_start_date,valid_from,present,2023-04-01,,False,False,,missing,
+hybrid_cold,V06-gst_certificate,validity_end_date,valid_to,present,2028-03-31,,False,False,,,
+hybrid_cold,V06-gst_certificate,certificate_issue_date,issue_date,present,2023-03-22,,False,False,,invalid source value,
+hybrid_cold,V06-pan_document,pan,pan,present,AAECV5097R,,False,False,,,
+hybrid_cold,V06-pan_document,legal_name,legal_name,present,VINDHYA INFRA SERVICES PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V06-pan_document,date_of_incorporation,date_of_incorporation,present,2012-09-14,,False,False,,,
+hybrid_cold,V06-bank_verification,legal_name,account_holder_name,present,VINDHYA INFRA SERVICES PRIVATE LIMITED,Vindhya Infra Services Pvt Ltd,True,False,True,,adjacent
+hybrid_cold,V06-bank_verification,bank_name,bank_name,present,MALWA SAHYOG BANK,,False,False,,missing,
+hybrid_cold,V06-bank_verification,branch_name,branch_name,present,RING ROAD INDORE,Ring Road Indore,True,False,True,,adjacent
+hybrid_cold,V06-bank_verification,account_number,account_number,present,35001200077810,35001200077810,True,True,True,,adjacent
+hybrid_cold,V06-bank_verification,ifsc,ifsc,present,MLSB0000350,MLSB0000350,True,True,True,,adjacent
+hybrid_cold,V06-bank_verification,account_type,account_type,present,OVERDRAFT,,False,False,,missing,
+hybrid_cold,V06-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_cold,V06-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_cold,V06-bank_verification,certification_date,certification_date,present,2026-12-03,,False,False,,,
+hybrid_cold,V07-gst_certificate,gstin,gstin,present,30AAGCK3348B1Z4,,False,False,,,
+hybrid_cold,V07-gst_certificate,legal_name,legal_name,present,KONKAN MARINE SUPPLIES PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V07-gst_certificate,trade_name,trade_name,present,KONKAN MARINE,,False,False,,,
+hybrid_cold,V07-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_cold,V07-gst_certificate,registered_address,registered_address,present,"Shed 9, Harbourline Estate, Zuari Jetty Road Vasco da Gama, South Goa, Goa - 403999",,False,False,,,
+hybrid_cold,V07-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_cold,V07-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,,
+hybrid_cold,V07-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_cold,V07-gst_certificate,certificate_issue_date,issue_date,present,2017-08-02,,False,False,,,
+hybrid_cold,V07-pan_document,pan,pan,present,AAGCK3348B,,False,False,,missing,
+hybrid_cold,V07-pan_document,legal_name,legal_name,present,KONKAN MARINE SUPPLIES PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V07-pan_document,date_of_incorporation,date_of_incorporation,present,2017-01-31,2017-01-31,True,True,True,,adjacent
+hybrid_cold,V07-bank_verification,legal_name,account_holder_name,present,KONKAN MARINE SUPPLIES PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V07-bank_verification,bank_name,bank_name,present,WESTCOAST MERCANTILE BANK,,False,False,,missing,
+hybrid_cold,V07-bank_verification,branch_name,branch_name,present,ZUARI JETTY ROAD,,False,False,,missing,
+hybrid_cold,V07-bank_verification,account_number,account_number,present,007890012345,,False,False,,missing,
+hybrid_cold,V07-bank_verification,ifsc,ifsc,present,WCMB0000789,WCMB0000789,True,True,True,,table
+hybrid_cold,V07-bank_verification,account_type,account_type,present,CURRENT,,False,False,,missing,
+hybrid_cold,V07-bank_verification,micr,micr,present,403999007,403999007,True,True,True,,table
+hybrid_cold,V07-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_cold,V07-bank_verification,certification_date,certification_date,present,2026-11-19,,False,False,,,
+hybrid_cold,V08-gst_certificate,gstin,gstin,present,22AAMCS9175D1Z6,22AAMCS9175D1Z6,True,True,True,,adjacent
+hybrid_cold,V08-gst_certificate,legal_name,legal_name,present,SATPURA ELECTRICALS PRIVATE LIMITED,Satpura Electricals Private Limited,True,False,True,,table
+hybrid_cold,V08-gst_certificate,trade_name,trade_name,present,SATPURA ELECTRICALS,Satpura Electricals,True,False,True,,table
+hybrid_cold,V08-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,Private Limited Company,True,False,True,,table
+hybrid_cold,V08-gst_certificate,registered_address,registered_address,present,"Khasra 45/1, Urla Link Road Bhanpuri, Raipur, Chhattisgarh - 492999","Khasra 45/1, Urla Link Road, Bhanpuri, Raipur, Chhattisgarh - 492999",True,False,True,,table
+hybrid_cold,V08-gst_certificate,registration_type,registration_type,present,REGULAR,Regular,True,False,True,,table
+hybrid_cold,V08-gst_certificate,validity_start_date,valid_from,present,2020-09-01,2020-09-01,True,True,True,missing,semantic
+hybrid_cold,V08-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_cold,V08-gst_certificate,certificate_issue_date,issue_date,present,2020-09-07,2020-09-07,True,True,True,,table
+hybrid_cold,V08-pan_document,pan,pan,present,AAMCS9157D,AAMCS9157D,True,True,True,,adjacent
+hybrid_cold,V08-pan_document,legal_name,legal_name,present,SATPURA ELECTRICALS PRIVATE LIMITED,Satpura Electricals Private Limited,True,False,True,,adjacent
+hybrid_cold,V08-pan_document,date_of_incorporation,date_of_incorporation,present,2020-07-22,,False,False,,invalid source value,
+hybrid_cold,V08-bank_verification,legal_name,account_holder_name,present,SATPURA ELECTRICALS PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V08-bank_verification,bank_name,bank_name,present,MAHANADI NATIONAL BANK,,False,False,,missing,
+hybrid_cold,V08-bank_verification,branch_name,branch_name,present,BHANPURI,:,False,False,True,,table
+hybrid_cold,V08-bank_verification,account_number,account_number,present,50100234567890,,False,False,,invalid source value,
+hybrid_cold,V08-bank_verification,ifsc,ifsc,present,MHNB0000501,,False,False,,invalid source value,
+hybrid_cold,V08-bank_verification,account_type,account_type,present,CURRENT,,False,False,,missing,
+hybrid_cold,V08-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_cold,V08-bank_verification,pan,pan,present,AAMCS9175D,,False,False,,invalid source value,
+hybrid_cold,V08-bank_verification,certification_date,certification_date,missing,,,True,True,,,
+hybrid_cold,V09-gst_certificate,gstin,gstin,present,36AANCP2286J1ZW,,False,False,,,
+hybrid_cold,V09-gst_certificate,legal_name,legal_name,present,PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V09-gst_certificate,trade_name,trade_name,present,PEREGRINE OFFICE MART,,False,False,,,
+hybrid_cold,V09-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_cold,V09-gst_certificate,registered_address,registered_address,present,"H.No. 6-3-19/A, Falcon Enclave Madhuvan Colony, Hyderabad, Telangana - 500999",,False,False,,,
+hybrid_cold,V09-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_cold,V09-gst_certificate,validity_start_date,valid_from,present,2021-06-01,,False,False,,,
+hybrid_cold,V09-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_cold,V09-gst_certificate,certificate_issue_date,issue_date,present,2021-06-10,,False,False,,,
+hybrid_cold,V09-pan_document,pan,pan,present,AANCP2286J,,False,False,,,
+hybrid_cold,V09-pan_document,legal_name,legal_name,present,PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED,,False,False,,,
+hybrid_cold,V09-pan_document,date_of_incorporation,date_of_incorporation,present,2021-04-12,,False,False,,,
+hybrid_cold,V09-bank_verification,legal_name,account_holder_name,present,PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V09-bank_verification,bank_name,bank_name,present,NARMADA CREST BANK,,False,False,,missing,
+hybrid_cold,V09-bank_verification,branch_name,branch_name,present,ERODE TEXTILE MARKET,Erode Textile Market,True,False,True,,table
+hybrid_cold,V09-bank_verification,account_number,account_number,present,004512309876,,False,False,,missing,
+hybrid_cold,V09-bank_verification,ifsc,ifsc,present,NCRB0000417,NCRB0000417,True,True,True,,table
+hybrid_cold,V09-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+hybrid_cold,V09-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_cold,V09-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_cold,V09-bank_verification,certification_date,certification_date,present,2026-12-10,,False,False,,,
+hybrid_cold,V10-gst_certificate,gstin,gstin,present,05AAQCH4471N1ZZ,,False,False,,missing,
+hybrid_cold,V10-gst_certificate,legal_name,legal_name,present,HIMADRI SAFETY GEAR PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V10-gst_certificate,trade_name,trade_name,present,HIMADRI SAFETYWORKS,Himadri SafetyWorks,True,False,True,,table
+hybrid_cold,V10-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,missing,
+hybrid_cold,V10-gst_certificate,registered_address,registered_address,present,"Khata 112, Selaqui Extension, Chakrata Road Dehradun, Uttarakhand - 248999",,False,False,,missing,
+hybrid_cold,V10-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,missing,
+hybrid_cold,V10-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,missing,
+hybrid_cold,V10-gst_certificate,validity_end_date,valid_to,not_applicable_marker,,,True,True,,,
+hybrid_cold,V10-gst_certificate,certificate_issue_date,issue_date,present,2018-02-19,,False,False,,missing,
+hybrid_cold,V10-pan_document,pan,pan,present,AAQCH4471N,AAQCH4471N,True,True,True,,table
+hybrid_cold,V10-pan_document,legal_name,legal_name,present,HIMADRI SAFETY GEAR PRIVATE LIMITED,,False,False,,missing,
+hybrid_cold,V10-pan_document,date_of_incorporation,date_of_incorporation,present,2016-05-03,2016-05-03,True,True,True,,table
+hybrid_cold,V10-bank_verification,legal_name,account_holder_name,present,HIMADRI SAFETY GEAR PRIVATE LIMITED,Himadri Safety Gear Private Limited,True,False,True,,table
+hybrid_cold,V10-bank_verification,bank_name,bank_name,present,GANGA VALLEY BANK,,False,False,,missing,
+hybrid_cold,V10-bank_verification,branch_name,branch_name,present,SELAQUI,Selaqui,True,False,True,,table
+hybrid_cold,V10-bank_verification,account_number,account_number,ambiguous,,009812004567,False,False,True,,table
+hybrid_cold,V10-bank_verification,ifsc,ifsc,present,GGVB0000098,GGVB0000098,True,True,True,,table
+hybrid_cold,V10-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+hybrid_cold,V10-bank_verification,micr,micr,present,248999004,248999004,True,True,True,,table
+hybrid_cold,V10-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_cold,V10-bank_verification,certification_date,certification_date,missing,,,True,True,,,
+hybrid_warm,V01-gst_certificate,gstin,gstin,present,33AAKCK4182M1Z5,33AAKCK4182M1Z5,True,True,True,,table
+hybrid_warm,V01-gst_certificate,legal_name,legal_name,present,KAVERI LOOMWORKS PRIVATE LIMITED,Kaveri Loomworks Private Limited,True,False,True,,table
+hybrid_warm,V01-gst_certificate,trade_name,trade_name,present,KAVERI LOOMWORKS,SYNTHETIC — FOR SOFTWARE TESTING ONLY,False,False,True,,table
+hybrid_warm,V01-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,Private Limited Company,True,False,True,,table
+hybrid_warm,V01-gst_certificate,registered_address,registered_address,present,"Plot 14, Weavers Industrial Estate, Perundurai Road Thenmalai Nagar, Erode, Tamil Nadu - 638999","Plot 14, Weavers Industrial Estate, Perundurai Road, Thenmalai",False,False,True,,adjacent
+hybrid_warm,V01-gst_certificate,registration_type,registration_type,present,REGULAR,Regular,True,False,True,,table
+hybrid_warm,V01-gst_certificate,validity_start_date,valid_from,present,2017-07-01,2017-07-01,True,True,True,missing,semantic
+hybrid_warm,V01-gst_certificate,validity_end_date,valid_to,not_applicable_marker,,,True,True,,,
+hybrid_warm,V01-gst_certificate,certificate_issue_date,issue_date,present,2017-07-12,2017-07-12,True,True,True,,table
+hybrid_warm,V01-pan_document,pan,pan,present,AAKCK4182M,,False,False,,,
+hybrid_warm,V01-pan_document,legal_name,legal_name,present,KAVERI LOOMWORKS PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V01-pan_document,date_of_incorporation,date_of_incorporation,present,2015-06-18,,False,False,,,
+hybrid_warm,V01-bank_verification,legal_name,account_holder_name,present,KAVERI LOOMWORKS PRIVATE LIMITED,Kaveri Loomworks Private Limited,True,False,True,,table
+hybrid_warm,V01-bank_verification,bank_name,bank_name,present,NARMADA CREST BANK,Narmada Crest Bank,True,False,True,missing,semantic
+hybrid_warm,V01-bank_verification,branch_name,branch_name,present,ERODE TEXTILE MARKET,Erode Textile Market,True,False,True,,table
+hybrid_warm,V01-bank_verification,account_number,account_number,present,004512309876,004512309876,True,True,True,,table
+hybrid_warm,V01-bank_verification,ifsc,ifsc,present,NCRB0000417,NCRB0000417,True,True,True,,table
+hybrid_warm,V01-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+hybrid_warm,V01-bank_verification,micr,micr,present,638999002,,False,False,,,
+hybrid_warm,V01-bank_verification,pan,pan,present,AAKCK4182M,,False,False,,,
+hybrid_warm,V01-bank_verification,certification_date,certification_date,present,2026-11-04,2026-11-04,True,True,True,,inline
+hybrid_warm,V02-gst_certificate,gstin,gstin,present,27AAHCB7351Q1Z1,,False,False,,,
+hybrid_warm,V02-gst_certificate,legal_name,legal_name,present,BRIGHTFORGE COMPONENTS PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V02-gst_certificate,trade_name,trade_name,present,BRIGHTFORGE,,False,False,,,
+hybrid_warm,V02-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_warm,V02-gst_certificate,registered_address,registered_address,present,"Gat No. 221, Sahyadri Tooling Park, Chakri Phata Taluka Khed, Pune District, Maharashtra - 410999",,False,False,,,
+hybrid_warm,V02-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_warm,V02-gst_certificate,validity_start_date,valid_from,present,2018-04-16,,False,False,,,
+hybrid_warm,V02-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_warm,V02-gst_certificate,certificate_issue_date,issue_date,present,2018-04-20,,False,False,,,
+hybrid_warm,V02-pan_document,pan,pan,present,AAHCB7351Q,,False,False,,,
+hybrid_warm,V02-pan_document,legal_name,legal_name,present,BRIGHTFORGE COMPONENTS PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V02-pan_document,date_of_incorporation,date_of_incorporation,present,2018-02-09,,False,False,,,
+hybrid_warm,V02-bank_verification,legal_name,account_holder_name,present,BRIGHTFORGE COMPONENTS PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V02-bank_verification,bank_name,bank_name,present,DECCAN MERIDIAN BANK,,False,False,,,
+hybrid_warm,V02-bank_verification,branch_name,branch_name,present,CHAKRI INDUSTRIAL AREA,,False,False,,,
+hybrid_warm,V02-bank_verification,account_number,account_number,present,000078451236,,False,False,,,
+hybrid_warm,V02-bank_verification,ifsc,ifsc,present,DMRD0001093,,False,False,,,
+hybrid_warm,V02-bank_verification,account_type,account_type,present,CASH_CREDIT,,False,False,,,
+hybrid_warm,V02-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_warm,V02-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_warm,V02-bank_verification,certification_date,certification_date,present,2026-10-28,,False,False,,,
+hybrid_warm,V03-gst_certificate,gstin,gstin,present,19ABDCS2904H1ZD,,False,False,,,
+hybrid_warm,V03-gst_certificate,legal_name,legal_name,present,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V03-gst_certificate,trade_name,trade_name,present,SUNDARBAN FRESHLINK,,False,False,,,
+hybrid_warm,V03-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_warm,V03-gst_certificate,registered_address,registered_address,present,"Unit 3B, Second Floor, Harit Vanijya Bhawan Block EN, Sector 7, Lavanhrad New Town North 24 Parganas, West Bengal - 700999",,False,False,,,
+hybrid_warm,V03-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_warm,V03-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,,
+hybrid_warm,V03-gst_certificate,validity_end_date,valid_to,not_applicable_marker,,,True,True,,,
+hybrid_warm,V03-gst_certificate,certificate_issue_date,issue_date,present,2019-01-08,,False,False,,,
+hybrid_warm,V03-pan_document,pan,pan,present,ABDCS2904H,ABDCS2904H,True,True,True,,table
+hybrid_warm,V03-pan_document,legal_name,legal_name,present,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,True,True,True,,table
+hybrid_warm,V03-pan_document,date_of_incorporation,date_of_incorporation,present,2016-11-23,2016-11-23,True,True,True,,adjacent
+hybrid_warm,V03-bank_verification,legal_name,account_holder_name,present,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V03-bank_verification,bank_name,bank_name,present,EASTERN DELTA CO-OPERATIVE BANK,,False,False,,missing,
+hybrid_warm,V03-bank_verification,branch_name,branch_name,present,LAVANHRAD NEW TOWN SECTOR 7,,False,False,,missing,
+hybrid_warm,V03-bank_verification,account_number,account_number,present,0923100045678,0923100045678,True,True,True,,adjacent
+hybrid_warm,V03-bank_verification,ifsc,ifsc,present,EDCB0000092,,False,False,,missing,
+hybrid_warm,V03-bank_verification,account_type,account_type,present,CURRENT,,False,False,,missing,
+hybrid_warm,V03-bank_verification,micr,micr,present,700999014,700999014,True,True,True,,adjacent
+hybrid_warm,V03-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_warm,V03-bank_verification,certification_date,certification_date,missing,,,True,True,,,
+hybrid_warm,V04-gst_certificate,gstin,gstin,present,08AAJCA6620F1ZT,08AAJCA6620F1ZT,True,True,True,,table
+hybrid_warm,V04-gst_certificate,legal_name,legal_name,present,ARAVALLI DIGITAL PRINT PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V04-gst_certificate,trade_name,trade_name,present,ARAVALLI PRINTS,Aravalli Prints,True,False,True,,table
+hybrid_warm,V04-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,missing,
+hybrid_warm,V04-gst_certificate,registered_address,registered_address,present,"E-47, Gulmohar Udyog Vihar Amerpur Extension, Jaipur, Rajasthan - 302999",,False,False,,missing,
+hybrid_warm,V04-gst_certificate,registration_type,registration_type,present,REGULAR,Regular,True,False,True,,table
+hybrid_warm,V04-gst_certificate,validity_start_date,valid_from,present,2019-10-01,,False,False,,missing,
+hybrid_warm,V04-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_warm,V04-gst_certificate,certificate_issue_date,issue_date,present,2019-10-09,,False,False,,missing,
+hybrid_warm,V04-pan_document,pan,pan,present,AAJCA6620F,,False,False,,,
+hybrid_warm,V04-pan_document,legal_name,legal_name,present,ARAVALLI DIGITAL PRINT PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V04-pan_document,date_of_incorporation,date_of_incorporation,present,2019-08-05,,False,False,,,
+hybrid_warm,V04-bank_verification,legal_name,account_holder_name,present,ARAVALLI DIGITAL PRINT PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V04-bank_verification,bank_name,bank_name,present,THAR UNITY BANK,,False,False,,,
+hybrid_warm,V04-bank_verification,branch_name,branch_name,present,AMERPUR EXTENSION,,False,False,,,
+hybrid_warm,V04-bank_verification,account_number,account_number,present,60210004387,,False,False,,,
+hybrid_warm,V04-bank_verification,ifsc,ifsc,present,THUB0006021,,False,False,,,
+hybrid_warm,V04-bank_verification,account_type,account_type,present,CURRENT,,False,False,,,
+hybrid_warm,V04-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_warm,V04-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_warm,V04-bank_verification,certification_date,certification_date,present,2026-12-02,,False,False,,,
+hybrid_warm,V05-gst_certificate,gstin,gstin,present,29AAFCN8013K1Z6,,False,False,,,
+hybrid_warm,V05-gst_certificate,legal_name,legal_name,present,NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V05-gst_certificate,trade_name,trade_name,present,NILGIRI BIOPACK,,False,False,,,
+hybrid_warm,V05-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_warm,V05-gst_certificate,registered_address,registered_address,present,"Survey No. 88/2, Kadamba Green Industrial Layout Hosahalli Cross, Mysuru, Karnataka - 570999",,False,False,,,
+hybrid_warm,V05-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_warm,V05-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,,
+hybrid_warm,V05-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_warm,V05-gst_certificate,certificate_issue_date,issue_date,present,2021-05-14,,False,False,,,
+hybrid_warm,V05-pan_document,pan,pan,present,AAFCN8013K,,False,False,,missing,
+hybrid_warm,V05-pan_document,legal_name,legal_name,present,NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V05-pan_document,date_of_incorporation,date_of_incorporation,present,2014-03-27,2014-03-27,True,True,True,,table
+hybrid_warm,V05-bank_verification,legal_name,account_holder_name,present,NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED,Nilgiri Biopack Industries Private Limited,True,False,True,,table
+hybrid_warm,V05-bank_verification,bank_name,bank_name,present,CAUVERY TRUST BANK,,False,False,,missing,
+hybrid_warm,V05-bank_verification,branch_name,branch_name,present,MYSURU HOSAHALLI,Mysuru Hosahalli,True,False,True,,table
+hybrid_warm,V05-bank_verification,account_number,account_number,present,001700560034,,False,False,,missing,
+hybrid_warm,V05-bank_verification,ifsc,ifsc,present,CVTB0000017,CVTB0000017,True,True,True,,table
+hybrid_warm,V05-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+hybrid_warm,V05-bank_verification,micr,micr,present,570999003,570999003,True,True,True,,table
+hybrid_warm,V05-bank_verification,pan,pan,present,AAFCN8013K,,False,False,,,
+hybrid_warm,V05-bank_verification,certification_date,certification_date,present,2026-09-30,,False,False,,invalid source value,
+hybrid_warm,V06-gst_certificate,gstin,gstin,present,23AAECV5097R1ZJ,23AAECV5097R1ZJ,True,True,True,,table
+hybrid_warm,V06-gst_certificate,legal_name,legal_name,present,VINDHYA INFRA SERVICES PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V06-gst_certificate,trade_name,trade_name,present,VINDHYA INFRA,Vindhya Infra,True,False,True,,table
+hybrid_warm,V06-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,missing,
+hybrid_warm,V06-gst_certificate,registered_address,registered_address,present,"302, Shilpa Trade Centre, Ring Road Square Narmadapur Colony, Indore, Madhya Pradesh - 452999",,False,False,,missing,
+hybrid_warm,V06-gst_certificate,registration_type,registration_type,present,CASUAL_TAXABLE_PERSON,,False,False,,missing,
+hybrid_warm,V06-gst_certificate,validity_start_date,valid_from,present,2023-04-01,,False,False,,missing,
+hybrid_warm,V06-gst_certificate,validity_end_date,valid_to,present,2028-03-31,,False,False,,,
+hybrid_warm,V06-gst_certificate,certificate_issue_date,issue_date,present,2023-03-22,,False,False,,invalid source value,
+hybrid_warm,V06-pan_document,pan,pan,present,AAECV5097R,,False,False,,,
+hybrid_warm,V06-pan_document,legal_name,legal_name,present,VINDHYA INFRA SERVICES PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V06-pan_document,date_of_incorporation,date_of_incorporation,present,2012-09-14,,False,False,,,
+hybrid_warm,V06-bank_verification,legal_name,account_holder_name,present,VINDHYA INFRA SERVICES PRIVATE LIMITED,Vindhya Infra Services Pvt Ltd,True,False,True,,adjacent
+hybrid_warm,V06-bank_verification,bank_name,bank_name,present,MALWA SAHYOG BANK,,False,False,,missing,
+hybrid_warm,V06-bank_verification,branch_name,branch_name,present,RING ROAD INDORE,Ring Road Indore,True,False,True,,adjacent
+hybrid_warm,V06-bank_verification,account_number,account_number,present,35001200077810,35001200077810,True,True,True,,adjacent
+hybrid_warm,V06-bank_verification,ifsc,ifsc,present,MLSB0000350,MLSB0000350,True,True,True,,adjacent
+hybrid_warm,V06-bank_verification,account_type,account_type,present,OVERDRAFT,,False,False,,missing,
+hybrid_warm,V06-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_warm,V06-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_warm,V06-bank_verification,certification_date,certification_date,present,2026-12-03,,False,False,,,
+hybrid_warm,V07-gst_certificate,gstin,gstin,present,30AAGCK3348B1Z4,,False,False,,,
+hybrid_warm,V07-gst_certificate,legal_name,legal_name,present,KONKAN MARINE SUPPLIES PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V07-gst_certificate,trade_name,trade_name,present,KONKAN MARINE,,False,False,,,
+hybrid_warm,V07-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_warm,V07-gst_certificate,registered_address,registered_address,present,"Shed 9, Harbourline Estate, Zuari Jetty Road Vasco da Gama, South Goa, Goa - 403999",,False,False,,,
+hybrid_warm,V07-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_warm,V07-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,,
+hybrid_warm,V07-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_warm,V07-gst_certificate,certificate_issue_date,issue_date,present,2017-08-02,,False,False,,,
+hybrid_warm,V07-pan_document,pan,pan,present,AAGCK3348B,,False,False,,missing,
+hybrid_warm,V07-pan_document,legal_name,legal_name,present,KONKAN MARINE SUPPLIES PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V07-pan_document,date_of_incorporation,date_of_incorporation,present,2017-01-31,2017-01-31,True,True,True,,adjacent
+hybrid_warm,V07-bank_verification,legal_name,account_holder_name,present,KONKAN MARINE SUPPLIES PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V07-bank_verification,bank_name,bank_name,present,WESTCOAST MERCANTILE BANK,,False,False,,missing,
+hybrid_warm,V07-bank_verification,branch_name,branch_name,present,ZUARI JETTY ROAD,,False,False,,missing,
+hybrid_warm,V07-bank_verification,account_number,account_number,present,007890012345,,False,False,,missing,
+hybrid_warm,V07-bank_verification,ifsc,ifsc,present,WCMB0000789,WCMB0000789,True,True,True,,table
+hybrid_warm,V07-bank_verification,account_type,account_type,present,CURRENT,,False,False,,missing,
+hybrid_warm,V07-bank_verification,micr,micr,present,403999007,403999007,True,True,True,,table
+hybrid_warm,V07-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_warm,V07-bank_verification,certification_date,certification_date,present,2026-11-19,,False,False,,,
+hybrid_warm,V08-gst_certificate,gstin,gstin,present,22AAMCS9175D1Z6,22AAMCS9175D1Z6,True,True,True,,adjacent
+hybrid_warm,V08-gst_certificate,legal_name,legal_name,present,SATPURA ELECTRICALS PRIVATE LIMITED,Satpura Electricals Private Limited,True,False,True,,table
+hybrid_warm,V08-gst_certificate,trade_name,trade_name,present,SATPURA ELECTRICALS,Satpura Electricals,True,False,True,,table
+hybrid_warm,V08-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,Private Limited Company,True,False,True,,table
+hybrid_warm,V08-gst_certificate,registered_address,registered_address,present,"Khasra 45/1, Urla Link Road Bhanpuri, Raipur, Chhattisgarh - 492999","Khasra 45/1, Urla Link Road, Bhanpuri, Raipur, Chhattisgarh - 492999",True,False,True,,table
+hybrid_warm,V08-gst_certificate,registration_type,registration_type,present,REGULAR,Regular,True,False,True,,table
+hybrid_warm,V08-gst_certificate,validity_start_date,valid_from,present,2020-09-01,2020-09-01,True,True,True,missing,semantic
+hybrid_warm,V08-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_warm,V08-gst_certificate,certificate_issue_date,issue_date,present,2020-09-07,2020-09-07,True,True,True,,table
+hybrid_warm,V08-pan_document,pan,pan,present,AAMCS9157D,AAMCS9157D,True,True,True,,adjacent
+hybrid_warm,V08-pan_document,legal_name,legal_name,present,SATPURA ELECTRICALS PRIVATE LIMITED,Satpura Electricals Private Limited,True,False,True,,adjacent
+hybrid_warm,V08-pan_document,date_of_incorporation,date_of_incorporation,present,2020-07-22,,False,False,,invalid source value,
+hybrid_warm,V08-bank_verification,legal_name,account_holder_name,present,SATPURA ELECTRICALS PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V08-bank_verification,bank_name,bank_name,present,MAHANADI NATIONAL BANK,,False,False,,missing,
+hybrid_warm,V08-bank_verification,branch_name,branch_name,present,BHANPURI,:,False,False,True,,table
+hybrid_warm,V08-bank_verification,account_number,account_number,present,50100234567890,,False,False,,invalid source value,
+hybrid_warm,V08-bank_verification,ifsc,ifsc,present,MHNB0000501,,False,False,,invalid source value,
+hybrid_warm,V08-bank_verification,account_type,account_type,present,CURRENT,,False,False,,missing,
+hybrid_warm,V08-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_warm,V08-bank_verification,pan,pan,present,AAMCS9175D,,False,False,,invalid source value,
+hybrid_warm,V08-bank_verification,certification_date,certification_date,missing,,,True,True,,,
+hybrid_warm,V09-gst_certificate,gstin,gstin,present,36AANCP2286J1ZW,,False,False,,,
+hybrid_warm,V09-gst_certificate,legal_name,legal_name,present,PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V09-gst_certificate,trade_name,trade_name,present,PEREGRINE OFFICE MART,,False,False,,,
+hybrid_warm,V09-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,,
+hybrid_warm,V09-gst_certificate,registered_address,registered_address,present,"H.No. 6-3-19/A, Falcon Enclave Madhuvan Colony, Hyderabad, Telangana - 500999",,False,False,,,
+hybrid_warm,V09-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,,
+hybrid_warm,V09-gst_certificate,validity_start_date,valid_from,present,2021-06-01,,False,False,,,
+hybrid_warm,V09-gst_certificate,validity_end_date,valid_to,missing,,,True,True,,,
+hybrid_warm,V09-gst_certificate,certificate_issue_date,issue_date,present,2021-06-10,,False,False,,,
+hybrid_warm,V09-pan_document,pan,pan,present,AANCP2286J,,False,False,,,
+hybrid_warm,V09-pan_document,legal_name,legal_name,present,PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED,,False,False,,,
+hybrid_warm,V09-pan_document,date_of_incorporation,date_of_incorporation,present,2021-04-12,,False,False,,,
+hybrid_warm,V09-bank_verification,legal_name,account_holder_name,present,PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V09-bank_verification,bank_name,bank_name,present,NARMADA CREST BANK,,False,False,,missing,
+hybrid_warm,V09-bank_verification,branch_name,branch_name,present,ERODE TEXTILE MARKET,Erode Textile Market,True,False,True,,table
+hybrid_warm,V09-bank_verification,account_number,account_number,present,004512309876,,False,False,,missing,
+hybrid_warm,V09-bank_verification,ifsc,ifsc,present,NCRB0000417,NCRB0000417,True,True,True,,table
+hybrid_warm,V09-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+hybrid_warm,V09-bank_verification,micr,micr,missing,,,True,True,,,
+hybrid_warm,V09-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_warm,V09-bank_verification,certification_date,certification_date,present,2026-12-10,,False,False,,,
+hybrid_warm,V10-gst_certificate,gstin,gstin,present,05AAQCH4471N1ZZ,,False,False,,missing,
+hybrid_warm,V10-gst_certificate,legal_name,legal_name,present,HIMADRI SAFETY GEAR PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V10-gst_certificate,trade_name,trade_name,present,HIMADRI SAFETYWORKS,Himadri SafetyWorks,True,False,True,,table
+hybrid_warm,V10-gst_certificate,constitution_of_business,constitution_of_business,present,PRIVATE_LIMITED_COMPANY,,False,False,,missing,
+hybrid_warm,V10-gst_certificate,registered_address,registered_address,present,"Khata 112, Selaqui Extension, Chakrata Road Dehradun, Uttarakhand - 248999",,False,False,,missing,
+hybrid_warm,V10-gst_certificate,registration_type,registration_type,present,REGULAR,,False,False,,missing,
+hybrid_warm,V10-gst_certificate,validity_start_date,valid_from,present,2017-07-01,,False,False,,missing,
+hybrid_warm,V10-gst_certificate,validity_end_date,valid_to,not_applicable_marker,,,True,True,,,
+hybrid_warm,V10-gst_certificate,certificate_issue_date,issue_date,present,2018-02-19,,False,False,,missing,
+hybrid_warm,V10-pan_document,pan,pan,present,AAQCH4471N,AAQCH4471N,True,True,True,,table
+hybrid_warm,V10-pan_document,legal_name,legal_name,present,HIMADRI SAFETY GEAR PRIVATE LIMITED,,False,False,,missing,
+hybrid_warm,V10-pan_document,date_of_incorporation,date_of_incorporation,present,2016-05-03,2016-05-03,True,True,True,,table
+hybrid_warm,V10-bank_verification,legal_name,account_holder_name,present,HIMADRI SAFETY GEAR PRIVATE LIMITED,Himadri Safety Gear Private Limited,True,False,True,,table
+hybrid_warm,V10-bank_verification,bank_name,bank_name,present,GANGA VALLEY BANK,,False,False,,missing,
+hybrid_warm,V10-bank_verification,branch_name,branch_name,present,SELAQUI,Selaqui,True,False,True,,table
+hybrid_warm,V10-bank_verification,account_number,account_number,ambiguous,,009812004567,False,False,True,,table
+hybrid_warm,V10-bank_verification,ifsc,ifsc,present,GGVB0000098,GGVB0000098,True,True,True,,table
+hybrid_warm,V10-bank_verification,account_type,account_type,present,CURRENT,Current,True,False,True,,table
+hybrid_warm,V10-bank_verification,micr,micr,present,248999004,248999004,True,True,True,,table
+hybrid_warm,V10-bank_verification,pan,pan,missing,,,True,True,,,
+hybrid_warm,V10-bank_verification,certification_date,certification_date,missing,,,True,True,,,

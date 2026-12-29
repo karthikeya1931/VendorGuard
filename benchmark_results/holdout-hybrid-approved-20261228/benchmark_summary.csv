@@ -1,0 +1,5 @@
+configuration,status,documents,fields,classification_correct,runtime_complete_documents,scoring_complete_documents,present_correct,present_total,all_fields_correct,ambiguous_correct,ambiguous_total,ambiguity_detection_correct,conflicting_values_selected,decision_agreement,decision_total,reason_set_agreement,action_agreement,false_approvals,false_pending_vs_dataset,false_rejections,median_vendor_ms,p95_vendor_ms,llm_calls,retries,input_tokens,output_tokens,estimated_api_cost_usd,usage_unavailable_attempts,known_input_tokens_subtotal,known_output_tokens_subtotal,known_usage_cost_subtotal_usd,action_signature_agreement,cache_hits,cache_misses
+deterministic_only,MEASURED,30,210,18,1,1,54,185,78,0,1,0,1,3,10,0,0,0,7,0,188.87790000007953,254.97099999483908,0,0,0,0,0,0,0,0,0,2,0,30
+LLM_only,NOT_RUN_UNDEFINED_NOT_AUTHORIZED,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hybrid_cold,MEASURED,30,210,18,4,2,57,185,81,0,1,0,1,3,10,0,0,0,7,0,1358.6339999965276,2827.9613999984576,16,4,,,,8,4390,4918,0.00251678,0,0,30
+hybrid_warm,MEASURED,30,210,18,4,2,57,185,81,0,1,0,1,3,10,0,0,0,7,0,666.1439500021515,2899.182599998312,16,7,,,,15,579,1272,0.00055635,0,4,26

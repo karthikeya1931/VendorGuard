@@ -1,0 +1,27 @@
+{
+  "global_used": 46,
+  "global_remaining": 50,
+  "holdout_used": 9,
+  "holdout_remaining": 15,
+  "development_cold_used": 25,
+  "development_cold_unused": 35,
+  "warm_used": 12,
+  "warm_remaining": 0,
+  "reserved_usd": 0.055458270000000004,
+  "configuration_checks_used": 2,
+  "configuration_checks_remaining": 0,
+  "holdout_inference_cost_usd": 0.0015969,
+  "cumulative_inference_cost_usd": 0.00752072,
+  "usage_based_remaining_usd": 0.34247928,
+  "conservative_remaining_usd": 0.29454172999999995,
+  "new_inference_attempts": 9,
+  "new_http_retries": 0,
+  "latest_observed_quota": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-remaining-requests": "57",
+    "x-ratelimit-reset-requests": "10h19m12s",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-tokens": "7003",
+    "x-ratelimit-reset-tokens": "7.477s"
+  }
+}

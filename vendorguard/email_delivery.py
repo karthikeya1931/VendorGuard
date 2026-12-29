@@ -1,6 +1,8 @@
 """Post-commit SMTP delivery. Accepted by SMTP is not proof of inbox delivery."""
 
 import os
+from html import escape
+from urllib.parse import urlsplit, urlunsplit
 import smtplib
 import ssl
 from contextlib import closing
@@ -18,17 +20,30 @@ def enqueue(
     version: int,
     status: str,
     message: str,
+    *,
+    issues=(),
+    contact_name="Vendor",
+    corrected=False,
 ):
     # Never persist raw resume tokens, attachments or bank details in the outbox.
-    subject = f"VendorGuard: {status} — application {application_id}"
+    from .presentation import status_view
+
+    view = status_view(status, issues)
+    event = "Corrected application received ? " if corrected else ""
+    subject = f"VendorGuard: {event}{view['title']} ? application {application_id}"
     body = (
-        f"Your VendorGuard application has been processed.\n\nApplication reference: {application_id}\n"
-        f"Version: {version}\nStatus: {status}\n\n{message}\n\n"
-        "To track or correct this application, open VendorGuard and choose "
-        "'Track or correct existing application'. Paste your application reference "
-        "and private resume token. For corrections, replace only the requested PDFs.\n\n"
-        "This is a synthetic-data demonstration, not payment authorization."
+        f"Hello {contact_name},\n\n{event}{view['message']}\n\n"
+        f"Application reference: {application_id}\nStatus: {view['title']} ({status})\n\n"
+        + "\n".join(view["actions"])
+        + "\n"
+        + view["action"]
+        + "\n\nTo track your application, choose 'Track or correct existing application' in VendorGuard. "
+        "Use your saved reference and private resume token."
     )
+    contact = os.getenv("PROCUREMENT_CONTACT_EMAIL", "").strip()
+    if contact and EMAIL.fullmatch(contact):
+        body += "\nProcurement contact: " + contact
+    body += "\n\nSynthetic-data demonstration; not payment authorization."
     stamp = now()
     db.execute(
         "INSERT OR IGNORE INTO email_outbox VALUES(?,?,?,?,?,0,NULL,?,?)",
@@ -43,7 +58,7 @@ def configuration() -> dict:
         "host": os.getenv("SMTP_HOST", ""),
         "port": int(os.getenv("SMTP_PORT", "465" if security == "ssl" else "587")),
         "security": security,
-        "sender": os.getenv("SMTP_FROM", ""),
+        "sender": os.getenv("EMAIL_FROM") or os.getenv("SMTP_FROM", ""),
         "user": os.getenv("SMTP_USERNAME", ""),
         "password": os.getenv("SMTP_PASSWORD", ""),
         "timeout": min(20, max(2, float(os.getenv("SMTP_TIMEOUT_SECONDS", "10")))),
@@ -122,6 +137,11 @@ def dispatch(
         if not row:
             return {"status": "not_requested", "attempts": 0, "error_category": None}
         recipient, subject, body, state = row
+        attempt = db.execute(
+            "SELECT attempts FROM email_outbox WHERE run_id=?", (run_id,)
+        ).fetchone()[0]
+        if attempt >= 3:
+            return delivery(path, run_id)
         if state not in {"pending", "not_configured"}:
             return delivery(path, run_id)
         domain = recipient.rsplit("@", 1)[-1].lower()
@@ -139,6 +159,8 @@ def dispatch(
             not cfg["enabled"]
             or not cfg["host"]
             or not EMAIL.fullmatch(cfg["sender"])
+            or not cfg["user"]
+            or not cfg["password"]
             or cfg["security"] not in {"ssl", "starttls"}
         ):
             db.execute(
@@ -146,32 +168,87 @@ def dispatch(
                 (now(), run_id),
             )
             return {"status": "not_configured", "attempts": 0, "error_category": None}
-        if resume_token:
-            body += (
-                "\n\nPrivate resume token: "
-                + resume_token
-                + "\nKeep this token private; it grants access to your application."
-            )
-        portal_url = os.getenv("VENDORGUARD_URL", "").strip()
+        portal_url = (
+            os.getenv("PUBLIC_APP_URL") or os.getenv("VENDORGUARD_URL", "")
+        ).strip()
         if portal_url.startswith(
             ("https://", "http://127.0.0.1:", "http://localhost:")
         ):
-            body += "\n\nVendorGuard portal: " + portal_url
+            parts = urlsplit(portal_url)
+            if not parts.username and not parts.password:
+                body += "\n\nVendorGuard portal: " + urlunsplit(
+                    (parts.scheme, parts.netloc, parts.path, "", "")
+                )
         message = EmailMessage()
         message["From"] = cfg["sender"]
         message["To"] = recipient
         message["Subject"] = subject
         message["Message-ID"] = "<" + run_id + "@vendorguard.local>"
         message.set_content(body)
+        message.add_alternative(
+            "<html><body><h2>VendorGuard application update</h2><p>"
+            + escape(body).replace("\n", "<br>")
+            + "</p></body></html>",
+            subtype="html",
+        )
         db.execute(
             "UPDATE email_outbox SET status='sending',attempts=attempts+1,updated_utc=? WHERE run_id=?",
             (now(), run_id),
         )
+        db.execute(
+            "INSERT INTO email_attempts(run_id,attempt,started_utc,state) VALUES(?,?,?,?)",
+            (run_id, attempt + 1, now(), "sending"),
+        )
     # No SQLite write lock is held while connecting to SMTP.
-    state, error = (sender or smtp_send)(message, cfg)
+    try:
+        state, error = (sender or smtp_send)(message, cfg)
+    except Exception:
+        # A transport integration failure cannot undo the committed business decision.
+        state, error = "unknown", "TransportFailure"
+    if state not in {"accepted", "failed", "unknown"}:
+        state, error = "unknown", "InvalidTransportState"
+    error = (
+        error
+        if error in {"RecipientRefused", "TransportFailure", "InvalidTransportState"}
+        or (error and error.isidentifier() and len(error) < 80)
+        else None
+    )
     with closing(connect(path)) as db, db:
         db.execute(
             "UPDATE email_outbox SET status=?,error_category=?,updated_utc=? WHERE run_id=?",
             (state, error, now(), run_id),
         )
+        db.execute(
+            "UPDATE email_attempts SET state=?,error_category=?,completed_utc=? WHERE run_id=? AND attempt=?",
+            (state, error, now(), run_id, attempt + 1),
+        )
     return delivery(path, run_id)
+
+
+def retry(path, run_id, code):
+    """Explicit authorized retry; uncertain or accepted sends are never resent."""
+    from .access import procurement
+
+    if not procurement(code):
+        raise PermissionError("Procurement authorization required")
+    with closing(connect(path)) as db, db:
+        db.execute(
+            "UPDATE email_outbox SET status='pending',updated_utc=? WHERE run_id=? AND status IN ('failed','not_configured') AND attempts<3",
+            (now(), run_id),
+        )
+    return dispatch(path, run_id)
+
+
+def audit(path, code):
+    from .access import procurement
+
+    if not procurement(code):
+        raise PermissionError("Procurement authorization required")
+    with closing(connect(path)) as db:
+        rows = db.execute(
+            "SELECT run_id,status,attempts,error_category,updated_utc FROM email_outbox ORDER BY updated_utc DESC"
+        ).fetchall()
+        attempts = db.execute(
+            "SELECT run_id,attempt,started_utc,completed_utc,state,error_category FROM email_attempts ORDER BY started_utc DESC"
+        ).fetchall()
+    return rows, attempts

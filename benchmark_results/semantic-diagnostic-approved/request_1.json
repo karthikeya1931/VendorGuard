@@ -1,0 +1,35 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "max_completion_tokens": 256,
+  "reasoning_effort": "low",
+  "include_reasoning": false,
+  "messages": [
+    {
+      "role": "system",
+      "content": "Return only schema JSON with ok true."
+    },
+    {
+      "role": "user",
+      "content": "{}"
+    }
+  ],
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "compatibility",
+      "strict": true,
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,1567 @@
+{
+  "targeted": {
+    "values": [
+      "THAR UNITY BANK"
+    ],
+    "document": {
+      "digest": "",
+      "fields": {},
+      "pages": {},
+      "raw_values": {},
+      "quotes": {},
+      "error": "",
+      "failure_type": "",
+      "method": "failed",
+      "strategies": {},
+      "ambiguity": {},
+      "candidate_counts": {},
+      "cache_hit": false,
+      "preview_reused": false,
+      "llm_calls": 1,
+      "llm_ms": 712.3410999920452,
+      "tokens": {
+        "prompt_tokens": 580,
+        "completion_tokens": 82
+      },
+      "provider": "",
+      "model": "",
+      "extractor_version": "",
+      "classification": "AMBIGUOUS",
+      "classification_evidence": [],
+      "candidates": {},
+      "deterministic_candidates": {},
+      "semantic_candidates": [],
+      "rejected_claims": [],
+      "api_attempts": [
+        {
+          "attempt": 1,
+          "status": "response_received",
+          "usage": {
+            "prompt_tokens": 580,
+            "completion_tokens": 82
+          },
+          "payload_sha256": "1e06c5f8388749b2778849be0ead557d5baa05596a23230b46c1cfbfd49249cd",
+          "payload_bytes": 2569,
+          "requested_fields": [
+            "bank_name"
+          ],
+          "schema": {
+            "$defs": {
+              "RequestedClaim": {
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "enum": [
+                      "bank_name"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "value",
+                  "quote",
+                  "page"
+                ],
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "claims": {
+                "items": {
+                  "$ref": "#/$defs/RequestedClaim"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "claims"
+            ],
+            "type": "object"
+          },
+          "completion_cap": 1800,
+          "reasoning_effort": "low",
+          "provider_rate_limit": {
+            "category": "UNKNOWN",
+            "headers": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-remaining-requests": "96",
+              "x-ratelimit-reset-requests": "57m36s",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-tokens": "7234",
+              "x-ratelimit-reset-tokens": "5.745s"
+            },
+            "retry_after_seconds": 3456.0,
+            "provider_error": {}
+          },
+          "finish_reason": "stop",
+          "content_chars": 95,
+          "content_sha256": "ab2063de1e8b08991c697e9d13c65645a9d1d380d972d4f7bc19593f2de17384",
+          "reasoning_tokens": 41,
+          "elapsed_ms": 712.3410999920452
+        }
+      ],
+      "complete": false,
+      "partial_cache_hit": false,
+      "cache_reason": "cold",
+      "retry_after_seconds": 0,
+      "retry_not_before": 0
+    }
+  },
+  "gst": {
+    "digest": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6",
+    "fields": {},
+    "pages": {},
+    "raw_values": {},
+    "quotes": {},
+    "error": "Unknown or mixed document type; invalid or unsupported classification response",
+    "failure_type": "UNCERTAIN",
+    "method": "failed",
+    "strategies": {},
+    "ambiguity": {},
+    "candidate_counts": {},
+    "cache_hit": false,
+    "preview_reused": false,
+    "llm_calls": 1,
+    "llm_ms": 5759.535699995467,
+    "tokens": {
+      "prompt_tokens": 801,
+      "completion_tokens": 68
+    },
+    "provider": "",
+    "model": "",
+    "extractor_version": "layout-5.2.schema-6",
+    "classification": "AMBIGUOUS",
+    "classification_evidence": [],
+    "candidates": {
+      "pan": [],
+      "gstin": [
+        {
+          "value": "29AAFCN8013K1Z6",
+          "page": 2,
+          "quote": "Registration No.\n29AAFCN8013K1Z6",
+          "role": "gstin",
+          "authoritative": true
+        }
+      ],
+      "ifsc": [],
+      "account_number": []
+    },
+    "deterministic_candidates": {
+      "legal_name": [
+        {
+          "value": "(Legal) Nilgiri Biopack Industries Private Limited",
+          "page": 2,
+          "quote": "Name (Legal)\nNilgiri Biopack Industries Private Limited",
+          "strategy": "inline"
+        },
+        {
+          "value": "(Trade) Nilgiri Biopack",
+          "page": 2,
+          "quote": "Name (Trade)\nNilgiri Biopack",
+          "strategy": "inline"
+        }
+      ],
+      "registered_address": [
+        {
+          "value": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+          "page": 3,
+          "quote": "Principal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+          "strategy": "adjacent"
+        }
+      ]
+    },
+    "semantic_candidates": [],
+    "rejected_claims": [
+      {
+        "field": "document",
+        "stage": "classification_validation",
+        "reason": "UNSUPPORTED_CLASSIFICATION_EVIDENCE"
+      }
+    ],
+    "api_attempts": [
+      {
+        "attempt": 1,
+        "status": "response_received",
+        "usage": {
+          "prompt_tokens": 801,
+          "completion_tokens": 68
+        },
+        "payload_sha256": "992c70b0eb08064bc1d05eeb31864198c160a69f0dd351801e4b81b1969dcc6f",
+        "payload_bytes": 3423,
+        "requested_fields": [],
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "detected_type": {
+              "enum": [
+                "GST",
+                "PAN",
+                "BANK",
+                "OTHER",
+                "UNKNOWN",
+                "AMBIGUOUS"
+              ],
+              "type": "string"
+            },
+            "classification_page": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "classification_quote": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "detected_type",
+            "classification_page",
+            "classification_quote"
+          ],
+          "type": "object"
+        },
+        "completion_cap": 900,
+        "reasoning_effort": "low",
+        "provider_rate_limit": {
+          "category": "UNKNOWN",
+          "headers": {
+            "x-ratelimit-limit-requests": "100",
+            "x-ratelimit-remaining-requests": "95",
+            "x-ratelimit-reset-requests": "1h12m0s",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-tokens": "7016",
+            "x-ratelimit-reset-tokens": "7.38s"
+          },
+          "retry_after_seconds": 4320.0,
+          "provider_error": {}
+        },
+        "finish_reason": "stop",
+        "content_chars": 106,
+        "content_sha256": "ad7a7f45c73076e3194e9f54e321afa35122f86e90231eaff2819112744df046",
+        "reasoning_tokens": 24,
+        "elapsed_ms": 5759.535699995467
+      }
+    ],
+    "complete": false,
+    "partial_cache_hit": false,
+    "cache_reason": "cold",
+    "retry_after_seconds": 0,
+    "retry_not_before": 0
+  },
+  "gst_warm": "NOT_DEMONSTRATED_INCOMPLETE",
+  "stop_type": "TypeError",
+  "attempts": 3,
+  "reserved_cost_usd": 0.00335342,
+  "onboarding": {
+    "run_id": "12a946a1321a4ff389727c4baf9af75c",
+    "application_id": "4d1aef9950e14710a4226b85bf769082",
+    "status": "PENDING",
+    "message": "Application 4d1aef9950e14710a4226b85bf769082, version 1. Pending verification.\\n- Procurement is reviewing unresolved concerns. No replacement is requested for those review concerns unless explicitly listed above.\\n- No vendor correction is currently requested. Track this application for updates.\\nTrack this application using its reference and private resume token.",
+    "rules": [
+      {
+        "rule_id": "FORM",
+        "stage": "Intake",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Required fields present",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "gst_certificate",
+        "stage": "PDF",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "deterministic",
+        "explanation": "Expected gst_certificate, detected gst_certificate",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "pan_document",
+        "stage": "PDF",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "deterministic",
+        "explanation": "Expected pan_document, detected pan_document",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "bank_verification",
+        "stage": "PDF",
+        "result": "FAIL",
+        "severity": "correctable",
+        "evidence": "llm-assisted",
+        "explanation": "account_type: missing",
+        "required_action": "Check and resubmit: account_type: missing",
+        "basis": "independent",
+        "issues": [
+          {
+            "issue_id": "1c995b86936831aef113a6a27810cca3502fcf96cf06ed7cf92d58430b390235",
+            "rule_code": "bank_verification",
+            "severity": "HIGH",
+            "blocking": true,
+            "resolution_owner": "PROCUREMENT_REVIEWER",
+            "action_type": "AWAIT_HUMAN_REVIEW",
+            "affected_documents": [
+              "bank_verification"
+            ],
+            "affected_fields": [
+              "account_type"
+            ],
+            "reupload_allowed": false,
+            "retry_allowed": false,
+            "human_review_required": true,
+            "vendor_message": "Procurement must inspect the existing readable document evidence. No replacement is requested yet.",
+            "internal_message": "account_type: missing",
+            "resolution_status": "OPEN"
+          }
+        ]
+      },
+      {
+        "rule_id": "email",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "email: [^@\\s.]+(?:\\.[^@\\s.]+)*@[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "phone_number",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Optional phone omitted",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "pan",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "pan: [A-Z]{3}C[A-Z][0-9]{4}[A-Z]",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ifsc",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "ifsc: [A-Z]{4}0[A-Z0-9]{6}",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "account_number",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "account_number: [0-9]{8,18}",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "entity_type",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "entity_type: private limited company",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "account_type",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "account_type: current",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "GSTIN summary; detailed jurisdiction/structure/checksum/corporate-PAN checks recorded separately",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_STRUCTURE",
+        "stage": "GSTIN",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "GSTIN must have the 15-character registration structure, entity sequence and Z marker.",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_JURISDICTION",
+        "stage": "GSTIN",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "36",
+        "explanation": "GSTIN jurisdiction must be in the documented current Indian GST jurisdiction reference (not foreign/historical/unknown codes).",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_CHECKSUM",
+        "stage": "GSTIN",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "GSTIN base-36 check digit must match the preceding fourteen characters.",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_EMBEDDED_PAN",
+        "stage": "GSTIN",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "GSTIN embedded PAN must have the corporate-PAN structure with fourth letter C; identity consistency is checked separately.",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BANKING_ELIGIBILITY_REVIEW",
+        "stage": "Eligibility",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Current account is eligible",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "REGISTRATION",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Regular GST registration",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "REGISTRATION_ELIGIBILITY_REVIEW",
+        "stage": "Eligibility",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Regular registration is eligible",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "date_of_incorporation",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2019-03-12",
+        "explanation": "date_of_incorporation (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "valid_from",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2022-04-01",
+        "explanation": "valid_from (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "issue_date",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2022-04-01",
+        "explanation": "issue_date (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "valid_to",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "Not supplied",
+        "explanation": "valid_to (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "certification_date",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2026-12-01",
+        "explanation": "certification_date (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_DOCUMENT_MISMATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "36ZZZCB0002B1Z1 vs 36ZZZCB0002B1Z1",
+        "explanation": "Form gstin vs gst_certificate gstin",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GST_NAME",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "bramblearc demo motors private limited vs bramblearc demo motors private limited",
+        "explanation": "Form legal_name vs gst_certificate legal_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "TRADE",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "bramblearc demo vs bramblearc demo",
+        "explanation": "Form trade_name vs gst_certificate trade_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ENTITY",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "private limited company vs private limited company",
+        "explanation": "Form entity_type vs gst_certificate constitution_of_business",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ADDRESS",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "unit b fictional industrial estate hyderabad telangana india fictional vs unit b fictional industrial estate hyderabad telangana india fictional",
+        "explanation": "Form registered_address vs gst_certificate registered_address",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PAN_DOCUMENT_MISMATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "ZZZCB0002B vs ZZZCB0002B",
+        "explanation": "Form pan vs pan_document pan",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PAN_NAME",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "bramblearc demo motors private limited vs bramblearc demo motors private limited",
+        "explanation": "Form legal_name vs pan_document legal_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "INCORPORATION",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2019-03-12 vs 2019-03-12",
+        "explanation": "Form date_of_incorporation vs pan_document date_of_incorporation",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BANK_HOLDER",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "bramblearc demo motors private limited vs bramblearc demo motors private limited",
+        "explanation": "Form legal_name vs bank_verification account_holder_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ACCOUNT_HOLDER_NAME_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "bramblearc demo motors private limited vs bramblearc demo motors private limited",
+        "explanation": "Form account_holder_name vs bank_verification account_holder_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ACCOUNT_NUMBER_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "****0202 vs ****0202",
+        "explanation": "Form account_number vs bank_verification account_number",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BANK_NAME_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "vendorguard demo bank vs vendorguard demo bank",
+        "explanation": "Form bank_name vs bank_verification bank_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BRANCH_NAME_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "secunderabad demo branch vs secunderabad demo branch",
+        "explanation": "Form branch_name vs bank_verification branch_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "IFSC_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "TEST0000202 vs TEST0000202",
+        "explanation": "Form ifsc vs bank_verification ifsc",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ACCOUNT_TYPE_MATCH",
+        "stage": "Compare",
+        "result": "UNABLE_TO_VERIFY",
+        "severity": "correctable",
+        "evidence": "current vs \u2014",
+        "explanation": "Form account_type vs bank_verification account_type",
+        "required_action": "Check and resubmit: Form account_type vs bank_verification account_type",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_FORM_PAN",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Embedded PAN in both GSTINs vs form",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_PAN_DOCUMENT_MISMATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Embedded PAN in both GSTINs vs PAN document",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BANK_PAN",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Bank PAN if supplied",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "CROSS_GST_PAN_NAME",
+        "stage": "Cross-document",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "Match",
+        "explanation": "Independent GST legal name vs PAN legal name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "CROSS_GST_BANK_NAME",
+        "stage": "Cross-document",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "Match",
+        "explanation": "Independent GST legal name vs bank holder",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "VENDOR_CONFIRMATION",
+        "stage": "Confirmation",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Trusted declared-form submission (legacy interface).",
+        "required_action": "",
+        "basis": "declaration",
+        "issues": []
+      },
+      {
+        "rule_id": "DUPLICATE_GSTIN",
+        "stage": "Screen",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No separate approved registration with the same GSTIN",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "SHARED_BANK_ACCOUNT",
+        "stage": "Screen",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No shared banking conflict",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "APPROVED_IDENTITY_CHANGE",
+        "stage": "Screen",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Approved application identity unchanged",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "MASTER",
+        "stage": "Screen",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "State-dependent controls evaluated individually",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PAN_MULTIPLE_GSTIN",
+        "stage": "Screen",
+        "result": "NOT_APPLICABLE",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No other GST registration with this PAN; relationship review is not applicable.",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PROHIBITED_IDENTITY",
+        "stage": "Policy",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No fictional internal policy match",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PROHIBITED_IDENTITY_REVIEW",
+        "stage": "Policy",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No unresolved partial fictional registry relationship",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "REVIEWER_ACTIONS",
+        "stage": "Review",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No outstanding reviewer-requested correction",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "REVIEWER_POLICY",
+        "stage": "Review",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No reviewer-confirmed blocking policy",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      }
+    ],
+    "version": 1,
+    "review_type": "INTERNAL_REVIEW",
+    "reason_codes": [
+      "bank_verification"
+    ],
+    "vendor_id": null,
+    "replayed": false,
+    "issues": [
+      {
+        "issue_id": "1c995b86936831aef113a6a27810cca3502fcf96cf06ed7cf92d58430b390235",
+        "rule_code": "bank_verification",
+        "severity": "HIGH",
+        "blocking": true,
+        "resolution_owner": "PROCUREMENT_REVIEWER",
+        "action_type": "AWAIT_HUMAN_REVIEW",
+        "affected_documents": [
+          "bank_verification"
+        ],
+        "affected_fields": [
+          "account_type"
+        ],
+        "reupload_allowed": false,
+        "retry_allowed": false,
+        "human_review_required": true,
+        "vendor_message": "Procurement must inspect the existing readable document evidence. No replacement is requested yet.",
+        "internal_message": "account_type: missing",
+        "resolution_status": "OPEN"
+      }
+    ],
+    "resolution_categories": [
+      "AWAITING_HUMAN_REVIEW"
+    ],
+    "technical_status": "completed"
+  },
+  "bank_warm": {
+    "complete": false,
+    "cache_hit": false,
+    "extra_calls": 0
+  },
+  "harness_issue": "Initial invocation supplied unsupported workflow budget argument; fixed and continued remaining stages preserving prior paid attempts.",
+  "deterministic_onboarding": {
+    "run_id": "0fcd51c99e534946bdd4f2ffd940aa90",
+    "application_id": "816efb6c9d9a4065b37fb71cf8eb8975",
+    "status": "APPROVED",
+    "message": "Application 816efb6c9d9a4065b37fb71cf8eb8975, version 1. Offline checks passed. Vendor reference: e11ef05e8e1a4dc984a3a4fa01f4cba9.",
+    "rules": [
+      {
+        "rule_id": "FORM",
+        "stage": "Intake",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Required fields present",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "gst_certificate",
+        "stage": "PDF",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "deterministic",
+        "explanation": "Expected gst_certificate, detected gst_certificate",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "pan_document",
+        "stage": "PDF",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "deterministic",
+        "explanation": "Expected pan_document, detected pan_document",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "bank_verification",
+        "stage": "PDF",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "deterministic",
+        "explanation": "Expected bank_verification, detected bank_verification",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "email",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "email: [^@\\s.]+(?:\\.[^@\\s.]+)*@[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "phone_number",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Optional phone omitted",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "pan",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "pan: [A-Z]{3}C[A-Z][0-9]{4}[A-Z]",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ifsc",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "ifsc: [A-Z]{4}0[A-Z0-9]{6}",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "account_number",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "account_number: [0-9]{8,18}",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "entity_type",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "entity_type: private limited company",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "account_type",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "account_type: current",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "GSTIN summary; detailed jurisdiction/structure/checksum/corporate-PAN checks recorded separately",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_STRUCTURE",
+        "stage": "GSTIN",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "GSTIN must have the 15-character registration structure, entity sequence and Z marker.",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_JURISDICTION",
+        "stage": "GSTIN",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "36",
+        "explanation": "GSTIN jurisdiction must be in the documented current Indian GST jurisdiction reference (not foreign/historical/unknown codes).",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_CHECKSUM",
+        "stage": "GSTIN",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "GSTIN base-36 check digit must match the preceding fourteen characters.",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_EMBEDDED_PAN",
+        "stage": "GSTIN",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "GSTIN embedded PAN must have the corporate-PAN structure with fourth letter C; identity consistency is checked separately.",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BANKING_ELIGIBILITY_REVIEW",
+        "stage": "Eligibility",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Current account is eligible",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "REGISTRATION",
+        "stage": "Format",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Regular GST registration",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "REGISTRATION_ELIGIBILITY_REVIEW",
+        "stage": "Eligibility",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Regular registration is eligible",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "date_of_incorporation",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2018-06-15",
+        "explanation": "date_of_incorporation (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "valid_from",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2022-04-01",
+        "explanation": "valid_from (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "issue_date",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2022-04-01",
+        "explanation": "issue_date (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "valid_to",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "Not supplied",
+        "explanation": "valid_to (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "certification_date",
+        "stage": "Dates",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2026-12-01",
+        "explanation": "certification_date (ISO date and chronology)",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_DOCUMENT_MISMATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "36ZZZCA0001A1Z5 vs 36ZZZCA0001A1Z5",
+        "explanation": "Form gstin vs gst_certificate gstin",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GST_NAME",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "asterforge demo components private limited vs asterforge demo components private limited",
+        "explanation": "Form legal_name vs gst_certificate legal_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "TRADE",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "asterforge demo vs asterforge demo",
+        "explanation": "Form trade_name vs gst_certificate trade_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ENTITY",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "private limited company vs private limited company",
+        "explanation": "Form entity_type vs gst_certificate constitution_of_business",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ADDRESS",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "unit a fictional industrial estate hyderabad telangana india fictional vs unit a fictional industrial estate hyderabad telangana india fictional",
+        "explanation": "Form registered_address vs gst_certificate registered_address",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PAN_DOCUMENT_MISMATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "ZZZCA0001A vs ZZZCA0001A",
+        "explanation": "Form pan vs pan_document pan",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PAN_NAME",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "asterforge demo components private limited vs asterforge demo components private limited",
+        "explanation": "Form legal_name vs pan_document legal_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "INCORPORATION",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "2018-06-15 vs 2018-06-15",
+        "explanation": "Form date_of_incorporation vs pan_document date_of_incorporation",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BANK_HOLDER",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "asterforge demo components private limited vs asterforge demo components private limited",
+        "explanation": "Form legal_name vs bank_verification account_holder_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ACCOUNT_HOLDER_NAME_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "asterforge demo components private limited vs asterforge demo components private limited",
+        "explanation": "Form account_holder_name vs bank_verification account_holder_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ACCOUNT_NUMBER_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "****0101 vs ****0101",
+        "explanation": "Form account_number vs bank_verification account_number",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BANK_NAME_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "vendorguard demo bank vs vendorguard demo bank",
+        "explanation": "Form bank_name vs bank_verification bank_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BRANCH_NAME_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "hyderabad demo branch vs hyderabad demo branch",
+        "explanation": "Form branch_name vs bank_verification branch_name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "IFSC_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "TEST0000101 vs TEST0000101",
+        "explanation": "Form ifsc vs bank_verification ifsc",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "ACCOUNT_TYPE_MATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "current vs current",
+        "explanation": "Form account_type vs bank_verification account_type",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_FORM_PAN",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Embedded PAN in both GSTINs vs form",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "GSTIN_PAN_DOCUMENT_MISMATCH",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Embedded PAN in both GSTINs vs PAN document",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "BANK_PAN",
+        "stage": "Compare",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Bank PAN if supplied",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "CROSS_GST_PAN_NAME",
+        "stage": "Cross-document",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "Match",
+        "explanation": "Independent GST legal name vs PAN legal name",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "CROSS_GST_BANK_NAME",
+        "stage": "Cross-document",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "Match",
+        "explanation": "Independent GST legal name vs bank holder",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "VENDOR_CONFIRMATION",
+        "stage": "Confirmation",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Trusted declared-form submission (legacy interface).",
+        "required_action": "",
+        "basis": "declaration",
+        "issues": []
+      },
+      {
+        "rule_id": "DUPLICATE_GSTIN",
+        "stage": "Screen",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No separate approved registration with the same GSTIN",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "SHARED_BANK_ACCOUNT",
+        "stage": "Screen",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No shared banking conflict",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "APPROVED_IDENTITY_CHANGE",
+        "stage": "Screen",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "Approved application identity unchanged",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "MASTER",
+        "stage": "Screen",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "State-dependent controls evaluated individually",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PAN_MULTIPLE_GSTIN",
+        "stage": "Screen",
+        "result": "NOT_APPLICABLE",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No other GST registration with this PAN; relationship review is not applicable.",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PROHIBITED_IDENTITY",
+        "stage": "Policy",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No fictional internal policy match",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "PROHIBITED_IDENTITY_REVIEW",
+        "stage": "Policy",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No unresolved partial fictional registry relationship",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "REVIEWER_ACTIONS",
+        "stage": "Review",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No outstanding reviewer-requested correction",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      },
+      {
+        "rule_id": "REVIEWER_POLICY",
+        "stage": "Review",
+        "result": "PASS",
+        "severity": "info",
+        "evidence": "",
+        "explanation": "No reviewer-confirmed blocking policy",
+        "required_action": "",
+        "basis": "independent",
+        "issues": []
+      }
+    ],
+    "version": 1,
+    "review_type": null,
+    "reason_codes": [],
+    "vendor_id": "e11ef05e8e1a4dc984a3a4fa01f4cba9",
+    "replayed": false,
+    "issues": [],
+    "resolution_categories": [],
+    "technical_status": "completed"
+  },
+  "deterministic_warm": [
+    {
+      "complete": true,
+      "cache_hit": true,
+      "llm_calls": 0
+    },
+    {
+      "complete": true,
+      "cache_hit": true,
+      "llm_calls": 0
+    },
+    {
+      "complete": true,
+      "cache_hit": true,
+      "llm_calls": 0
+    }
+  ]
+}

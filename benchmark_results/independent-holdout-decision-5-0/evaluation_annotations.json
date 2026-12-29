@@ -1,0 +1,1386 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "H01",
+      "documents": [
+        {
+          "document_id": "H01-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H01/gst.pdf",
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "27QXZCZ4821K1ZN",
+              "canonical_value": "27QXZCZ4821K1ZN",
+              "source_field": "gstin",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Registration Number : 27QXZCZ4821K1ZN"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Zorvanta Polymers Private Limited",
+              "canonical_value": "ZORVANTA POLYMERS PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Legal Name Zorvanta Polymers Private Limited"
+                }
+              ]
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Zorvanta Polymers",
+              "canonical_value": "ZORVANTA POLYMERS",
+              "source_field": "trade_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Trade Name, if any Zorvanta Polymers"
+                }
+              ]
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "private_limited_company",
+              "source_field": "constitution",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Constitution of Business Private Limited Company"
+                }
+              ]
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Plot No. 18, Kestrel Industrial Enclave,\nBhosari, Pune, Maharashtra 411026",
+              "canonical_value": "Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026",
+              "source_field": "address",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Address of Principal Place of Business Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026"
+                }
+              ]
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "regular",
+              "source_field": "registration_type",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Type of Registration Regular"
+                }
+              ]
+            },
+            "valid_from": {
+              "status": "present",
+              "printed_value": "20/07/2018",
+              "canonical_value": "2018-07-20",
+              "source_field": "validity_start",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Period of Validity - From 20/07/2018"
+                }
+              ]
+            },
+            "valid_to": {
+              "status": "not_applicable",
+              "printed_value": "Not Applicable",
+              "canonical_value": null,
+              "source_field": "validity_end",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Period of Validity - To Not Applicable"
+                }
+              ]
+            },
+            "issue_date": {
+              "status": "present",
+              "printed_value": "27/07/2018",
+              "canonical_value": "2018-07-27",
+              "source_field": "issue_date",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of issue of Certificate 27/07/2018"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H01-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H01/pan.pdf",
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "QXZCZ4821K",
+              "canonical_value": "QXZCZ4821K",
+              "source_field": "pan",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Permanent Account Number Card QXZCZ4821K"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "ZORVANTA POLYMERS PRIVATE LIMITED",
+              "canonical_value": "ZORVANTA POLYMERS PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Name ZORVANTA POLYMERS PRIVATE LIMITED"
+                }
+              ]
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "12/06/2018",
+              "canonical_value": "2018-06-12",
+              "source_field": "date_of_incorporation",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of Incorporation / Formation 12/06/2018"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H01-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H01/bank.pdf",
+          "fields": {
+            "account_holder_name": {
+              "status": "present",
+              "printed_value": "Zorvanta Polymers Private Limited",
+              "canonical_value": "ZORVANTA POLYMERS PRIVATE LIMITED",
+              "source_field": "account_holder",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Account Holder Name Zorvanta Polymers Private Limited"
+                }
+              ]
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Sahyadri Meridian Bank",
+              "canonical_value": "SAHYADRI MERIDIAN BANK",
+              "source_field": "bank_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Bank Name Sahyadri Meridian Bank"
+                }
+              ]
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Bhosari MIDC, Pune",
+              "canonical_value": "BHOSARI MIDC, PUNE",
+              "source_field": "branch",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Branch Bhosari MIDC, Pune"
+                }
+              ]
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "318204570019263",
+              "canonical_value": "318204570019263",
+              "source_field": "account_number",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Account Number 318204570019263"
+                }
+              ]
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "ZSMB0BHS042",
+              "canonical_value": "ZSMB0BHS042",
+              "source_field": "ifsc",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "IFSC ZSMB0BHS042"
+                }
+              ]
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current Account",
+              "canonical_value": "current",
+              "source_field": "account_type",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Account Type Current Account"
+                }
+              ]
+            },
+            "micr": {
+              "status": "present",
+              "printed_value": "411904018",
+              "canonical_value": "411904018",
+              "source_field": "micr",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "MICR Code 411904018"
+                }
+              ]
+            },
+            "pan": {
+              "status": "present",
+              "printed_value": "QXZCZ4821K",
+              "canonical_value": "QXZCZ4821K",
+              "source_field": "pan",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "PAN on record QXZCZ4821K"
+                }
+              ]
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "18/11/2026",
+              "canonical_value": "2026-11-18",
+              "source_field": "certification_date",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date: 18/11/2026"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "H02",
+      "documents": [
+        {
+          "document_id": "H02-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H02/gst.pdf",
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "33ZQKCQ7305M1ZI",
+              "canonical_value": "33ZQKCQ7305M1ZI",
+              "source_field": "gstin",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "TAXPAYER IDENTIFICATION (GST) 33ZQKCQ7305M1ZI"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "QUILLMERE AGROTECH AND ALLIED SOLUTIONS\nPRIVATE LIMITED",
+              "canonical_value": "QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Name of the taxable person, as per PAN records QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED"
+                }
+              ]
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Quillmere Greens",
+              "canonical_value": "QUILLMERE GREENS",
+              "source_field": "trade_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Also trading as Quillmere Greens"
+                }
+              ]
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Company limited by shares - Private",
+              "canonical_value": "private_limited_company",
+              "source_field": "constitution",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Form of business organisation Company limited by shares - Private"
+                }
+              ]
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Door No. 7/214, Second Floor, Marigold Agri Park,\nThadagam Road, Velandipalayam,\nCoimbatore - 641025, Tamil Nadu",
+              "canonical_value": "Door No. 7/214, Second Floor, Marigold Agri Park, Thadagam Road, Velandipalayam, Coimbatore - 641025, Tamil Nadu",
+              "source_field": "address",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Where the business is principally carried on Door No. 7/214, Second Floor, Marigold Agri Park, Thadagam Road, Velandipalayam, Coimbatore - 641025, Tamil Nadu"
+                }
+              ]
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "regular",
+              "source_field": "registration_type",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "SCHEME OPTED Regular"
+                }
+              ]
+            },
+            "valid_from": {
+              "status": "present",
+              "printed_value": "01 April 2021",
+              "canonical_value": "2021-04-01",
+              "source_field": "validity_start",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "EFFECTIVE FROM 01 April 2021"
+                }
+              ]
+            },
+            "valid_to": {
+              "status": "not_applicable",
+              "printed_value": "No end date recorded",
+              "canonical_value": null,
+              "source_field": "validity_end",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "LAPSES ON No end date recorded"
+                }
+              ]
+            },
+            "issue_date": {
+              "status": "present",
+              "printed_value": "09 April 2021",
+              "canonical_value": "2021-04-09",
+              "source_field": "issue_date",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "CERTIFICATE GENERATED ON 09 April 2021"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H02-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H02/pan.pdf",
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "ZQKCQ7305M",
+              "canonical_value": "ZQKCQ7305M",
+              "source_field": "pan",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Identifier allotted (PAN) ZQKCQ7305M"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "QUILLMERE AGROTECH AND ALLIED SOLUTIONS\nPRIVATE LIMITED",
+              "canonical_value": "QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Assessee (name in full) QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED"
+                }
+              ]
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "08-02-2021",
+              "canonical_value": "2021-02-08",
+              "source_field": "date_of_incorporation",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Entity came into existence on 08-02-2021"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H02-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H02/bank.pdf",
+          "fields": {
+            "account_holder_name": {
+              "status": "present",
+              "printed_value": "Quillmere Agrotech and Allied Solutions\nPrivate Limited",
+              "canonical_value": "QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED",
+              "source_field": "account_holder",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Beneficiary title (as maintained in our books) Quillmere Agrotech and Allied Solutions Private Limited"
+                }
+              ]
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Kaveri Crest Bank",
+              "canonical_value": "KAVERI CREST BANK",
+              "source_field": "bank_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Institution Kaveri Crest Bank"
+                }
+              ]
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Velandipalayam (Thadagam Road),\nCoimbatore",
+              "canonical_value": "VELANDIPALAYAM (THADAGAM ROAD), COIMBATORE",
+              "source_field": "branch",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Servicing office Velandipalayam (Thadagam Road), Coimbatore"
+                }
+              ]
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "0044 1700 2386 51",
+              "canonical_value": "00441700238651",
+              "source_field": "account_number",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Operative A/c No. 0044 1700 2386 51"
+                }
+              ]
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "ZKCB0CBE017",
+              "canonical_value": "ZKCB0CBE017",
+              "source_field": "ifsc",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Routing code for NEFT / RTGS ZKCB0CBE017"
+                }
+              ]
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current",
+              "canonical_value": "current",
+              "source_field": "account_type",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Facility category Current"
+                }
+              ]
+            },
+            "micr": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "source_field": "micr",
+              "evidence": []
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "source_field": "pan",
+              "evidence": []
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "04-Dec-2026",
+              "canonical_value": "2026-12-04",
+              "source_field": "certification_date",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Sheet prepared on 04-Dec-2026"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "H03",
+      "documents": [
+        {
+          "document_id": "H03-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H03/gst.pdf",
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "36XZVCN2648R1ZA",
+              "canonical_value": "36XZVCN2648R1ZA",
+              "source_field": "gstin",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "GSTIN 36XZVCN2648R1ZA"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Nivrolux Instruments Private Limited",
+              "canonical_value": "NIVROLUX INSTRUMENTS PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Legal name of business Nivrolux Instruments Private Limited"
+                }
+              ]
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Nivrolux Instruments Private Limited",
+              "canonical_value": "NIVROLUX INSTRUMENTS PRIVATE LIMITED",
+              "source_field": "trade_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Trade name Nivrolux Instruments Private Limited"
+                }
+              ]
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "private_limited_company",
+              "source_field": "constitution",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Constitution of business Private Limited Company"
+                }
+              ]
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Unit 402, Osprey Precision Towers, Phase II,\nIDA Cherlapally, Hyderabad, Telangana 500051",
+              "canonical_value": "Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051",
+              "source_field": "address",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Principal place of business Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051"
+                }
+              ]
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "regular",
+              "source_field": "registration_type",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Registration type Regular"
+                }
+              ]
+            },
+            "valid_from": {
+              "status": "present",
+              "printed_value": "1 July 2017",
+              "canonical_value": "2017-07-01",
+              "source_field": "validity_start",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of validity: from 1 July 2017"
+                }
+              ]
+            },
+            "valid_to": {
+              "status": "not_applicable",
+              "printed_value": "Not Applicable",
+              "canonical_value": null,
+              "source_field": "validity_end",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of validity: to Not Applicable"
+                }
+              ]
+            },
+            "issue_date": {
+              "status": "present",
+              "printed_value": "22 September 2017",
+              "canonical_value": "2017-09-22",
+              "source_field": "issue_date",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of issue 22 September 2017"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H03-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H03/pan.pdf",
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "XZVCN2648R",
+              "canonical_value": "XZVCN2648R",
+              "source_field": "pan",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "XZVCN2648R"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "NIVROLUX INSTRUMENTS PRIVATE LIMITED",
+              "canonical_value": "NIVROLUX INSTRUMENTS PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "NIVROLUX INSTRUMENTS PRIVATE LIMITED"
+                }
+              ]
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "23/09/2015",
+              "canonical_value": "2015-09-23",
+              "source_field": "date_of_incorporation",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of Incorporation"
+                },
+                {
+                  "page": 1,
+                  "quote": "23/09/2015"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H03-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H03/bank.pdf",
+          "fields": {
+            "account_holder_name": {
+              "status": "present",
+              "printed_value": "Nivrolux Instruments Private Limited",
+              "canonical_value": "NIVROLUX INSTRUMENTS PRIVATE LIMITED",
+              "source_field": "account_holder",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "The account stands in the sole name of Nivrolux Instruments Private Limited"
+                }
+              ]
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Deccan Lantern Bank",
+              "canonical_value": "DECCAN LANTERN BANK",
+              "source_field": "bank_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Cherlapally branch of Deccan Lantern Bank"
+                }
+              ]
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Cherlapally",
+              "canonical_value": "CHERLAPALLY",
+              "source_field": "branch",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "the Cherlapally branch of Deccan Lantern Bank in Hyderabad"
+                }
+              ]
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "52017734081",
+              "canonical_value": "52017734081",
+              "source_field": "account_number",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "account number 52017734081"
+                }
+              ]
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "ZDLB0HYD233",
+              "canonical_value": "ZDLB0HYD233",
+              "source_field": "ifsc",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "IFSC ZDLB0HYD233"
+                }
+              ]
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "current account",
+              "canonical_value": "current",
+              "source_field": "account_type",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "The company operates with us a current account"
+                }
+              ]
+            },
+            "micr": {
+              "status": "present",
+              "printed_value": "500911007",
+              "canonical_value": "500911007",
+              "source_field": "micr",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "MICR line code 500911007"
+                }
+              ]
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "source_field": "pan",
+              "evidence": []
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "10 December 2026",
+              "canonical_value": "2026-12-10",
+              "source_field": "certification_date",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "10 December 2026"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "H04",
+      "documents": [
+        {
+          "document_id": "H04-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H04/gst.pdf",
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "24ZXRCT5193B1Z6",
+              "canonical_value": "24ZXRCT5193B1Z6",
+              "source_field": "gstin",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Registration number (GSTIN) 24ZXRCT5193B1Z6"
+                },
+                {
+                  "page": 1,
+                  "quote": "GSTIN: 24ZXRCT5193B1Z6"
+                },
+                {
+                  "page": 2,
+                  "quote": "GSTIN: 24ZXRCT5193B1Z6"
+                },
+                {
+                  "page": 3,
+                  "quote": "GSTIN: 24ZXRCT5193B1Z6"
+                },
+                {
+                  "page": 4,
+                  "quote": "GSTIN: 24ZXRCT5193B1Z6"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Tarvenik Freightways Private Limited",
+              "canonical_value": "TARVENIK FREIGHTWAYS PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Legal name Tarvenik Freightways Private Limited"
+                }
+              ]
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Tarvenik Cargo",
+              "canonical_value": "TARVENIK CARGO",
+              "source_field": "trade_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Trade name Tarvenik Cargo"
+                }
+              ]
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "private_limited_company",
+              "source_field": "constitution",
+              "evidence": [
+                {
+                  "page": 2,
+                  "quote": "Constitution of business Private Limited Company"
+                }
+              ]
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Shed 11-B, Heron Transport Nagar,\nNear Aslali Circle, Aslali,\nAhmedabad, Gujarat 382427",
+              "canonical_value": "Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427",
+              "source_field": "address",
+              "evidence": [
+                {
+                  "page": 2,
+                  "quote": "Principal place of business Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427"
+                }
+              ]
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "regular",
+              "source_field": "registration_type",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "Type of registration Regular"
+                }
+              ]
+            },
+            "valid_from": {
+              "status": "present",
+              "printed_value": "15/01/2020",
+              "canonical_value": "2020-01-15",
+              "source_field": "validity_start",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "Valid from 15/01/2020"
+                }
+              ]
+            },
+            "valid_to": {
+              "status": "not_applicable",
+              "printed_value": "Not Applicable",
+              "canonical_value": null,
+              "source_field": "validity_end",
+              "evidence": [
+                {
+                  "page": 3,
+                  "quote": "Valid up to Not Applicable"
+                }
+              ]
+            },
+            "issue_date": {
+              "status": "present",
+              "printed_value": "28/01/2020",
+              "canonical_value": "2020-01-28",
+              "source_field": "issue_date",
+              "evidence": [
+                {
+                  "page": 4,
+                  "quote": "Date of issue of certificate 28/01/2020"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H04-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H04/pan.pdf",
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "ZXRCT5193B",
+              "canonical_value": "ZXRCT5193B",
+              "source_field": "pan",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Permanent Account Number ZXRCT5193B"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "TARVENIK FREIGHTWAYS\nPRIVATE LIMITED",
+              "canonical_value": "TARVENIK FREIGHTWAYS PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Name TARVENIK FREIGHTWAYS PRIVATE LIMITED"
+                }
+              ]
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "05-11-2019",
+              "canonical_value": "2019-11-05",
+              "source_field": "date_of_incorporation",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of Incorporation 05-11-2019"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H04-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H04/bank.pdf",
+          "fields": {
+            "account_holder_name": {
+              "status": "present",
+              "printed_value": "Tarvenik Freightways Private Limited",
+              "canonical_value": "TARVENIK FREIGHTWAYS PRIVATE LIMITED",
+              "source_field": "account_holder",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Customer (account holder) Tarvenik Freightways Private Limited"
+                }
+              ]
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Sabarmati Quill Bank",
+              "canonical_value": "SABARMATI QUILL BANK",
+              "source_field": "bank_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Bank Sabarmati Quill Bank"
+                }
+              ]
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Aslali, Ahmedabad",
+              "canonical_value": "ASLALI, AHMEDABAD",
+              "source_field": "branch",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Branch Aslali, Ahmedabad"
+                }
+              ]
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "008350110042917",
+              "canonical_value": "008350110042917",
+              "source_field": "account_number",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Account number 008350110042917"
+                }
+              ]
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "ZSTB0AHD835",
+              "canonical_value": "ZSTB0AHD835",
+              "source_field": "ifsc",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "IFSC ZSTB0AHD835"
+                }
+              ]
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current",
+              "canonical_value": "current",
+              "source_field": "account_type",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Nature of account Current"
+                }
+              ]
+            },
+            "micr": {
+              "status": "present",
+              "printed_value": "382917004",
+              "canonical_value": "382917004",
+              "source_field": "micr",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "MICR 382917004"
+                }
+              ]
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "source_field": "pan",
+              "evidence": []
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "30 October 2026",
+              "canonical_value": "2026-10-30",
+              "source_field": "certification_date",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of certification 30 October 2026"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "H05",
+      "documents": [
+        {
+          "document_id": "H05-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H05/gst.pdf",
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "19QZWCO8064H1ZQ",
+              "canonical_value": "19QZWCO8064H1ZQ",
+              "source_field": "gstin",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "GSTIN 19QZWCO8064H1ZQ"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Ombrelune Weaves Private Limited",
+              "canonical_value": "OMBRELUNE WEAVES PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Name (legal) Ombrelune Weaves Private Limited"
+                }
+              ]
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Ombrelune Handlooms",
+              "canonical_value": "OMBRELUNE HANDLOOMS",
+              "source_field": "trade_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Name (trade) Ombrelune Handlooms"
+                }
+              ]
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "private_limited_company",
+              "source_field": "constitution",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Constitution Private Limited Company"
+                }
+              ]
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "27/3 Kingfisher Weavers Lane, Second Floor,\nTangra, Kolkata, West Bengal 700046",
+              "canonical_value": "27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046",
+              "source_field": "address",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Address of principal place of business 27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046"
+                }
+              ]
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "regular",
+              "source_field": "registration_type",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Type of registration Regular"
+                }
+              ]
+            },
+            "valid_from": {
+              "status": "present",
+              "printed_value": "01-07-2017",
+              "canonical_value": "2017-07-01",
+              "source_field": "validity_start",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Validity from 01-07-2017"
+                }
+              ]
+            },
+            "valid_to": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "source_field": "validity_end",
+              "evidence": []
+            },
+            "issue_date": {
+              "status": "present",
+              "printed_value": "18-09-2017",
+              "canonical_value": "2017-09-18",
+              "source_field": "issue_date",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of certificate issue 18-09-2017"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H05-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H05/pan.pdf",
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "QZWCO8064H",
+              "canonical_value": "QZWCO8064H",
+              "source_field": "pan",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Permanent Account Number: QZWCO8064H"
+                }
+              ]
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "OMBRELUNE WEAVES PRIVATE LIMITED",
+              "canonical_value": "OMBRELUNE WEAVES PRIVATE LIMITED",
+              "source_field": "legal_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Name: OMBRELUNE WEAVES PRIVATE LIMITED"
+                }
+              ]
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "14 March 2017",
+              "canonical_value": "2017-03-14",
+              "source_field": "date_of_incorporation",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of Incorporation: 14 March 2017"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "document_id": "H05-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H05/bank.pdf",
+          "fields": {
+            "account_holder_name": {
+              "status": "present",
+              "printed_value": "Ombrelune Weaves Private Limited",
+              "canonical_value": "OMBRELUNE WEAVES PRIVATE LIMITED",
+              "source_field": "account_holder",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Account holder Ombrelune Weaves Private Limited"
+                },
+                {
+                  "page": 2,
+                  "quote": "ACCOUNT TITLE : OMBRELUNE WEAVES PRIVATE LIMITED"
+                }
+              ]
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Hooghly Beacon Bank",
+              "canonical_value": "HOOGHLY BEACON BANK",
+              "source_field": "bank_name",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Bank Hooghly Beacon Bank"
+                }
+              ]
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Tangra, Kolkata",
+              "canonical_value": "TANGRA, KOLKATA",
+              "source_field": "branch",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Branch Tangra, Kolkata"
+                }
+              ]
+            },
+            "account_number": {
+              "status": "ambiguous",
+              "printed_value": null,
+              "canonical_value": null,
+              "source_field": "account_number",
+              "evidence": []
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "ZHBB0TNG714",
+              "canonical_value": "ZHBB0TNG714",
+              "source_field": "ifsc",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "IFSC ZHBB0TNG714"
+                },
+                {
+                  "page": 2,
+                  "quote": "IFSC : ZHBB0TNG714"
+                }
+              ]
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current",
+              "canonical_value": "current",
+              "source_field": "account_type",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Type of account Current"
+                },
+                {
+                  "page": 2,
+                  "quote": "PRODUCT : CURRENT ACCOUNT"
+                }
+              ]
+            },
+            "micr": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "source_field": "micr",
+              "evidence": []
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "source_field": "pan",
+              "evidence": []
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "15/12/2026",
+              "canonical_value": "2026-12-15",
+              "source_field": "certification_date",
+              "evidence": [
+                {
+                  "page": 1,
+                  "quote": "Date of certificate: 15/12/2026"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

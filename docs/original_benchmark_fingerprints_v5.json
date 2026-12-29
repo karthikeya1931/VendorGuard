@@ -1,0 +1,27 @@
+{
+  "note": "Preserved original artifacts; future scores on these PDFs are development-only",
+  "sha256": {
+    "benchmark_results/holdout-offline-20261228/isolated.db": "25a145cda3e980039a363080c58a771b2ff55917737548fcf47a8b2337eab51a",
+    "benchmark_results/holdout-offline-20261228/REPORT.md": "b0ac6a8aa09f8d0c3ba28d73275aad58ae5d0cfdaece95a59bcb6fa4b5365e22",
+    "benchmark_results/holdout-offline-20261228/results.json": "85f04b2afe9d210ed668f86a45926a5dc2856fb5a762d415bca04412016b4452",
+    "benchmark_results/holdout-hybrid-approved-20261228/api_attempts.jsonl": "4d205b9664b661f612054896a1520c9f3249bf16105f3595581239848476ae18",
+    "benchmark_results/holdout-hybrid-approved-20261228/benchmark_report.md": "47656ca5e26e8eec77edf6c4b1868c824d86cf156b0908b452da54acbe77f7fd",
+    "benchmark_results/holdout-hybrid-approved-20261228/benchmark_summary.csv": "3b1a4afe7f66e879eeae7b1a67e123dcc952bba09518bf1851d47f0a857df167",
+    "benchmark_results/holdout-hybrid-approved-20261228/controlled_bank.db": "34f530e9d26946413b3af135dbf809792fb82f30c5a11baea9b253bfb235d29b",
+    "benchmark_results/holdout-hybrid-approved-20261228/document_results.csv": "779b171fdbc67749b4ca80954f55990b3aedc05a4755d259250ba88e3f33825a",
+    "benchmark_results/holdout-hybrid-approved-20261228/field_results.csv": "1f38d43085443890f0d165f9ec6e7cce1adbee5a5f6cbe5f80dc3182971b04b9",
+    "benchmark_results/holdout-hybrid-approved-20261228/hybrid_cold.db": "1d565d9146a8e26fcd712cd3d5063617dbf1147ae9007451b38fbd7f71c3323f",
+    "benchmark_results/holdout-hybrid-approved-20261228/hybrid_warm.db": "9d8f213f96cab0ff73acea4c7b0b89b7a0f57f65c5a0c2c5f51279d66043a6af",
+    "benchmark_results/holdout-hybrid-approved-20261228/R-conflicting_pan.db": "fe7b0d2d504f34a3446834d1c6026ca0ade2b03f8eca27c0ea0a615958136268",
+    "benchmark_results/holdout-hybrid-approved-20261228/R-encrypted_pan.db": "7cae1362fb0e1c97fd566541b92a0cb07762bf585df64e66b6056c009f808288",
+    "benchmark_results/holdout-hybrid-approved-20261228/R-incomplete_bank.db": "fd4d792a180b951f3058853015cca4e8cee6eacd659ce6d49cc6563370b8a296",
+    "benchmark_results/holdout-hybrid-approved-20261228/R-invalid_gstin.db": "d9a397c6eab1d5c04d8963345d64eddba5ffab913457422e532d213d50fd8d87",
+    "benchmark_results/holdout-hybrid-approved-20261228/R-scanned_gst.db": "948db285314d9577420821590ad88676647c0cee4d65538b9daefd13c60f5ad0",
+    "benchmark_results/holdout-hybrid-approved-20261228/R-unrelated_document.db": "bd68ef61218ff135c944cd2c23ee619c37a1552ad3a57ed62b9019165f4eb7e4",
+    "benchmark_results/holdout-hybrid-approved-20261228/robustness_results.csv": "8c92c998a6f86f324b2ebfb147aba2632ecde5f71d3f6cf1bc1746e923e7d77d",
+    "benchmark_results/holdout-hybrid-approved-20261228/run_state.json": "1057795cdbc7f9a5e8f60f303a9de8b3abd8a035e804b476dacb4a7e0f9a462b",
+    "benchmark_results/holdout-hybrid-approved-20261228/semantic_evidence_audit.json": "5b824e986bf4061e8357c9fea4e0ba4bcf50b138766239b1129685f93ccabc49",
+    "benchmark_results/holdout-hybrid-approved-20261228/summary.json": "c3b27e812d1c0785caa902aff81da8f4dd21d17f183c856ab6fd285ce7a3788b",
+    "benchmark_results/holdout-hybrid-approved-20261228/vendor_decision_results.csv": "b3d1cd1482d772010d8f38a00b320cbb681db253080090973878d94d21f5ae08"
+  }
+}

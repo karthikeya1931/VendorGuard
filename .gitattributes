@@ -1,1 +1,3 @@
-*.pdf binary
+# Preserve exact bytes across Windows/Linux clones: benchmark and extraction
+# freeze manifests use SHA-256. Do not silently normalize historical evidence.
+* -text

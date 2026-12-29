@@ -1,0 +1,31 @@
+# Paid disk-backed prototype; creates resources only when explicitly deployed.
+services:
+  - type: web
+    name: vendorguard
+    runtime: python
+    plan: starter
+    buildCommand: pip install --require-hashes -r requirements.lock
+    startCommand: python scripts/start.py
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: "off"
+    disk:
+      name: vendorguard-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: DB_PATH
+        value: /var/data/vendor.db
+      - key: LLM_ENABLED
+        value: "false"
+      - key: LLM_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: PROCUREMENT_ACCESS_CODE
+        sync: false
+      - key: EMAIL_ENABLED
+        value: "false"
+      - key: DEMO_MODE
+        value: "true"

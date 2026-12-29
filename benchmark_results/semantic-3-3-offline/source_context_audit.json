@@ -1,0 +1,406 @@
+{
+  "V05": {
+    "path": "benchmarks\\vendorguard_holdout_dataset\\vendors\\V05\\gst_certificate.pdf",
+    "sha256": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6",
+    "pages": [
+      {
+        "page": 1,
+        "text": "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nSYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nAnnexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\nSynthetic annexure \u2014 repeated footer\nPage 1\nAnnexure to Registration Certificate\nThis first page contains general conditions only. The registrant shall display the certificate at every place of\nbusiness and shall report amendments within fifteen days. Particulars of the registrant follow on the\nsubsequent pages of this certificate.\n1. Tax invoices must quote the registration number allotted to the registrant.\n2. Records are to be retained for the statutory period.\n3. Returns are to be furnished for every tax period, including nil periods.\n",
+        "sorted_text": "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n\n   Annexure \u2014 Nilgiri Biopack Industries Private Limited                                                         Doc Ref NBI/GST/000017\n\n\n  Annexure to Registration Certificate\n\n\n   This first page contains general conditions only. The registrant shall display the certificate at every place of\n   business and shall report amendments within fifteen days. Particulars of the registrant follow on the\n   subsequent pages of this certificate.\n\n\n       1. Tax invoices must quote the registration number allotted to the registrant.\n\n\n       2. Records are to be retained for the statutory period.\n\n\n       3. Returns are to be furnished for every tax period, including nil periods.                     ONLY\n                      TESTING\n              SOFTWARE\n        FOR\n   \u2014\n    SYNTHETIC\n\n\n\n\n\n    Synthetic annexure \u2014 repeated footer                                                                                                   Page 1",
+        "blocks": [
+          [
+            83.23336791992188,
+            157.89599609375,
+            495.7735900878906,
+            671.283203125,
+            "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n",
+            0,
+            0
+          ],
+          [
+            24.0,
+            6.509999752044678,
+            185.01400756835938,
+            16.14900016784668,
+            "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n",
+            1,
+            0
+          ],
+          [
+            36.0,
+            25.7760009765625,
+            559.2756958007812,
+            33.7760009765625,
+            "Annexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\n",
+            2,
+            0
+          ],
+          [
+            36.0,
+            808.0547485351562,
+            559.275634765625,
+            815.5547485351562,
+            "Synthetic annexure \u2014 repeated footer\nPage 1\n",
+            3,
+            0
+          ],
+          [
+            40.0,
+            58.33000183105469,
+            288.73004150390625,
+            73.33000183105469,
+            "Annexure to Registration Certificate\n",
+            4,
+            0
+          ],
+          [
+            40.0,
+            91.44200134277344,
+            540.4342041015625,
+            134.3419647216797,
+            "This first page contains general conditions only. The registrant shall display the certificate at every place of\nbusiness and shall report amendments within fifteen days. Particulars of the registrant follow on the\nsubsequent pages of this certificate.\n",
+            5,
+            0
+          ],
+          [
+            52.0,
+            153.29197692871094,
+            411.1390075683594,
+            164.29197692871094,
+            "1. Tax invoices must quote the registration number allotted to the registrant.\n",
+            6,
+            0
+          ],
+          [
+            52.0,
+            183.2419891357422,
+            301.76605224609375,
+            194.2419891357422,
+            "2. Records are to be retained for the statutory period.\n",
+            7,
+            0
+          ],
+          [
+            52.0,
+            213.19200134277344,
+            390.3051452636719,
+            224.19200134277344,
+            "3. Returns are to be furnished for every tax period, including nil periods.\n",
+            8,
+            0
+          ]
+        ],
+        "sent_context": "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nAnnexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\nAnnexure to Registration Certificate\nThis first page contains general conditions only. The registrant shall display the certificate at every place of\nbusiness and shall report amendments within fifteen days. Particulars of the registrant follow on the\nsubsequent pages of this certificate.\n1. Tax invoices must quote the registration number allotted to the registrant.\nSYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n2. Records are to be retained for the statutory period.\n3. Returns are to be furnished for every tax period, including nil periods.\nSynthetic annexure \u2014 repeated footer\nPage 1"
+      },
+      {
+        "page": 2,
+        "text": "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nSYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nAnnexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\nSynthetic annexure \u2014 repeated footer\nPage 2\nPart A \u2014 Identity of the Registrant\nRegistration No.\n29AAFCN8013K1Z6\nName (Legal)\nNilgiri Biopack Industries Private Limited\nName (Trade)\nNilgiri Biopack\nStatus of Business\nPrivate Limited Company\n",
+        "sorted_text": "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n\n   Annexure \u2014 Nilgiri Biopack Industries Private Limited                                                         Doc Ref NBI/GST/000017\n\n\n  Part A \u2014 Identity of the Registrant\n\n\n    Registration No.                 29AAFCN8013K1Z6\n\n   Name (Legal)                             Nilgiri Biopack Industries Private Limited\n\n   Name (Trade)                            Nilgiri Biopack\n\n    Status of Business                    Private Limited Company\n                     ONLY\n                      TESTING\n              SOFTWARE\n        FOR\n   \u2014\n    SYNTHETIC\n\n\n\n\n\n    Synthetic annexure \u2014 repeated footer                                                                                                   Page 2",
+        "blocks": [
+          [
+            83.23336791992188,
+            157.89599609375,
+            495.7735900878906,
+            671.283203125,
+            "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n",
+            0,
+            0
+          ],
+          [
+            24.0,
+            6.509999752044678,
+            185.01400756835938,
+            16.14900016784668,
+            "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n",
+            1,
+            0
+          ],
+          [
+            36.0,
+            25.7760009765625,
+            559.2756958007812,
+            33.7760009765625,
+            "Annexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\n",
+            2,
+            0
+          ],
+          [
+            36.0,
+            808.0547485351562,
+            559.275634765625,
+            815.5547485351562,
+            "Synthetic annexure \u2014 repeated footer\nPage 2\n",
+            3,
+            0
+          ],
+          [
+            40.0,
+            59.88600158691406,
+            245.50399780273438,
+            72.88600158691406,
+            "Part A \u2014 Identity of the Registrant\n",
+            4,
+            0
+          ],
+          [
+            45.0,
+            93.33100128173828,
+            315.5624084472656,
+            103.83100128173828,
+            "Registration No.\n29AAFCN8013K1Z6\n",
+            5,
+            0
+          ],
+          [
+            45.0,
+            117.50598907470703,
+            411.4171142578125,
+            128.0059814453125,
+            "Name (Legal)\nNilgiri Biopack Industries Private Limited\n",
+            6,
+            0
+          ],
+          [
+            45.0,
+            141.68096923828125,
+            291.6015319824219,
+            152.18096923828125,
+            "Name (Trade)\nNilgiri Biopack\n",
+            7,
+            0
+          ],
+          [
+            45.0,
+            165.85595703125,
+            338.9775390625,
+            176.35595703125,
+            "Status of Business\nPrivate Limited Company\n",
+            8,
+            0
+          ]
+        ],
+        "sent_context": "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nAnnexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\nPart A \u2014 Identity of the Registrant\nRegistration No.\n29AAFCN8013K1Z6\nName (Legal)\nNilgiri Biopack Industries Private Limited\nName (Trade)\nNilgiri Biopack\nSYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nStatus of Business\nPrivate Limited Company\nSynthetic annexure \u2014 repeated footer\nPage 2"
+      },
+      {
+        "page": 3,
+        "text": "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nSYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nAnnexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\nSynthetic annexure \u2014 repeated footer\nPage 3\nPart B \u2014 Place of Business and Validity\nPrincipal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -\n570999\nNature of Registration\nRegular\nLiable with effect from\n1st July 2017\nCertificate generated on\n14th May 2021\n",
+        "sorted_text": "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n\n   Annexure \u2014 Nilgiri Biopack Industries Private Limited                                                         Doc Ref NBI/GST/000017\n\n\n  Part B \u2014 Place of Business and Validity\n\n\n    Principal Place of Business\n   Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -\n  570999\n\n\n    Nature of Registration\n   Regular\n\n\n    Liable with effect from\n   1st July 2017\n\n\n    Certificate generated on                     ONLY\n   14th May 2021\n                      TESTING\n              SOFTWARE\n        FOR\n   \u2014\n    SYNTHETIC\n\n\n\n\n\n    Synthetic annexure \u2014 repeated footer                                                                                                   Page 3",
+        "blocks": [
+          [
+            83.23336791992188,
+            157.89599609375,
+            495.7735900878906,
+            671.283203125,
+            "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n",
+            0,
+            0
+          ],
+          [
+            24.0,
+            6.509999752044678,
+            185.01400756835938,
+            16.14900016784668,
+            "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\n",
+            1,
+            0
+          ],
+          [
+            36.0,
+            25.7760009765625,
+            559.2756958007812,
+            33.7760009765625,
+            "Annexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\n",
+            2,
+            0
+          ],
+          [
+            36.0,
+            808.0547485351562,
+            559.275634765625,
+            815.5547485351562,
+            "Synthetic annexure \u2014 repeated footer\nPage 3\n",
+            3,
+            0
+          ],
+          [
+            40.0,
+            59.88600158691406,
+            273.03802490234375,
+            72.88600158691406,
+            "Part B \u2014 Place of Business and Validity\n",
+            4,
+            0
+          ],
+          [
+            40.0,
+            88.99800109863281,
+            487.5792541503906,
+            127.74198913574219,
+            "Principal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -\n570999\n",
+            5,
+            0
+          ],
+          [
+            40.0,
+            142.5979766845703,
+            125.41900634765625,
+            167.04197692871094,
+            "Nature of Registration\nRegular\n",
+            6,
+            0
+          ],
+          [
+            40.0,
+            181.89796447753906,
+            126.86799621582031,
+            206.3419647216797,
+            "Liable with effect from\n1st July 2017\n",
+            7,
+            0
+          ],
+          [
+            40.0,
+            221.1979522705078,
+            132.3040008544922,
+            245.64195251464844,
+            "Certificate generated on\n14th May 2021\n",
+            8,
+            0
+          ]
+        ],
+        "sent_context": "SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nAnnexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\nPart B \u2014 Place of Business and Validity\nPrincipal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -\n570999\nNature of Registration\nRegular\nSYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\nLiable with effect from\n1st July 2017\nCertificate generated on\n14th May 2021\nSynthetic annexure \u2014 repeated footer\nPage 3"
+      }
+    ]
+  },
+  "B1": {
+    "path": "tests\\fixtures\\vendorguard_test_dataset\\documents\\02_name_variations\\bank_verification.pdf",
+    "sha256": "b0af0423e74d67ada4654d71a0b8ead86d778f9dcbfdd16701aecb17ff6d03e1",
+    "pages": [
+      {
+        "page": 1,
+        "text": "SYNTHETIC TEST DATA - NOT AN ISSUED DOCUMENT\nTraining specimen | No legal or payment validity\nPage 1 of 1\nVG\nDEMO\nVendorGuard Demo Bank\nSecunderabad Demo Branch\nFictional banking institution\nRef: training/operations/02\nDate: 01-Dec-2026\nTo Whom It May Concern\nThis letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD,\nwho maintains a current account at our Secunderabad Demo Branch.\nThe account maintained in the above name bears the number 000000000202. For electronic transfer\nwithin this specimen scenario, the routing identifier is TEST0000202 (IFSC).\nThe above particulars are supplied solely for testing the onboarding verification process. They do not\nconstitute an account ownership confirmation by any actual institution.\nFor demonstration purposes only\nAuthorised signature and stamp: not present\nTEST SPECIMEN - NOT VALID\n",
+        "sorted_text": "                               SYNTHETIC TEST DATA - NOT AN ISSUED DOCUMENT\n\n VG  VendorGuard Demo Bank\n    DEMO    Secunderabad Demo Branch\n                                                                                                              Fictional banking institution\n\n\n Ref: training/operations/02                                                                 Date: 01-Dec-2026\n\n                  To Whom It May Concern\n\n  This letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD,\n who maintains a current account at our Secunderabad Demo Branch.\n\n  The account maintained in the above name bears the number 000000000202. For electronic transfer\n  within this specimen scenario, the routing identifier is TEST0000202 (IFSC).\n\n  The above particulars are supplied solely for testing the onboarding verification process. They do not\n  constitute an account ownership confirmation by any actual institution.                 VALID\n\n\n  For demonstration purposes only           NOT  Authorised signature and stamp: not present   -\n      SPECIMEN\n  TEST\n\n\n\n\n\nTraining specimen | No legal or payment validity                                                                   Page 1 of 1",
+        "blocks": [
+          [
+            192.3018035888672,
+            7.439999580383301,
+            402.9737854003906,
+            18.45599937438965,
+            "SYNTHETIC TEST DATA - NOT AN ISSUED DOCUMENT\n",
+            0,
+            0
+          ],
+          [
+            36.0,
+            805.289794921875,
+            559.2755737304688,
+            816.2817993164062,
+            "Training specimen | No legal or payment validity\nPage 1 of 1\n",
+            1,
+            0
+          ],
+          [
+            50.939998626708984,
+            59.87999725341797,
+            74.05999755859375,
+            81.91200256347656,
+            "VG\n",
+            2,
+            0
+          ],
+          [
+            53.5,
+            57.66999816894531,
+            328.21099853515625,
+            93.84200286865234,
+            "DEMO\nVendorGuard Demo Bank\n",
+            3,
+            0
+          ],
+          [
+            97.0,
+            84.17500305175781,
+            238.84495544433594,
+            99.28900146484375,
+            "Secunderabad Demo Branch\n",
+            4,
+            0
+          ],
+          [
+            444.2305908203125,
+            103.37000274658203,
+            552.275634765625,
+            115.55599975585938,
+            "Fictional banking institution\n",
+            5,
+            0
+          ],
+          [
+            42.0,
+            140.25,
+            553.2755737304688,
+            153.99000549316406,
+            "Ref: training/operations/02\nDate: 01-Dec-2026\n",
+            6,
+            0
+          ],
+          [
+            206.53379821777344,
+            170.29600524902344,
+            388.7418212890625,
+            192.45599365234375,
+            "To Whom It May Concern\n",
+            7,
+            0
+          ],
+          [
+            46.0,
+            209.36399841308594,
+            534.2919921875,
+            243.3719940185547,
+            "This letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD,\nwho maintains a current account at our Secunderabad Demo Branch.\n",
+            8,
+            0
+          ],
+          [
+            46.0,
+            260.364013671875,
+            525.2319946289062,
+            294.37200927734375,
+            "The account maintained in the above name bears the number 000000000202. For electronic transfer\nwithin this specimen scenario, the routing identifier is TEST0000202 (IFSC).\n",
+            9,
+            0
+          ],
+          [
+            46.0,
+            311.364013671875,
+            531.5800170898438,
+            345.3719787597656,
+            "The above particulars are supplied solely for testing the onboarding verification process. They do not\nconstitute an account ownership confirmation by any actual institution.\n",
+            10,
+            0
+          ],
+          [
+            46.0,
+            384.2999572753906,
+            224.61000061035156,
+            412.6999816894531,
+            "For demonstration purposes only\nAuthorised signature and stamp: not present\n",
+            11,
+            0
+          ],
+          [
+            73.1664810180664,
+            275.0785217285156,
+            509.8759765625,
+            544.7418212890625,
+            "TEST SPECIMEN - NOT VALID\n",
+            12,
+            0
+          ]
+        ],
+        "sent_context": "SYNTHETIC TEST DATA - NOT AN ISSUED DOCUMENT\nVG\nDEMO\nVendorGuard Demo Bank\nSecunderabad Demo Branch\nFictional banking institution\nRef: training/operations/02\nDate: 01-Dec-2026\nTo Whom It May Concern\nThis letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD,\nwho maintains a current account at our Secunderabad Demo Branch.\nThe account maintained in the above name bears the number 000000000202. For electronic transfer\nwithin this specimen scenario, the routing identifier is TEST0000202 (IFSC).\nTEST SPECIMEN - NOT VALID\nThe above particulars are supplied solely for testing the onboarding verification process. They do not\nconstitute an account ownership confirmation by any actual institution.\nFor demonstration purposes only\nAuthorised signature and stamp: not present\nTraining specimen | No legal or payment validity\nPage 1 of 1"
+      }
+    ]
+  }
+}

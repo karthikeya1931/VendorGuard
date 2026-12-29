@@ -1,0 +1,16 @@
+{
+  "status": "STOPPED_AFTER_INDEPENDENT_EVALUATION",
+  "ledger_file": "benchmark_results\\independent-holdout-decision-5-0\\persistent_ledger.json",
+  "ledger_sha256": "a8aac98db0ef726b96386bfc8e1948b0ab031e3aa34a4d5a10ea14e8487f1d87",
+  "parent_ledger_file": "benchmark_results/final-development-decision-5-0/persistent_ledger.json",
+  "global_used": 46,
+  "global_remaining": 50,
+  "independent_holdout_remaining": 15,
+  "unused_development_cold": 35,
+  "warm_remaining": 0,
+  "configuration_checks_remaining": 0,
+  "estimated_spent_usd": 0.00752072,
+  "conservative_remaining_usd": 0.29454172999999995,
+  "model": "openai/gpt-oss-20b",
+  "authorized_cap_usd": 0.35
+}

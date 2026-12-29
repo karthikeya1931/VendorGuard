@@ -126,6 +126,22 @@ def derive(app: str, checks: list[RuleResult], snapshot: dict) -> list[Issue]:
         if r.result in {"PASS", "NOT_APPLICABLE"}:
             continue
         code = r.rule_id
+        failed_codes = {
+            c.rule_id for c in checks if c.result not in {"PASS", "NOT_APPLICABLE"}
+        }
+        if code == "GSTIN" and failed_codes & {
+            "GSTIN_STRUCTURE",
+            "GSTIN_JURISDICTION",
+            "GSTIN_CHECKSUM",
+            "GSTIN_EMBEDDED_PAN",
+        }:
+            continue
+        if (
+            code == "account_type" and "BANKING_ELIGIBILITY_REVIEW" in failed_codes
+        ) or (
+            code == "REGISTRATION" and "REGISTRATION_ELIGIBILITY_REVIEW" in failed_codes
+        ):
+            continue
         if code == "MASTER" or code in {"REVIEWER_ACTIONS"}:
             continue
         if code == "PROHIBITED_IDENTITY" and r.result == "UNABLE_TO_VERIFY":
@@ -288,6 +304,21 @@ def derive(app: str, checks: list[RuleResult], snapshot: dict) -> list[Issue]:
                     ["pan"],
                 )
             )
+        elif code in {"BANKING_ELIGIBILITY_REVIEW", "REGISTRATION_ELIGIBILITY_REVIEW"}:
+            result.append(
+                make(
+                    app,
+                    code,
+                    "PROCUREMENT_REVIEWER",
+                    "AWAIT_HUMAN_REVIEW",
+                    (
+                        "Banking eligibility review"
+                        if code == "BANKING_ELIGIBILITY_REVIEW"
+                        else "Registration eligibility review"
+                    )
+                    + " is required for the documented category. No document replacement is requested.",
+                )
+            )
         elif code == "valid_to" and r.result == "FAIL":
             result.append(
                 make(
@@ -298,6 +329,17 @@ def derive(app: str, checks: list[RuleResult], snapshot: dict) -> list[Issue]:
                     "Provide a current GST registration document with valid expiry dates.",
                     [TYPES[0]],
                     ["valid_to"],
+                )
+            )
+        elif code == "valid_from" and "not yet effective" in r.explanation:
+            result.append(
+                make(
+                    app,
+                    code,
+                    "PROCUREMENT_REVIEWER",
+                    "AWAIT_HUMAN_REVIEW",
+                    r.explanation
+                    + ". Verification must remain pending; no replacement is requested solely for future effectiveness.",
                 )
             )
         elif code == "entity_type":

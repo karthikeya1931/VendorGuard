@@ -1,0 +1,473 @@
+configuration,vendor_id,document_id,field,runtime_field,source_quote,source_page,ambiguity_reason,strategy,rejected_claims,exact_raw_match,canonical_match,actual_raw,actual,expected_printed,expected_canonical,status,ambiguity_detected
+deterministic,H01,H01-GST,gstin,gstin,,,,,[],False,False,,,27QXZCZ4821K1ZN,27QXZCZ4821K1ZN,present,
+deterministic,H01,H01-GST,legal_name,legal_name,,,,,[],False,False,,,Zorvanta Polymers Private Limited,ZORVANTA POLYMERS PRIVATE LIMITED,present,
+deterministic,H01,H01-GST,trade_name,trade_name,,,,,[],False,False,,,Zorvanta Polymers,ZORVANTA POLYMERS,present,
+deterministic,H01,H01-GST,constitution_of_business,constitution_of_business,,,,,[],False,False,,,Private Limited Company,private_limited_company,present,
+deterministic,H01,H01-GST,registered_address,registered_address,,,,,[],False,False,,,"Plot No. 18, Kestrel Industrial Enclave,
+Bhosari, Pune, Maharashtra 411026","Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026",present,
+deterministic,H01,H01-GST,registration_type,registration_type,,,,,[],False,False,,,Regular,regular,present,
+deterministic,H01,H01-GST,valid_from,valid_from,,,,,[],False,False,,,20/07/2018,2018-07-20,present,
+deterministic,H01,H01-GST,valid_to,valid_to,,,,,[],False,True,,,Not Applicable,,not_applicable,
+deterministic,H01,H01-GST,issue_date,issue_date,,,,,[],False,False,,,27/07/2018,2018-07-27,present,
+deterministic,H01,H01-PAN,pan,pan,,,invalid source value,,[],False,False,,,QXZCZ4821K,QXZCZ4821K,present,
+deterministic,H01,H01-PAN,legal_name,legal_name,"Name
+ZORVANTA POLYMERS PRIVATE LIMITED",1,,adjacent,[],True,True,ZORVANTA POLYMERS PRIVATE LIMITED,ZORVANTA POLYMERS PRIVATE LIMITED,ZORVANTA POLYMERS PRIVATE LIMITED,ZORVANTA POLYMERS PRIVATE LIMITED,present,
+deterministic,H01,H01-PAN,date_of_incorporation,date_of_incorporation,"Date of Incorporation / Formation
+12/06/2018",1,,adjacent,[],True,True,12/06/2018,2018-06-12,12/06/2018,2018-06-12,present,
+deterministic,H01,H01-BANK,account_holder_name,account_holder_name,"Account Holder Name
+Zorvanta Polymers Private Limited",1,,table,[],True,True,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,ZORVANTA POLYMERS PRIVATE LIMITED,present,
+deterministic,H01,H01-BANK,bank_name,bank_name,"Bank Name
+Sahyadri Meridian Bank",1,,table,[],True,True,Sahyadri Meridian Bank,Sahyadri Meridian Bank,Sahyadri Meridian Bank,SAHYADRI MERIDIAN BANK,present,
+deterministic,H01,H01-BANK,branch_name,branch_name,,,conflicting candidates,,[],False,False,,,"Bhosari MIDC, Pune","BHOSARI MIDC, PUNE",present,
+deterministic,H01,H01-BANK,account_number,account_number,"Account Number
+318204570019263",1,,table,[],True,True,318204570019263,318204570019263,318204570019263,318204570019263,present,
+deterministic,H01,H01-BANK,ifsc,ifsc,"IFSC
+ZSMB0BHS042",1,,table,[],True,True,ZSMB0BHS042,ZSMB0BHS042,ZSMB0BHS042,ZSMB0BHS042,present,
+deterministic,H01,H01-BANK,account_type,account_type,"Account Type
+Current Account",1,,table,[],True,True,Current Account,Current Account,Current Account,current,present,
+deterministic,H01,H01-BANK,micr,micr,MICR Code,1,,inline,[],False,False,Code,Code,411904018,411904018,present,
+deterministic,H01,H01-BANK,pan,pan,,,invalid source value,,[],False,False,,,QXZCZ4821K,QXZCZ4821K,present,
+deterministic,H01,H01-BANK,certification_date,certification_date,Date: 18/11/2026,1,,inline,[],True,True,18/11/2026,2026-11-18,18/11/2026,2026-11-18,present,
+deterministic,H02,H02-GST,gstin,gstin,,,,,[],False,False,,,33ZQKCQ7305M1ZI,33ZQKCQ7305M1ZI,present,
+deterministic,H02,H02-GST,legal_name,legal_name,"Name of the taxable person, as per PAN records
+EFFECTIVE FROM 01 April 2021 QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED",1,,inline,[],False,False,"of the taxable person, as per PAN records EFFECTIVE FROM 01 April 2021 QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED","of the taxable person, as per PAN records EFFECTIVE FROM 01 April 2021 QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED","QUILLMERE AGROTECH AND ALLIED SOLUTIONS
+PRIVATE LIMITED",QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED,present,
+deterministic,H02,H02-GST,trade_name,trade_name,,,,,[],False,False,,,Quillmere Greens,QUILLMERE GREENS,present,
+deterministic,H02,H02-GST,constitution_of_business,constitution_of_business,,,,,[],False,False,,,Company limited by shares - Private,private_limited_company,present,
+deterministic,H02,H02-GST,registered_address,registered_address,,,,,[],False,False,,,"Door No. 7/214, Second Floor, Marigold Agri Park,
+Thadagam Road, Velandipalayam,
+Coimbatore - 641025, Tamil Nadu","Door No. 7/214, Second Floor, Marigold Agri Park, Thadagam Road, Velandipalayam, Coimbatore - 641025, Tamil Nadu",present,
+deterministic,H02,H02-GST,registration_type,registration_type,,,,,[],False,False,,,Regular,regular,present,
+deterministic,H02,H02-GST,valid_from,valid_from,,,,,[],False,False,,,01 April 2021,2021-04-01,present,
+deterministic,H02,H02-GST,valid_to,valid_to,,,,,[],False,True,,,No end date recorded,,not_applicable,
+deterministic,H02,H02-GST,issue_date,issue_date,,,,,[],False,False,,,09 April 2021,2021-04-09,present,
+deterministic,H02,H02-PAN,pan,pan,,,missing,,[],False,False,,,ZQKCQ7305M,ZQKCQ7305M,present,
+deterministic,H02,H02-PAN,legal_name,legal_name,,,missing,,[],False,False,,,"QUILLMERE AGROTECH AND ALLIED SOLUTIONS
+PRIVATE LIMITED",QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED,present,
+deterministic,H02,H02-PAN,date_of_incorporation,date_of_incorporation,,,missing,,[],False,False,,,08-02-2021,2021-02-08,present,
+deterministic,H02,H02-BANK,account_holder_name,account_holder_name,,,,,[],False,False,,,"Quillmere Agrotech and Allied Solutions
+Private Limited",QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED,present,
+deterministic,H02,H02-BANK,bank_name,bank_name,,,,,[],False,False,,,Kaveri Crest Bank,KAVERI CREST BANK,present,
+deterministic,H02,H02-BANK,branch_name,branch_name,,,,,[],False,False,,,"Velandipalayam (Thadagam Road),
+Coimbatore","VELANDIPALAYAM (THADAGAM ROAD), COIMBATORE",present,
+deterministic,H02,H02-BANK,account_number,account_number,,,,,[],False,False,,,0044 1700 2386 51,00441700238651,present,
+deterministic,H02,H02-BANK,ifsc,ifsc,,,,,[],False,False,,,ZKCB0CBE017,ZKCB0CBE017,present,
+deterministic,H02,H02-BANK,account_type,account_type,,,,,[],False,False,,,Current,current,present,
+deterministic,H02,H02-BANK,micr,micr,,,,,[],True,True,,,,,missing,
+deterministic,H02,H02-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+deterministic,H02,H02-BANK,certification_date,certification_date,,,,,[],False,False,,,04-Dec-2026,2026-12-04,present,
+deterministic,H03,H03-GST,gstin,gstin,"GSTIN
+36XZVCN2648R1ZA",1,,adjacent,[],True,True,36XZVCN2648R1ZA,36XZVCN2648R1ZA,36XZVCN2648R1ZA,36XZVCN2648R1ZA,present,
+deterministic,H03,H03-GST,legal_name,legal_name,"Legal name of business
+Nivrolux Instruments Private Limited",1,,adjacent,[],True,True,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+deterministic,H03,H03-GST,trade_name,trade_name,"Trade name
+Nivrolux Instruments Private Limited",1,,adjacent,[],True,True,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+deterministic,H03,H03-GST,constitution_of_business,constitution_of_business,"Constitution of business
+Private Limited Company",1,,adjacent,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+deterministic,H03,H03-GST,registered_address,registered_address,"Principal place of business
+Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051",1,,adjacent,[],False,True,"Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051","Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051","Unit 402, Osprey Precision Towers, Phase II,
+IDA Cherlapally, Hyderabad, Telangana 500051","Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051",present,
+deterministic,H03,H03-GST,registration_type,registration_type,"Registration type
+Regular",1,,adjacent,[],True,True,Regular,Regular,Regular,regular,present,
+deterministic,H03,H03-GST,valid_from,valid_from,,,missing,,[],False,False,,,1 July 2017,2017-07-01,present,
+deterministic,H03,H03-GST,valid_to,valid_to,,,,,[],False,True,,,Not Applicable,,not_applicable,
+deterministic,H03,H03-GST,issue_date,issue_date,"Date of issue
+22 September 2017",1,,adjacent,[],True,True,22 September 2017,2017-09-22,22 September 2017,2017-09-22,present,
+deterministic,H03,H03-PAN,pan,pan,,,invalid source value,,[],False,False,,,XZVCN2648R,XZVCN2648R,present,
+deterministic,H03,H03-PAN,legal_name,legal_name,,,missing,,[],False,False,,,NIVROLUX INSTRUMENTS PRIVATE LIMITED,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+deterministic,H03,H03-PAN,date_of_incorporation,date_of_incorporation,,,invalid source value,,[],False,False,,,23/09/2015,2015-09-23,present,
+deterministic,H03,H03-BANK,account_holder_name,account_holder_name,,,missing,,[],False,False,,,Nivrolux Instruments Private Limited,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+deterministic,H03,H03-BANK,bank_name,bank_name,Deccan Lantern Bank,1,,heading,[],True,True,Deccan Lantern Bank,Deccan Lantern Bank,Deccan Lantern Bank,DECCAN LANTERN BANK,present,
+deterministic,H03,H03-BANK,branch_name,branch_name,,,missing,,[],False,False,,,Cherlapally,CHERLAPALLY,present,
+deterministic,H03,H03-BANK,account_number,account_number,,,missing,,[],False,False,,,52017734081,52017734081,present,
+deterministic,H03,H03-BANK,ifsc,ifsc,,,missing,,[],False,False,,,ZDLB0HYD233,ZDLB0HYD233,present,
+deterministic,H03,H03-BANK,account_type,account_type,,,missing,,[],False,False,,,current account,current,present,
+deterministic,H03,H03-BANK,micr,micr,,,,,[],False,False,,,500911007,500911007,present,
+deterministic,H03,H03-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+deterministic,H03,H03-BANK,certification_date,certification_date,,,,,[],False,False,,,10 December 2026,2026-12-10,present,
+deterministic,H04,H04-GST,gstin,gstin,,,invalid source value,,[],False,False,,,24ZXRCT5193B1Z6,24ZXRCT5193B1Z6,present,
+deterministic,H04,H04-GST,legal_name,legal_name,"Legal name
+Tarvenik Freightways Private Limited",1,,table,[],True,True,Tarvenik Freightways Private Limited,Tarvenik Freightways Private Limited,Tarvenik Freightways Private Limited,TARVENIK FREIGHTWAYS PRIVATE LIMITED,present,
+deterministic,H04,H04-GST,trade_name,trade_name,"Trade name
+Tarvenik Cargo",1,,table,[],True,True,Tarvenik Cargo,Tarvenik Cargo,Tarvenik Cargo,TARVENIK CARGO,present,
+deterministic,H04,H04-GST,constitution_of_business,constitution_of_business,"Constitution of business
+Private Limited Company",2,,table,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+deterministic,H04,H04-GST,registered_address,registered_address,"Principal place of business
+Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427",2,,adjacent,[],False,True,"Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427","Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427","Shed 11-B, Heron Transport Nagar,
+Near Aslali Circle, Aslali,
+Ahmedabad, Gujarat 382427","Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427",present,
+deterministic,H04,H04-GST,registration_type,registration_type,"Type of registration
+Regular",3,,table,[],True,True,Regular,Regular,Regular,regular,present,
+deterministic,H04,H04-GST,valid_from,valid_from,"Valid from
+15/01/2020",3,,table,[],True,True,15/01/2020,2020-01-15,15/01/2020,2020-01-15,present,
+deterministic,H04,H04-GST,valid_to,valid_to,,,,,[],False,True,,,Not Applicable,,not_applicable,
+deterministic,H04,H04-GST,issue_date,issue_date,"Date of issue of certificate
+28/01/2020",4,,table,[],True,True,28/01/2020,2020-01-28,28/01/2020,2020-01-28,present,
+deterministic,H04,H04-PAN,pan,pan,,,invalid source value,,[],False,False,,,ZXRCT5193B,ZXRCT5193B,present,
+deterministic,H04,H04-PAN,legal_name,legal_name,"Name
+TARVENIK FREIGHTWAYS PRIVATE LIMITED",1,,adjacent,[],False,True,TARVENIK FREIGHTWAYS PRIVATE LIMITED,TARVENIK FREIGHTWAYS PRIVATE LIMITED,"TARVENIK FREIGHTWAYS
+PRIVATE LIMITED",TARVENIK FREIGHTWAYS PRIVATE LIMITED,present,
+deterministic,H04,H04-PAN,date_of_incorporation,date_of_incorporation,"Date of Incorporation
+05-11-2019",1,,adjacent,[],True,True,05-11-2019,2019-11-05,05-11-2019,2019-11-05,present,
+deterministic,H04,H04-BANK,account_holder_name,account_holder_name,,,missing,,[],False,False,,,Tarvenik Freightways Private Limited,TARVENIK FREIGHTWAYS PRIVATE LIMITED,present,
+deterministic,H04,H04-BANK,bank_name,bank_name,Sabarmati Quill Bank,1,,heading,[],True,True,Sabarmati Quill Bank,Sabarmati Quill Bank,Sabarmati Quill Bank,SABARMATI QUILL BANK,present,
+deterministic,H04,H04-BANK,branch_name,branch_name,"Branch
+Bank",1,,table,[],False,False,Bank,Bank,"Aslali, Ahmedabad","ASLALI, AHMEDABAD",present,
+deterministic,H04,H04-BANK,account_number,account_number,"Account number
+008350110042917",1,,table,[],True,True,008350110042917,008350110042917,008350110042917,008350110042917,present,
+deterministic,H04,H04-BANK,ifsc,ifsc,"IFSC
+ZSTB0AHD835",1,,table,[],True,True,ZSTB0AHD835,ZSTB0AHD835,ZSTB0AHD835,ZSTB0AHD835,present,
+deterministic,H04,H04-BANK,account_type,account_type,"Nature of account
+Current",1,,table,[],True,True,Current,Current,Current,current,present,
+deterministic,H04,H04-BANK,micr,micr,"MICR
+382917004",1,,table,[],True,True,382917004,382917004,382917004,382917004,present,
+deterministic,H04,H04-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+deterministic,H04,H04-BANK,certification_date,certification_date,,,invalid source value,,[],False,False,,,30 October 2026,2026-10-30,present,
+deterministic,H05,H05-GST,gstin,gstin,"GSTIN
+19QZWCO8064H1ZQ",1,,table,[],True,True,19QZWCO8064H1ZQ,19QZWCO8064H1ZQ,19QZWCO8064H1ZQ,19QZWCO8064H1ZQ,present,
+deterministic,H05,H05-GST,legal_name,legal_name,,,conflicting candidates,,[],False,False,,,Ombrelune Weaves Private Limited,OMBRELUNE WEAVES PRIVATE LIMITED,present,
+deterministic,H05,H05-GST,trade_name,trade_name,,,,,[],False,False,,,Ombrelune Handlooms,OMBRELUNE HANDLOOMS,present,
+deterministic,H05,H05-GST,constitution_of_business,constitution_of_business,"Constitution
+Private Limited Company",1,,table,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+deterministic,H05,H05-GST,registered_address,registered_address,"Address of principal place of business
+27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046",1,,adjacent,[],False,True,"27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046","27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046","27/3 Kingfisher Weavers Lane, Second Floor,
+Tangra, Kolkata, West Bengal 700046","27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046",present,
+deterministic,H05,H05-GST,registration_type,registration_type,"Type of registration
+Regular",1,,table,[],True,True,Regular,Regular,Regular,regular,present,
+deterministic,H05,H05-GST,valid_from,valid_from,,,missing,,[],False,False,,,01-07-2017,2017-07-01,present,
+deterministic,H05,H05-GST,valid_to,valid_to,,,,,[],True,True,,,,,missing,
+deterministic,H05,H05-GST,issue_date,issue_date,,,missing,,[],False,False,,,18-09-2017,2017-09-18,present,
+deterministic,H05,H05-PAN,pan,pan,,,invalid source value,,[],False,False,,,QZWCO8064H,QZWCO8064H,present,
+deterministic,H05,H05-PAN,legal_name,legal_name,"Name
+OMBRELUNE WEAVES PRIVATE LIMITED",1,,table,[],True,True,OMBRELUNE WEAVES PRIVATE LIMITED,OMBRELUNE WEAVES PRIVATE LIMITED,OMBRELUNE WEAVES PRIVATE LIMITED,OMBRELUNE WEAVES PRIVATE LIMITED,present,
+deterministic,H05,H05-PAN,date_of_incorporation,date_of_incorporation,"Date of Incorporation
+14 March 2017",1,,table,[],True,True,14 March 2017,2017-03-14,14 March 2017,2017-03-14,present,
+deterministic,H05,H05-BANK,account_holder_name,account_holder_name,"Account holder
+Ombrelune Weaves Private Limited",1,,table,[],True,True,Ombrelune Weaves Private Limited,Ombrelune Weaves Private Limited,Ombrelune Weaves Private Limited,OMBRELUNE WEAVES PRIVATE LIMITED,present,
+deterministic,H05,H05-BANK,bank_name,bank_name,Hooghly Beacon Bank,1,,heading,[],True,True,Hooghly Beacon Bank,Hooghly Beacon Bank,Hooghly Beacon Bank,HOOGHLY BEACON BANK,present,
+deterministic,H05,H05-BANK,branch_name,branch_name,,,conflicting candidates,,[],False,False,,,"Tangra, Kolkata","TANGRA, KOLKATA",present,
+deterministic,H05,H05-BANK,account_number,account_number,,,conflicting candidates,,[],True,True,,,,,ambiguous,True
+deterministic,H05,H05-BANK,ifsc,ifsc,"IFSC
+ZHBB0TNG714",1,,table,[],True,True,ZHBB0TNG714,ZHBB0TNG714,ZHBB0TNG714,ZHBB0TNG714,present,
+deterministic,H05,H05-BANK,account_type,account_type,"Type of account
+Current",1,,table,[],True,True,Current,Current,Current,current,present,
+deterministic,H05,H05-BANK,micr,micr,,,,,[],True,True,,,,,missing,
+deterministic,H05,H05-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+deterministic,H05,H05-BANK,certification_date,certification_date,,,invalid source value,,[],False,False,,,15/12/2026,2026-12-15,present,
+cold,H01,H01-GST,gstin,gstin,,,missing,,"[{""field"": ""gstin"", ""stage"": ""source_evidence_validation"", ""reason"": ""UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT""}]",False,False,,,27QXZCZ4821K1ZN,27QXZCZ4821K1ZN,present,
+cold,H01,H01-GST,legal_name,legal_name,Legal Name | Zorvanta Polymers Private Limited,1,,semantic,[],True,True,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,ZORVANTA POLYMERS PRIVATE LIMITED,present,
+cold,H01,H01-GST,trade_name,trade_name,,,,,[],False,False,,,Zorvanta Polymers,ZORVANTA POLYMERS,present,
+cold,H01,H01-GST,constitution_of_business,constitution_of_business,Constitution of Business | Private Limited Company,1,,semantic,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+cold,H01,H01-GST,registered_address,registered_address,"Address of Principal Place of Business
+Plot No. 18, Kestrel Industrial Enclave,
+Bhosari, Pune, Maharashtra 411026",1,,semantic,[],False,True,"Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026","Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026","Plot No. 18, Kestrel Industrial Enclave,
+Bhosari, Pune, Maharashtra 411026","Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026",present,
+cold,H01,H01-GST,registration_type,registration_type,Type of Registration | Regular,1,,semantic,[],True,True,Regular,Regular,Regular,regular,present,
+cold,H01,H01-GST,valid_from,valid_from,Period of Validity - From | 20/07/2018,1,,semantic,[],True,True,20/07/2018,2018-07-20,20/07/2018,2018-07-20,present,
+cold,H01,H01-GST,valid_to,valid_to,,,,,[],False,True,,,Not Applicable,,not_applicable,
+cold,H01,H01-GST,issue_date,issue_date,Date of issue of Certificate | 27/07/2018,1,,semantic,[],True,True,27/07/2018,2018-07-27,27/07/2018,2018-07-27,present,
+cold,H01,H01-PAN,pan,pan,,,invalid source value,,[],False,False,,,QXZCZ4821K,QXZCZ4821K,present,
+cold,H01,H01-PAN,legal_name,legal_name,"Name
+ZORVANTA POLYMERS PRIVATE LIMITED",1,,adjacent,[],True,True,ZORVANTA POLYMERS PRIVATE LIMITED,ZORVANTA POLYMERS PRIVATE LIMITED,ZORVANTA POLYMERS PRIVATE LIMITED,ZORVANTA POLYMERS PRIVATE LIMITED,present,
+cold,H01,H01-PAN,date_of_incorporation,date_of_incorporation,"Date of Incorporation / Formation
+12/06/2018",1,,adjacent,[],True,True,12/06/2018,2018-06-12,12/06/2018,2018-06-12,present,
+cold,H01,H01-BANK,account_holder_name,account_holder_name,"Account Holder Name
+Zorvanta Polymers Private Limited",1,,table,[],True,True,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,ZORVANTA POLYMERS PRIVATE LIMITED,present,
+cold,H01,H01-BANK,bank_name,bank_name,"Bank Name
+Sahyadri Meridian Bank",1,,table,[],True,True,Sahyadri Meridian Bank,Sahyadri Meridian Bank,Sahyadri Meridian Bank,SAHYADRI MERIDIAN BANK,present,
+cold,H01,H01-BANK,branch_name,branch_name,,,conflicting candidates,,[],False,False,,,"Bhosari MIDC, Pune","BHOSARI MIDC, PUNE",present,
+cold,H01,H01-BANK,account_number,account_number,"Account Number
+318204570019263",1,,table,[],True,True,318204570019263,318204570019263,318204570019263,318204570019263,present,
+cold,H01,H01-BANK,ifsc,ifsc,"IFSC
+ZSMB0BHS042",1,,table,[],True,True,ZSMB0BHS042,ZSMB0BHS042,ZSMB0BHS042,ZSMB0BHS042,present,
+cold,H01,H01-BANK,account_type,account_type,"Account Type
+Current Account",1,,table,[],True,True,Current Account,Current Account,Current Account,current,present,
+cold,H01,H01-BANK,micr,micr,MICR Code,1,,inline,[],False,False,Code,Code,411904018,411904018,present,
+cold,H01,H01-BANK,pan,pan,,,invalid source value,,[],False,False,,,QXZCZ4821K,QXZCZ4821K,present,
+cold,H01,H01-BANK,certification_date,certification_date,Date: 18/11/2026,1,,inline,[],True,True,18/11/2026,2026-11-18,18/11/2026,2026-11-18,present,
+cold,H02,H02-GST,gstin,gstin,,,,,[],False,False,,,33ZQKCQ7305M1ZI,33ZQKCQ7305M1ZI,present,
+cold,H02,H02-GST,legal_name,legal_name,"Name of the taxable person, as per PAN records
+EFFECTIVE FROM 01 April 2021 QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED",1,,inline,[],False,False,"of the taxable person, as per PAN records EFFECTIVE FROM 01 April 2021 QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED","of the taxable person, as per PAN records EFFECTIVE FROM 01 April 2021 QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED","QUILLMERE AGROTECH AND ALLIED SOLUTIONS
+PRIVATE LIMITED",QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED,present,
+cold,H02,H02-GST,trade_name,trade_name,,,,,[],False,False,,,Quillmere Greens,QUILLMERE GREENS,present,
+cold,H02,H02-GST,constitution_of_business,constitution_of_business,,,,,[],False,False,,,Company limited by shares - Private,private_limited_company,present,
+cold,H02,H02-GST,registered_address,registered_address,,,,,[],False,False,,,"Door No. 7/214, Second Floor, Marigold Agri Park,
+Thadagam Road, Velandipalayam,
+Coimbatore - 641025, Tamil Nadu","Door No. 7/214, Second Floor, Marigold Agri Park, Thadagam Road, Velandipalayam, Coimbatore - 641025, Tamil Nadu",present,
+cold,H02,H02-GST,registration_type,registration_type,,,,,[],False,False,,,Regular,regular,present,
+cold,H02,H02-GST,valid_from,valid_from,,,,,[],False,False,,,01 April 2021,2021-04-01,present,
+cold,H02,H02-GST,valid_to,valid_to,,,,,[],False,True,,,No end date recorded,,not_applicable,
+cold,H02,H02-GST,issue_date,issue_date,,,,,[],False,False,,,09 April 2021,2021-04-09,present,
+cold,H02,H02-PAN,pan,pan,"Identifier allotted (PAN)
+ZQKCQ7305M",1,,semantic,[],True,True,ZQKCQ7305M,ZQKCQ7305M,ZQKCQ7305M,ZQKCQ7305M,present,
+cold,H02,H02-PAN,legal_name,legal_name,,,missing,,"[{""field"": ""legal_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT""}]",False,False,,,"QUILLMERE AGROTECH AND ALLIED SOLUTIONS
+PRIVATE LIMITED",QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED,present,
+cold,H02,H02-PAN,date_of_incorporation,date_of_incorporation,,,missing,,"[{""field"": ""date_of_incorporation"", ""stage"": ""source_evidence_validation"", ""reason"": ""UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT""}]",False,False,,,08-02-2021,2021-02-08,present,
+cold,H02,H02-BANK,account_holder_name,account_holder_name,,,missing,,"[{""field"": ""account_holder_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,"Quillmere Agrotech and Allied Solutions
+Private Limited",QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED,present,
+cold,H02,H02-BANK,bank_name,bank_name,KAVERI CREST BANK,1,,semantic,[],False,True,KAVERI CREST BANK,KAVERI CREST BANK,Kaveri Crest Bank,KAVERI CREST BANK,present,
+cold,H02,H02-BANK,branch_name,branch_name,,,missing,,"[{""field"": ""branch_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,"Velandipalayam (Thadagam Road),
+Coimbatore","VELANDIPALAYAM (THADAGAM ROAD), COIMBATORE",present,
+cold,H02,H02-BANK,account_number,account_number,,,missing,,"[{""field"": ""account_number"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,0044 1700 2386 51,00441700238651,present,
+cold,H02,H02-BANK,ifsc,ifsc,,,missing,,"[{""field"": ""ifsc"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,ZKCB0CBE017,ZKCB0CBE017,present,
+cold,H02,H02-BANK,account_type,account_type,,,missing,,"[{""field"": ""account_type"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,Current,current,present,
+cold,H02,H02-BANK,micr,micr,,,,,[],True,True,,,,,missing,
+cold,H02,H02-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+cold,H02,H02-BANK,certification_date,certification_date,,,,,[],False,False,,,04-Dec-2026,2026-12-04,present,
+cold,H03,H03-GST,gstin,gstin,"GSTIN
+36XZVCN2648R1ZA",1,,adjacent,[],True,True,36XZVCN2648R1ZA,36XZVCN2648R1ZA,36XZVCN2648R1ZA,36XZVCN2648R1ZA,present,
+cold,H03,H03-GST,legal_name,legal_name,"Legal name of business
+Nivrolux Instruments Private Limited",1,,adjacent,[],True,True,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+cold,H03,H03-GST,trade_name,trade_name,"Trade name
+Nivrolux Instruments Private Limited",1,,adjacent,[],True,True,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+cold,H03,H03-GST,constitution_of_business,constitution_of_business,"Constitution of business
+Private Limited Company",1,,adjacent,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+cold,H03,H03-GST,registered_address,registered_address,"Principal place of business
+Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051",1,,adjacent,[],False,True,"Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051","Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051","Unit 402, Osprey Precision Towers, Phase II,
+IDA Cherlapally, Hyderabad, Telangana 500051","Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051",present,
+cold,H03,H03-GST,registration_type,registration_type,"Registration type
+Regular",1,,adjacent,[],True,True,Regular,Regular,Regular,regular,present,
+cold,H03,H03-GST,valid_from,valid_from,Date of validity: from 1 July 2017,1,,semantic,[],True,True,1 July 2017,2017-07-01,1 July 2017,2017-07-01,present,
+cold,H03,H03-GST,valid_to,valid_to,,,,,[],False,True,,,Not Applicable,,not_applicable,
+cold,H03,H03-GST,issue_date,issue_date,"Date of issue
+22 September 2017",1,,adjacent,[],True,True,22 September 2017,2017-09-22,22 September 2017,2017-09-22,present,
+cold,H03,H03-PAN,pan,pan,,,invalid source value,,"[{""field"": ""pan"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,XZVCN2648R,XZVCN2648R,present,
+cold,H03,H03-PAN,legal_name,legal_name,,,missing,,"[{""field"": ""legal_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,NIVROLUX INSTRUMENTS PRIVATE LIMITED,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+cold,H03,H03-PAN,date_of_incorporation,date_of_incorporation,,,invalid source value,,"[{""field"": ""date_of_incorporation"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,23/09/2015,2015-09-23,present,
+cold,H03,H03-BANK,account_holder_name,account_holder_name,,,missing,,"[{""field"": ""account_holder_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT""}]",False,False,,,Nivrolux Instruments Private Limited,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+cold,H03,H03-BANK,bank_name,bank_name,Deccan Lantern Bank,1,,heading,[],True,True,Deccan Lantern Bank,Deccan Lantern Bank,Deccan Lantern Bank,DECCAN LANTERN BANK,present,
+cold,H03,H03-BANK,branch_name,branch_name,Cherlapally Branch | Hyderabad,1,,semantic,[],False,False,Cherlapally Branch,Cherlapally Branch,Cherlapally,CHERLAPALLY,present,
+cold,H03,H03-BANK,account_number,account_number,"account number 52017734081, quoting our branch code in the form of IFSC ZDLB0HYD233",1,,semantic,[],True,True,52017734081,52017734081,52017734081,52017734081,present,
+cold,H03,H03-BANK,ifsc,ifsc,quoting our branch code in the form of IFSC ZDLB0HYD233,1,,semantic,[],True,True,ZDLB0HYD233,ZDLB0HYD233,ZDLB0HYD233,ZDLB0HYD233,present,
+cold,H03,H03-BANK,account_type,account_type,"the company operates with us a current account, which it uses for receipts from customers and payments to its own suppliers.",1,,semantic,[],True,True,current account,current account,current account,current,present,
+cold,H03,H03-BANK,micr,micr,,,,,[],False,False,,,500911007,500911007,present,
+cold,H03,H03-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+cold,H03,H03-BANK,certification_date,certification_date,,,,,[],False,False,,,10 December 2026,2026-12-10,present,
+cold,H04,H04-GST,gstin,gstin,,,invalid source value,,[],False,False,,,24ZXRCT5193B1Z6,24ZXRCT5193B1Z6,present,
+cold,H04,H04-GST,legal_name,legal_name,"Legal name
+Tarvenik Freightways Private Limited",1,,table,[],True,True,Tarvenik Freightways Private Limited,Tarvenik Freightways Private Limited,Tarvenik Freightways Private Limited,TARVENIK FREIGHTWAYS PRIVATE LIMITED,present,
+cold,H04,H04-GST,trade_name,trade_name,"Trade name
+Tarvenik Cargo",1,,table,[],True,True,Tarvenik Cargo,Tarvenik Cargo,Tarvenik Cargo,TARVENIK CARGO,present,
+cold,H04,H04-GST,constitution_of_business,constitution_of_business,"Constitution of business
+Private Limited Company",2,,table,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+cold,H04,H04-GST,registered_address,registered_address,"Principal place of business
+Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427",2,,adjacent,[],False,True,"Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427","Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427","Shed 11-B, Heron Transport Nagar,
+Near Aslali Circle, Aslali,
+Ahmedabad, Gujarat 382427","Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427",present,
+cold,H04,H04-GST,registration_type,registration_type,"Type of registration
+Regular",3,,table,[],True,True,Regular,Regular,Regular,regular,present,
+cold,H04,H04-GST,valid_from,valid_from,"Valid from
+15/01/2020",3,,table,[],True,True,15/01/2020,2020-01-15,15/01/2020,2020-01-15,present,
+cold,H04,H04-GST,valid_to,valid_to,,,,,[],False,True,,,Not Applicable,,not_applicable,
+cold,H04,H04-GST,issue_date,issue_date,"Date of issue of certificate
+28/01/2020",4,,table,[],True,True,28/01/2020,2020-01-28,28/01/2020,2020-01-28,present,
+cold,H04,H04-PAN,pan,pan,,,invalid source value,,[],False,False,,,ZXRCT5193B,ZXRCT5193B,present,
+cold,H04,H04-PAN,legal_name,legal_name,"Name
+TARVENIK FREIGHTWAYS PRIVATE LIMITED",1,,adjacent,[],False,True,TARVENIK FREIGHTWAYS PRIVATE LIMITED,TARVENIK FREIGHTWAYS PRIVATE LIMITED,"TARVENIK FREIGHTWAYS
+PRIVATE LIMITED",TARVENIK FREIGHTWAYS PRIVATE LIMITED,present,
+cold,H04,H04-PAN,date_of_incorporation,date_of_incorporation,"Date of Incorporation
+05-11-2019",1,,adjacent,[],True,True,05-11-2019,2019-11-05,05-11-2019,2019-11-05,present,
+cold,H04,H04-BANK,account_holder_name,account_holder_name,"Customer (account holder)
+Tarvenik Freightways Private Limited",1,,semantic,[],True,True,Tarvenik Freightways Private Limited,Tarvenik Freightways Private Limited,Tarvenik Freightways Private Limited,TARVENIK FREIGHTWAYS PRIVATE LIMITED,present,
+cold,H04,H04-BANK,bank_name,bank_name,Sabarmati Quill Bank,1,,heading,[],True,True,Sabarmati Quill Bank,Sabarmati Quill Bank,Sabarmati Quill Bank,SABARMATI QUILL BANK,present,
+cold,H04,H04-BANK,branch_name,branch_name,"Branch
+Bank",1,,table,[],False,False,Bank,Bank,"Aslali, Ahmedabad","ASLALI, AHMEDABAD",present,
+cold,H04,H04-BANK,account_number,account_number,"Account number
+008350110042917",1,,table,[],True,True,008350110042917,008350110042917,008350110042917,008350110042917,present,
+cold,H04,H04-BANK,ifsc,ifsc,"IFSC
+ZSTB0AHD835",1,,table,[],True,True,ZSTB0AHD835,ZSTB0AHD835,ZSTB0AHD835,ZSTB0AHD835,present,
+cold,H04,H04-BANK,account_type,account_type,"Nature of account
+Current",1,,table,[],True,True,Current,Current,Current,current,present,
+cold,H04,H04-BANK,micr,micr,"MICR
+382917004",1,,table,[],True,True,382917004,382917004,382917004,382917004,present,
+cold,H04,H04-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+cold,H04,H04-BANK,certification_date,certification_date,,,invalid source value,,"[{""field"": ""certification_date"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,30 October 2026,2026-10-30,present,
+cold,H05,H05-GST,gstin,gstin,"GSTIN
+19QZWCO8064H1ZQ",1,,table,[],True,True,19QZWCO8064H1ZQ,19QZWCO8064H1ZQ,19QZWCO8064H1ZQ,19QZWCO8064H1ZQ,present,
+cold,H05,H05-GST,legal_name,legal_name,,,conflicting candidates,,[],False,False,,,Ombrelune Weaves Private Limited,OMBRELUNE WEAVES PRIVATE LIMITED,present,
+cold,H05,H05-GST,trade_name,trade_name,,,,,[],False,False,,,Ombrelune Handlooms,OMBRELUNE HANDLOOMS,present,
+cold,H05,H05-GST,constitution_of_business,constitution_of_business,"Constitution
+Private Limited Company",1,,table,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+cold,H05,H05-GST,registered_address,registered_address,"Address of principal place of business
+27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046",1,,adjacent,[],False,True,"27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046","27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046","27/3 Kingfisher Weavers Lane, Second Floor,
+Tangra, Kolkata, West Bengal 700046","27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046",present,
+cold,H05,H05-GST,registration_type,registration_type,"Type of registration
+Regular",1,,table,[],True,True,Regular,Regular,Regular,regular,present,
+cold,H05,H05-GST,valid_from,valid_from,,,missing,,[],False,False,,,01-07-2017,2017-07-01,present,
+cold,H05,H05-GST,valid_to,valid_to,,,,,[],True,True,,,,,missing,
+cold,H05,H05-GST,issue_date,issue_date,,,missing,,[],False,False,,,18-09-2017,2017-09-18,present,
+cold,H05,H05-PAN,pan,pan,,,invalid source value,,[],False,False,,,QZWCO8064H,QZWCO8064H,present,
+cold,H05,H05-PAN,legal_name,legal_name,"Name
+OMBRELUNE WEAVES PRIVATE LIMITED",1,,table,[],True,True,OMBRELUNE WEAVES PRIVATE LIMITED,OMBRELUNE WEAVES PRIVATE LIMITED,OMBRELUNE WEAVES PRIVATE LIMITED,OMBRELUNE WEAVES PRIVATE LIMITED,present,
+cold,H05,H05-PAN,date_of_incorporation,date_of_incorporation,"Date of Incorporation
+14 March 2017",1,,table,[],True,True,14 March 2017,2017-03-14,14 March 2017,2017-03-14,present,
+cold,H05,H05-BANK,account_holder_name,account_holder_name,"Account holder
+Ombrelune Weaves Private Limited",1,,table,[],True,True,Ombrelune Weaves Private Limited,Ombrelune Weaves Private Limited,Ombrelune Weaves Private Limited,OMBRELUNE WEAVES PRIVATE LIMITED,present,
+cold,H05,H05-BANK,bank_name,bank_name,Hooghly Beacon Bank,1,,heading,[],True,True,Hooghly Beacon Bank,Hooghly Beacon Bank,Hooghly Beacon Bank,HOOGHLY BEACON BANK,present,
+cold,H05,H05-BANK,branch_name,branch_name,,,conflicting candidates,,[],False,False,,,"Tangra, Kolkata","TANGRA, KOLKATA",present,
+cold,H05,H05-BANK,account_number,account_number,,,conflicting candidates,,[],True,True,,,,,ambiguous,True
+cold,H05,H05-BANK,ifsc,ifsc,"IFSC
+ZHBB0TNG714",1,,table,[],True,True,ZHBB0TNG714,ZHBB0TNG714,ZHBB0TNG714,ZHBB0TNG714,present,
+cold,H05,H05-BANK,account_type,account_type,"Type of account
+Current",1,,table,[],True,True,Current,Current,Current,current,present,
+cold,H05,H05-BANK,micr,micr,,,,,[],True,True,,,,,missing,
+cold,H05,H05-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+cold,H05,H05-BANK,certification_date,certification_date,,,invalid source value,,[],False,False,,,15/12/2026,2026-12-15,present,
+warm,H01,H01-GST,gstin,gstin,,,missing,,"[{""field"": ""gstin"", ""stage"": ""source_evidence_validation"", ""reason"": ""UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT""}]",False,False,,,27QXZCZ4821K1ZN,27QXZCZ4821K1ZN,present,
+warm,H01,H01-GST,legal_name,legal_name,Legal Name | Zorvanta Polymers Private Limited,1,,semantic,[],True,True,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,ZORVANTA POLYMERS PRIVATE LIMITED,present,
+warm,H01,H01-GST,trade_name,trade_name,,,,,[],False,False,,,Zorvanta Polymers,ZORVANTA POLYMERS,present,
+warm,H01,H01-GST,constitution_of_business,constitution_of_business,Constitution of Business | Private Limited Company,1,,semantic,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+warm,H01,H01-GST,registered_address,registered_address,"Address of Principal Place of Business
+Plot No. 18, Kestrel Industrial Enclave,
+Bhosari, Pune, Maharashtra 411026",1,,semantic,[],False,True,"Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026","Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026","Plot No. 18, Kestrel Industrial Enclave,
+Bhosari, Pune, Maharashtra 411026","Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026",present,
+warm,H01,H01-GST,registration_type,registration_type,Type of Registration | Regular,1,,semantic,[],True,True,Regular,Regular,Regular,regular,present,
+warm,H01,H01-GST,valid_from,valid_from,Period of Validity - From | 20/07/2018,1,,semantic,[],True,True,20/07/2018,2018-07-20,20/07/2018,2018-07-20,present,
+warm,H01,H01-GST,valid_to,valid_to,,,,,[],False,True,,,Not Applicable,,not_applicable,
+warm,H01,H01-GST,issue_date,issue_date,Date of issue of Certificate | 27/07/2018,1,,semantic,[],True,True,27/07/2018,2018-07-27,27/07/2018,2018-07-27,present,
+warm,H01,H01-PAN,pan,pan,,,invalid source value,,[],False,False,,,QXZCZ4821K,QXZCZ4821K,present,
+warm,H01,H01-PAN,legal_name,legal_name,"Name
+ZORVANTA POLYMERS PRIVATE LIMITED",1,,adjacent,[],True,True,ZORVANTA POLYMERS PRIVATE LIMITED,ZORVANTA POLYMERS PRIVATE LIMITED,ZORVANTA POLYMERS PRIVATE LIMITED,ZORVANTA POLYMERS PRIVATE LIMITED,present,
+warm,H01,H01-PAN,date_of_incorporation,date_of_incorporation,"Date of Incorporation / Formation
+12/06/2018",1,,adjacent,[],True,True,12/06/2018,2018-06-12,12/06/2018,2018-06-12,present,
+warm,H01,H01-BANK,account_holder_name,account_holder_name,"Account Holder Name
+Zorvanta Polymers Private Limited",1,,table,[],True,True,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,Zorvanta Polymers Private Limited,ZORVANTA POLYMERS PRIVATE LIMITED,present,
+warm,H01,H01-BANK,bank_name,bank_name,"Bank Name
+Sahyadri Meridian Bank",1,,table,[],True,True,Sahyadri Meridian Bank,Sahyadri Meridian Bank,Sahyadri Meridian Bank,SAHYADRI MERIDIAN BANK,present,
+warm,H01,H01-BANK,branch_name,branch_name,,,conflicting candidates,,[],False,False,,,"Bhosari MIDC, Pune","BHOSARI MIDC, PUNE",present,
+warm,H01,H01-BANK,account_number,account_number,"Account Number
+318204570019263",1,,table,[],True,True,318204570019263,318204570019263,318204570019263,318204570019263,present,
+warm,H01,H01-BANK,ifsc,ifsc,"IFSC
+ZSMB0BHS042",1,,table,[],True,True,ZSMB0BHS042,ZSMB0BHS042,ZSMB0BHS042,ZSMB0BHS042,present,
+warm,H01,H01-BANK,account_type,account_type,"Account Type
+Current Account",1,,table,[],True,True,Current Account,Current Account,Current Account,current,present,
+warm,H01,H01-BANK,micr,micr,MICR Code,1,,inline,[],False,False,Code,Code,411904018,411904018,present,
+warm,H01,H01-BANK,pan,pan,,,invalid source value,,[],False,False,,,QXZCZ4821K,QXZCZ4821K,present,
+warm,H01,H01-BANK,certification_date,certification_date,Date: 18/11/2026,1,,inline,[],True,True,18/11/2026,2026-11-18,18/11/2026,2026-11-18,present,
+warm,H02,H02-GST,gstin,gstin,,,,,[],False,False,,,33ZQKCQ7305M1ZI,33ZQKCQ7305M1ZI,present,
+warm,H02,H02-GST,legal_name,legal_name,"Name of the taxable person, as per PAN records
+EFFECTIVE FROM 01 April 2021 QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED",1,,inline,[],False,False,"of the taxable person, as per PAN records EFFECTIVE FROM 01 April 2021 QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED","of the taxable person, as per PAN records EFFECTIVE FROM 01 April 2021 QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED","QUILLMERE AGROTECH AND ALLIED SOLUTIONS
+PRIVATE LIMITED",QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED,present,
+warm,H02,H02-GST,trade_name,trade_name,,,,,[],False,False,,,Quillmere Greens,QUILLMERE GREENS,present,
+warm,H02,H02-GST,constitution_of_business,constitution_of_business,,,,,[],False,False,,,Company limited by shares - Private,private_limited_company,present,
+warm,H02,H02-GST,registered_address,registered_address,,,,,[],False,False,,,"Door No. 7/214, Second Floor, Marigold Agri Park,
+Thadagam Road, Velandipalayam,
+Coimbatore - 641025, Tamil Nadu","Door No. 7/214, Second Floor, Marigold Agri Park, Thadagam Road, Velandipalayam, Coimbatore - 641025, Tamil Nadu",present,
+warm,H02,H02-GST,registration_type,registration_type,,,,,[],False,False,,,Regular,regular,present,
+warm,H02,H02-GST,valid_from,valid_from,,,,,[],False,False,,,01 April 2021,2021-04-01,present,
+warm,H02,H02-GST,valid_to,valid_to,,,,,[],False,True,,,No end date recorded,,not_applicable,
+warm,H02,H02-GST,issue_date,issue_date,,,,,[],False,False,,,09 April 2021,2021-04-09,present,
+warm,H02,H02-PAN,pan,pan,"Identifier allotted (PAN)
+ZQKCQ7305M",1,,semantic,[],True,True,ZQKCQ7305M,ZQKCQ7305M,ZQKCQ7305M,ZQKCQ7305M,present,
+warm,H02,H02-PAN,legal_name,legal_name,,,missing,,"[{""field"": ""legal_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT""}]",False,False,,,"QUILLMERE AGROTECH AND ALLIED SOLUTIONS
+PRIVATE LIMITED",QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED,present,
+warm,H02,H02-PAN,date_of_incorporation,date_of_incorporation,,,missing,,"[{""field"": ""date_of_incorporation"", ""stage"": ""source_evidence_validation"", ""reason"": ""UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT""}]",False,False,,,08-02-2021,2021-02-08,present,
+warm,H02,H02-BANK,account_holder_name,account_holder_name,,,missing,,"[{""field"": ""account_holder_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,"Quillmere Agrotech and Allied Solutions
+Private Limited",QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED,present,
+warm,H02,H02-BANK,bank_name,bank_name,KAVERI CREST BANK,1,,semantic,[],False,True,KAVERI CREST BANK,KAVERI CREST BANK,Kaveri Crest Bank,KAVERI CREST BANK,present,
+warm,H02,H02-BANK,branch_name,branch_name,,,missing,,"[{""field"": ""branch_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,"Velandipalayam (Thadagam Road),
+Coimbatore","VELANDIPALAYAM (THADAGAM ROAD), COIMBATORE",present,
+warm,H02,H02-BANK,account_number,account_number,,,missing,,"[{""field"": ""account_number"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,0044 1700 2386 51,00441700238651,present,
+warm,H02,H02-BANK,ifsc,ifsc,,,missing,,"[{""field"": ""ifsc"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,ZKCB0CBE017,ZKCB0CBE017,present,
+warm,H02,H02-BANK,account_type,account_type,,,missing,,"[{""field"": ""account_type"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,Current,current,present,
+warm,H02,H02-BANK,micr,micr,,,,,[],True,True,,,,,missing,
+warm,H02,H02-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+warm,H02,H02-BANK,certification_date,certification_date,,,,,[],False,False,,,04-Dec-2026,2026-12-04,present,
+warm,H03,H03-GST,gstin,gstin,"GSTIN
+36XZVCN2648R1ZA",1,,adjacent,[],True,True,36XZVCN2648R1ZA,36XZVCN2648R1ZA,36XZVCN2648R1ZA,36XZVCN2648R1ZA,present,
+warm,H03,H03-GST,legal_name,legal_name,"Legal name of business
+Nivrolux Instruments Private Limited",1,,adjacent,[],True,True,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+warm,H03,H03-GST,trade_name,trade_name,"Trade name
+Nivrolux Instruments Private Limited",1,,adjacent,[],True,True,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,Nivrolux Instruments Private Limited,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+warm,H03,H03-GST,constitution_of_business,constitution_of_business,"Constitution of business
+Private Limited Company",1,,adjacent,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+warm,H03,H03-GST,registered_address,registered_address,"Principal place of business
+Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051",1,,adjacent,[],False,True,"Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051","Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051","Unit 402, Osprey Precision Towers, Phase II,
+IDA Cherlapally, Hyderabad, Telangana 500051","Unit 402, Osprey Precision Towers, Phase II, IDA Cherlapally, Hyderabad, Telangana 500051",present,
+warm,H03,H03-GST,registration_type,registration_type,"Registration type
+Regular",1,,adjacent,[],True,True,Regular,Regular,Regular,regular,present,
+warm,H03,H03-GST,valid_from,valid_from,Date of validity: from 1 July 2017,1,,semantic,[],True,True,1 July 2017,2017-07-01,1 July 2017,2017-07-01,present,
+warm,H03,H03-GST,valid_to,valid_to,,,,,[],False,True,,,Not Applicable,,not_applicable,
+warm,H03,H03-GST,issue_date,issue_date,"Date of issue
+22 September 2017",1,,adjacent,[],True,True,22 September 2017,2017-09-22,22 September 2017,2017-09-22,present,
+warm,H03,H03-PAN,pan,pan,,,invalid source value,,"[{""field"": ""pan"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,XZVCN2648R,XZVCN2648R,present,
+warm,H03,H03-PAN,legal_name,legal_name,,,missing,,"[{""field"": ""legal_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,NIVROLUX INSTRUMENTS PRIVATE LIMITED,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+warm,H03,H03-PAN,date_of_incorporation,date_of_incorporation,,,invalid source value,,"[{""field"": ""date_of_incorporation"", ""stage"": ""source_evidence_validation"", ""reason"": ""QUOTE_NOT_ON_SOURCE_PAGE""}]",False,False,,,23/09/2015,2015-09-23,present,
+warm,H03,H03-BANK,account_holder_name,account_holder_name,,,missing,,"[{""field"": ""account_holder_name"", ""stage"": ""source_evidence_validation"", ""reason"": ""UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT""}]",False,False,,,Nivrolux Instruments Private Limited,NIVROLUX INSTRUMENTS PRIVATE LIMITED,present,
+warm,H03,H03-BANK,bank_name,bank_name,Deccan Lantern Bank,1,,heading,[],True,True,Deccan Lantern Bank,Deccan Lantern Bank,Deccan Lantern Bank,DECCAN LANTERN BANK,present,
+warm,H03,H03-BANK,branch_name,branch_name,Cherlapally Branch | Hyderabad,1,,semantic,[],False,False,Cherlapally Branch,Cherlapally Branch,Cherlapally,CHERLAPALLY,present,
+warm,H03,H03-BANK,account_number,account_number,"account number 52017734081, quoting our branch code in the form of IFSC ZDLB0HYD233",1,,semantic,[],True,True,52017734081,52017734081,52017734081,52017734081,present,
+warm,H03,H03-BANK,ifsc,ifsc,quoting our branch code in the form of IFSC ZDLB0HYD233,1,,semantic,[],True,True,ZDLB0HYD233,ZDLB0HYD233,ZDLB0HYD233,ZDLB0HYD233,present,
+warm,H03,H03-BANK,account_type,account_type,"the company operates with us a current account, which it uses for receipts from customers and payments to its own suppliers.",1,,semantic,[],True,True,current account,current account,current account,current,present,
+warm,H03,H03-BANK,micr,micr,,,,,[],False,False,,,500911007,500911007,present,
+warm,H03,H03-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+warm,H03,H03-BANK,certification_date,certification_date,,,,,[],False,False,,,10 December 2026,2026-12-10,present,
+warm,H04,H04-GST,gstin,gstin,,,invalid source value,,[],False,False,,,24ZXRCT5193B1Z6,24ZXRCT5193B1Z6,present,
+warm,H04,H04-GST,legal_name,legal_name,"Legal name
+Tarvenik Freightways Private Limited",1,,table,[],True,True,Tarvenik Freightways Private Limited,Tarvenik Freightways Private Limited,Tarvenik Freightways Private Limited,TARVENIK FREIGHTWAYS PRIVATE LIMITED,present,
+warm,H04,H04-GST,trade_name,trade_name,"Trade name
+Tarvenik Cargo",1,,table,[],True,True,Tarvenik Cargo,Tarvenik Cargo,Tarvenik Cargo,TARVENIK CARGO,present,
+warm,H04,H04-GST,constitution_of_business,constitution_of_business,"Constitution of business
+Private Limited Company",2,,table,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+warm,H04,H04-GST,registered_address,registered_address,"Principal place of business
+Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427",2,,adjacent,[],False,True,"Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427","Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427","Shed 11-B, Heron Transport Nagar,
+Near Aslali Circle, Aslali,
+Ahmedabad, Gujarat 382427","Shed 11-B, Heron Transport Nagar, Near Aslali Circle, Aslali, Ahmedabad, Gujarat 382427",present,
+warm,H04,H04-GST,registration_type,registration_type,"Type of registration
+Regular",3,,table,[],True,True,Regular,Regular,Regular,regular,present,
+warm,H04,H04-GST,valid_from,valid_from,"Valid from
+15/01/2020",3,,table,[],True,True,15/01/2020,2020-01-15,15/01/2020,2020-01-15,present,
+warm,H04,H04-GST,valid_to,valid_to,,,,,[],False,True,,,Not Applicable,,not_applicable,
+warm,H04,H04-GST,issue_date,issue_date,"Date of issue of certificate
+28/01/2020",4,,table,[],True,True,28/01/2020,2020-01-28,28/01/2020,2020-01-28,present,
+warm,H04,H04-PAN,pan,pan,,,invalid source value,,[],False,False,,,ZXRCT5193B,ZXRCT5193B,present,
+warm,H04,H04-PAN,legal_name,legal_name,"Name
+TARVENIK FREIGHTWAYS PRIVATE LIMITED",1,,adjacent,[],False,True,TARVENIK FREIGHTWAYS PRIVATE LIMITED,TARVENIK FREIGHTWAYS PRIVATE LIMITED,"TARVENIK FREIGHTWAYS
+PRIVATE LIMITED",TARVENIK FREIGHTWAYS PRIVATE LIMITED,present,
+warm,H04,H04-PAN,date_of_incorporation,date_of_incorporation,"Date of Incorporation
+05-11-2019",1,,adjacent,[],True,True,05-11-2019,2019-11-05,05-11-2019,2019-11-05,present,
+warm,H04,H04-BANK,account_holder_name,account_holder_name,,,missing,,[],False,False,,,Tarvenik Freightways Private Limited,TARVENIK FREIGHTWAYS PRIVATE LIMITED,present,
+warm,H04,H04-BANK,bank_name,bank_name,Sabarmati Quill Bank,1,,heading,[],True,True,Sabarmati Quill Bank,Sabarmati Quill Bank,Sabarmati Quill Bank,SABARMATI QUILL BANK,present,
+warm,H04,H04-BANK,branch_name,branch_name,"Branch
+Bank",1,,table,[],False,False,Bank,Bank,"Aslali, Ahmedabad","ASLALI, AHMEDABAD",present,
+warm,H04,H04-BANK,account_number,account_number,"Account number
+008350110042917",1,,table,[],True,True,008350110042917,008350110042917,008350110042917,008350110042917,present,
+warm,H04,H04-BANK,ifsc,ifsc,"IFSC
+ZSTB0AHD835",1,,table,[],True,True,ZSTB0AHD835,ZSTB0AHD835,ZSTB0AHD835,ZSTB0AHD835,present,
+warm,H04,H04-BANK,account_type,account_type,"Nature of account
+Current",1,,table,[],True,True,Current,Current,Current,current,present,
+warm,H04,H04-BANK,micr,micr,"MICR
+382917004",1,,table,[],True,True,382917004,382917004,382917004,382917004,present,
+warm,H04,H04-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+warm,H04,H04-BANK,certification_date,certification_date,,,invalid source value,,[],False,False,,,30 October 2026,2026-10-30,present,
+warm,H05,H05-GST,gstin,gstin,"GSTIN
+19QZWCO8064H1ZQ",1,,table,[],True,True,19QZWCO8064H1ZQ,19QZWCO8064H1ZQ,19QZWCO8064H1ZQ,19QZWCO8064H1ZQ,present,
+warm,H05,H05-GST,legal_name,legal_name,,,conflicting candidates,,[],False,False,,,Ombrelune Weaves Private Limited,OMBRELUNE WEAVES PRIVATE LIMITED,present,
+warm,H05,H05-GST,trade_name,trade_name,,,,,[],False,False,,,Ombrelune Handlooms,OMBRELUNE HANDLOOMS,present,
+warm,H05,H05-GST,constitution_of_business,constitution_of_business,"Constitution
+Private Limited Company",1,,table,[],True,True,Private Limited Company,Private Limited Company,Private Limited Company,private_limited_company,present,
+warm,H05,H05-GST,registered_address,registered_address,"Address of principal place of business
+27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046",1,,adjacent,[],False,True,"27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046","27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046","27/3 Kingfisher Weavers Lane, Second Floor,
+Tangra, Kolkata, West Bengal 700046","27/3 Kingfisher Weavers Lane, Second Floor, Tangra, Kolkata, West Bengal 700046",present,
+warm,H05,H05-GST,registration_type,registration_type,"Type of registration
+Regular",1,,table,[],True,True,Regular,Regular,Regular,regular,present,
+warm,H05,H05-GST,valid_from,valid_from,,,missing,,[],False,False,,,01-07-2017,2017-07-01,present,
+warm,H05,H05-GST,valid_to,valid_to,,,,,[],True,True,,,,,missing,
+warm,H05,H05-GST,issue_date,issue_date,,,missing,,[],False,False,,,18-09-2017,2017-09-18,present,
+warm,H05,H05-PAN,pan,pan,,,invalid source value,,[],False,False,,,QZWCO8064H,QZWCO8064H,present,
+warm,H05,H05-PAN,legal_name,legal_name,"Name
+OMBRELUNE WEAVES PRIVATE LIMITED",1,,table,[],True,True,OMBRELUNE WEAVES PRIVATE LIMITED,OMBRELUNE WEAVES PRIVATE LIMITED,OMBRELUNE WEAVES PRIVATE LIMITED,OMBRELUNE WEAVES PRIVATE LIMITED,present,
+warm,H05,H05-PAN,date_of_incorporation,date_of_incorporation,"Date of Incorporation
+14 March 2017",1,,table,[],True,True,14 March 2017,2017-03-14,14 March 2017,2017-03-14,present,
+warm,H05,H05-BANK,account_holder_name,account_holder_name,"Account holder
+Ombrelune Weaves Private Limited",1,,table,[],True,True,Ombrelune Weaves Private Limited,Ombrelune Weaves Private Limited,Ombrelune Weaves Private Limited,OMBRELUNE WEAVES PRIVATE LIMITED,present,
+warm,H05,H05-BANK,bank_name,bank_name,Hooghly Beacon Bank,1,,heading,[],True,True,Hooghly Beacon Bank,Hooghly Beacon Bank,Hooghly Beacon Bank,HOOGHLY BEACON BANK,present,
+warm,H05,H05-BANK,branch_name,branch_name,,,conflicting candidates,,[],False,False,,,"Tangra, Kolkata","TANGRA, KOLKATA",present,
+warm,H05,H05-BANK,account_number,account_number,,,conflicting candidates,,[],True,True,,,,,ambiguous,True
+warm,H05,H05-BANK,ifsc,ifsc,"IFSC
+ZHBB0TNG714",1,,table,[],True,True,ZHBB0TNG714,ZHBB0TNG714,ZHBB0TNG714,ZHBB0TNG714,present,
+warm,H05,H05-BANK,account_type,account_type,"Type of account
+Current",1,,table,[],True,True,Current,Current,Current,current,present,
+warm,H05,H05-BANK,micr,micr,,,,,[],True,True,,,,,missing,
+warm,H05,H05-BANK,pan,pan,,,,,[],True,True,,,,,missing,
+warm,H05,H05-BANK,certification_date,certification_date,,,invalid source value,,[],False,False,,,15/12/2026,2026-12-15,present,

@@ -1,0 +1,23 @@
+{
+  "deterministic": {
+    "runs": 5,
+    "vendor_master": 0,
+    "applications": 5,
+    "application_versions": 5,
+    "notifications": 5
+  },
+  "cold": {
+    "runs": 5,
+    "vendor_master": 0,
+    "applications": 5,
+    "application_versions": 5,
+    "notifications": 5
+  },
+  "warm": {
+    "runs": 5,
+    "vendor_master": 0,
+    "applications": 5,
+    "application_versions": 5,
+    "notifications": 5
+  }
+}

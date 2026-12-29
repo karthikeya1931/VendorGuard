@@ -1,0 +1,12 @@
+{
+  "check_attempts": 1,
+  "available": true,
+  "quota_metadata": {
+    "category": "UNKNOWN",
+    "headers": {},
+    "retry_after_seconds": 0.0,
+    "provider_error": {}
+  },
+  "remaining_quota_verified": false,
+  "note": "If models endpoint omits quota headers, actual first benchmark response headers are the only available quota observation; no synthetic probe requests."
+}

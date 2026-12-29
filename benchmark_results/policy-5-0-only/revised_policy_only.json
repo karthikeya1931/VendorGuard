@@ -1,0 +1,459 @@
+{
+  "mode": "POLICY_ONLY_ORACLE_FIELDS_NO_EXTRACTION",
+  "reference_date": "2026-12-28",
+  "policy_version": "decision-5.0",
+  "approved_master_count": 5,
+  "results": [
+    {
+      "vendor_id": "V01",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "APPROVED",
+      "failed_rules": [],
+      "issues": [],
+      "actions": {
+        "categories": [],
+        "documents": [],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": false
+      }
+    },
+    {
+      "vendor_id": "V02",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "PENDING",
+      "failed_rules": [
+        {
+          "rule_id": "account_type",
+          "stage": "Format",
+          "result": "FAIL",
+          "severity": "high-risk",
+          "evidence": "",
+          "explanation": "account_type: current",
+          "required_action": "Internal review",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "BANKING_ELIGIBILITY_REVIEW",
+          "stage": "Eligibility",
+          "result": "FAIL",
+          "severity": "high-risk",
+          "evidence": "",
+          "explanation": "Banking eligibility review required for account category: cash credit",
+          "required_action": "Internal review",
+          "basis": "independent",
+          "issues": []
+        }
+      ],
+      "issues": [
+        {
+          "issue_id": "a7e1385a3ec2040478d1ed4bb8957c4424bb91dffbde245f1f412d591a9ba0d6",
+          "rule_code": "BANKING_ELIGIBILITY_REVIEW",
+          "severity": "HIGH",
+          "blocking": true,
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "affected_documents": [],
+          "affected_fields": [],
+          "reupload_allowed": false,
+          "retry_allowed": false,
+          "human_review_required": true,
+          "vendor_message": "Banking eligibility review is required for the documented category. No document replacement is requested.",
+          "internal_message": "Banking eligibility review required for account category: cash credit",
+          "resolution_status": "OPEN"
+        }
+      ],
+      "actions": {
+        "categories": [
+          "AWAITING_HUMAN_REVIEW"
+        ],
+        "documents": [],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": true
+      }
+    },
+    {
+      "vendor_id": "V03",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "APPROVED",
+      "failed_rules": [],
+      "issues": [],
+      "actions": {
+        "categories": [],
+        "documents": [],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": false
+      }
+    },
+    {
+      "vendor_id": "V04",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "APPROVED",
+      "failed_rules": [],
+      "issues": [],
+      "actions": {
+        "categories": [],
+        "documents": [],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": false
+      }
+    },
+    {
+      "vendor_id": "V05",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "APPROVED",
+      "failed_rules": [],
+      "issues": [],
+      "actions": {
+        "categories": [],
+        "documents": [],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": false
+      }
+    },
+    {
+      "vendor_id": "V06",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "PENDING",
+      "failed_rules": [
+        {
+          "rule_id": "account_type",
+          "stage": "Format",
+          "result": "FAIL",
+          "severity": "high-risk",
+          "evidence": "",
+          "explanation": "account_type: current",
+          "required_action": "Internal review",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "BANKING_ELIGIBILITY_REVIEW",
+          "stage": "Eligibility",
+          "result": "FAIL",
+          "severity": "high-risk",
+          "evidence": "",
+          "explanation": "Banking eligibility review required for account category: overdraft",
+          "required_action": "Internal review",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "REGISTRATION",
+          "stage": "Format",
+          "result": "FAIL",
+          "severity": "high-risk",
+          "evidence": "",
+          "explanation": "Regular GST registration",
+          "required_action": "Internal review",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "REGISTRATION_ELIGIBILITY_REVIEW",
+          "stage": "Eligibility",
+          "result": "FAIL",
+          "severity": "high-risk",
+          "evidence": "",
+          "explanation": "Registration eligibility review required for category: casual taxable person",
+          "required_action": "Internal review",
+          "basis": "independent",
+          "issues": []
+        }
+      ],
+      "issues": [
+        {
+          "issue_id": "c494674d60cd634ab6e763994276cdc820d2e2edcfa64c7539f1dc715b89e793",
+          "rule_code": "BANKING_ELIGIBILITY_REVIEW",
+          "severity": "HIGH",
+          "blocking": true,
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "affected_documents": [],
+          "affected_fields": [],
+          "reupload_allowed": false,
+          "retry_allowed": false,
+          "human_review_required": true,
+          "vendor_message": "Banking eligibility review is required for the documented category. No document replacement is requested.",
+          "internal_message": "Banking eligibility review required for account category: overdraft",
+          "resolution_status": "OPEN"
+        },
+        {
+          "issue_id": "1bdb2a37f9cedc2735c8e23751c1e8b381142af619af9c9967a84fa6f30a820c",
+          "rule_code": "REGISTRATION_ELIGIBILITY_REVIEW",
+          "severity": "HIGH",
+          "blocking": true,
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "affected_documents": [],
+          "affected_fields": [],
+          "reupload_allowed": false,
+          "retry_allowed": false,
+          "human_review_required": true,
+          "vendor_message": "Registration eligibility review is required for the documented category. No document replacement is requested.",
+          "internal_message": "Registration eligibility review required for category: casual taxable person",
+          "resolution_status": "OPEN"
+        }
+      ],
+      "actions": {
+        "categories": [
+          "AWAITING_HUMAN_REVIEW"
+        ],
+        "documents": [],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": true
+      }
+    },
+    {
+      "vendor_id": "V07",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "APPROVED",
+      "failed_rules": [],
+      "issues": [],
+      "actions": {
+        "categories": [],
+        "documents": [],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": false
+      }
+    },
+    {
+      "vendor_id": "V08",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "PENDING",
+      "failed_rules": [
+        {
+          "rule_id": "PAN_DOCUMENT_MISMATCH",
+          "stage": "Compare",
+          "result": "FAIL",
+          "severity": "correctable",
+          "evidence": "AAMCS9175D vs AAMCS9157D",
+          "explanation": "Form pan vs pan_document pan",
+          "required_action": "Check and resubmit: Form pan vs pan_document pan",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GSTIN_PAN_DOCUMENT_MISMATCH",
+          "stage": "Compare",
+          "result": "FAIL",
+          "severity": "correctable",
+          "evidence": "",
+          "explanation": "Embedded PAN in both GSTINs vs PAN document",
+          "required_action": "Check and resubmit: Embedded PAN in both GSTINs vs PAN document",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "PROHIBITED_IDENTITY",
+          "stage": "Policy",
+          "result": "UNABLE_TO_VERIFY",
+          "severity": "correctable",
+          "evidence": "",
+          "explanation": "Identity evidence is insufficient for policy screening",
+          "required_action": "Check and resubmit: Identity evidence is insufficient for policy screening",
+          "basis": "independent",
+          "issues": []
+        }
+      ],
+      "issues": [
+        {
+          "issue_id": "08b81d030a7de4beb970d26d514501c931476d4c4fc6faf7592955517374a0b4",
+          "rule_code": "PAN_DOCUMENT_MISMATCH",
+          "severity": "MEDIUM",
+          "blocking": true,
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "affected_documents": [
+            "pan_document"
+          ],
+          "affected_fields": [
+            "pan"
+          ],
+          "reupload_allowed": true,
+          "retry_allowed": false,
+          "human_review_required": false,
+          "vendor_message": "Provide a corrected corporate PAN document consistent with your GSTIN and application.",
+          "internal_message": "Form pan vs pan_document pan",
+          "resolution_status": "OPEN"
+        },
+        {
+          "issue_id": "5658a5dbca41efacfe3e8f6479983d1d54f59724fc4ccfe8ad1af44e68a19590",
+          "rule_code": "GSTIN_PAN_DOCUMENT_MISMATCH",
+          "severity": "MEDIUM",
+          "blocking": true,
+          "resolution_owner": "VENDOR",
+          "action_type": "REPLACE_DOCUMENT",
+          "affected_documents": [
+            "pan_document"
+          ],
+          "affected_fields": [
+            "pan"
+          ],
+          "reupload_allowed": true,
+          "retry_allowed": false,
+          "human_review_required": false,
+          "vendor_message": "Provide a corrected corporate PAN document consistent with your GSTIN and application.",
+          "internal_message": "Embedded PAN in both GSTINs vs PAN document",
+          "resolution_status": "OPEN"
+        }
+      ],
+      "actions": {
+        "categories": [
+          "AWAITING_VENDOR_DOCUMENTS"
+        ],
+        "documents": [
+          "pan_document"
+        ],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": false
+      }
+    },
+    {
+      "vendor_id": "V09",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "PENDING",
+      "failed_rules": [
+        {
+          "rule_id": "SHARED_BANK_ACCOUNT",
+          "stage": "Screen",
+          "result": "FAIL",
+          "severity": "high-risk",
+          "evidence": "",
+          "explanation": "Bank details require internal review before approval.",
+          "required_action": "Internal review",
+          "basis": "independent",
+          "issues": []
+        }
+      ],
+      "issues": [
+        {
+          "issue_id": "ebbf5162fa7843da03a4ae321623e175c9f3da9f262d486a38b51ed03d7109b8",
+          "rule_code": "SHARED_BANK_ACCOUNT",
+          "severity": "HIGH",
+          "blocking": true,
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "affected_documents": [],
+          "affected_fields": [],
+          "reupload_allowed": false,
+          "retry_allowed": false,
+          "human_review_required": true,
+          "vendor_message": "Your banking information requires internal review. No document replacement is requested.",
+          "internal_message": "Bank details require internal review before approval.",
+          "resolution_status": "OPEN"
+        }
+      ],
+      "actions": {
+        "categories": [
+          "AWAITING_HUMAN_REVIEW"
+        ],
+        "documents": [],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": true
+      }
+    },
+    {
+      "vendor_id": "V10",
+      "policy_version": "decision-5.0",
+      "actual_policy_only": "PENDING",
+      "failed_rules": [
+        {
+          "rule_id": "FORM",
+          "stage": "Intake",
+          "result": "FAIL",
+          "severity": "correctable",
+          "evidence": "",
+          "explanation": "Missing: account_number",
+          "required_action": "Check and resubmit: Missing: account_number",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "bank_verification",
+          "stage": "PDF",
+          "result": "FAIL",
+          "severity": "correctable",
+          "evidence": "failed",
+          "explanation": "account_number: conflicting candidates",
+          "required_action": "Check and resubmit: account_number: conflicting candidates",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "account_number",
+          "stage": "Format",
+          "result": "UNABLE_TO_VERIFY",
+          "severity": "correctable",
+          "evidence": "",
+          "explanation": "account_number: [0-9]{8,18}",
+          "required_action": "Check and resubmit: account_number: [0-9]{8,18}",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "ACCOUNT_NUMBER_MATCH",
+          "stage": "Compare",
+          "result": "UNABLE_TO_VERIFY",
+          "severity": "correctable",
+          "evidence": "**** vs ****",
+          "explanation": "Form account_number vs bank_verification account_number",
+          "required_action": "Check and resubmit: Form account_number vs bank_verification account_number",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "SHARED_BANK_ACCOUNT",
+          "stage": "Screen",
+          "result": "UNABLE_TO_VERIFY",
+          "severity": "correctable",
+          "evidence": "",
+          "explanation": "No shared banking conflict",
+          "required_action": "Check and resubmit: No shared banking conflict",
+          "basis": "independent",
+          "issues": []
+        }
+      ],
+      "issues": [
+        {
+          "issue_id": "140f33eee07e3ab78885ecf7dbb43b935c297ecedb8c96f759a11324c1bca205",
+          "rule_code": "bank_verification",
+          "severity": "HIGH",
+          "blocking": true,
+          "resolution_owner": "PROCUREMENT_REVIEWER",
+          "action_type": "AWAIT_HUMAN_REVIEW",
+          "affected_documents": [
+            "bank_verification"
+          ],
+          "affected_fields": [
+            "account_number"
+          ],
+          "reupload_allowed": false,
+          "retry_allowed": false,
+          "human_review_required": true,
+          "vendor_message": "Procurement must inspect the existing readable document evidence. No replacement is requested yet.",
+          "internal_message": "account_number: conflicting candidates",
+          "resolution_status": "OPEN"
+        }
+      ],
+      "actions": {
+        "categories": [
+          "AWAITING_HUMAN_REVIEW"
+        ],
+        "documents": [],
+        "fields": [],
+        "retry_allowed": false,
+        "human_review": true
+      }
+    }
+  ]
+}

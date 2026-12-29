@@ -1,0 +1,69 @@
+{
+  "H01": {
+    "expected_decision": "APPROVED",
+    "original_decision": "APPROVED",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": true,
+    "dependency": null,
+    "reasons_available": true,
+    "expected_human_review": false,
+    "expected_reupload": false,
+    "annotated_actions": []
+  },
+  "H02": {
+    "expected_decision": "APPROVED",
+    "original_decision": "APPROVED",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": true,
+    "dependency": null,
+    "reasons_available": true,
+    "expected_human_review": false,
+    "expected_reupload": false,
+    "annotated_actions": []
+  },
+  "H03": {
+    "expected_decision": "APPROVED",
+    "original_decision": "APPROVED",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": true,
+    "dependency": null,
+    "reasons_available": true,
+    "expected_human_review": false,
+    "expected_reupload": false,
+    "annotated_actions": []
+  },
+  "H04": {
+    "expected_decision": "APPROVED",
+    "original_decision": "APPROVED",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": true,
+    "dependency": null,
+    "reasons_available": true,
+    "expected_human_review": false,
+    "expected_reupload": false,
+    "annotated_actions": []
+  },
+  "H05": {
+    "expected_decision": "PENDING",
+    "original_decision": "PENDING",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": false,
+    "dependency": null,
+    "reasons_available": false,
+    "expected_human_review": true,
+    "expected_reupload": false,
+    "annotated_actions": [
+      {
+        "action": "Human reviewer confirms the correct account number directly with the issuing bank branch before any decision or payment setup.",
+        "resolution_owner": "internal_human_reviewer",
+        "document_id": "H05-BANK",
+        "field": "account_number"
+      }
+    ]
+  }
+}

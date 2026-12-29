@@ -1,0 +1,150 @@
+{
+  "scope": "One remaining authorized diagnostic attempt; same model/prompt/output cap; not a benchmark restart",
+  "document": {
+    "digest": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6",
+    "fields": {},
+    "pages": {},
+    "raw_values": {},
+    "quotes": {},
+    "error": "Unresolved document classification; invalid or unsupported document response",
+    "failure_type": "UNCERTAIN",
+    "method": "failed",
+    "strategies": {},
+    "ambiguity": {},
+    "candidate_counts": {},
+    "cache_hit": false,
+    "preview_reused": false,
+    "llm_calls": 1,
+    "llm_ms": 2203.9469000010286,
+    "tokens": {
+      "prompt_tokens": 1126,
+      "completion_tokens": 1040
+    },
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "extractor_version": "layout-5.0.schema-4",
+    "classification": "AMBIGUOUS",
+    "classification_evidence": [],
+    "candidates": {
+      "pan": [],
+      "gstin": [
+        {
+          "value": "29AAFCN8013K1Z6",
+          "page": 2,
+          "quote": "Registration No.\n29AAFCN8013K1Z6",
+          "role": "gstin",
+          "authoritative": true
+        }
+      ],
+      "ifsc": [],
+      "account_number": []
+    },
+    "deterministic_candidates": {
+      "legal_name": [
+        {
+          "value": "(Legal) Nilgiri Biopack Industries Private Limited",
+          "page": 2,
+          "quote": "Name (Legal)\nNilgiri Biopack Industries Private Limited",
+          "strategy": "inline"
+        },
+        {
+          "value": "(Trade) Nilgiri Biopack",
+          "page": 2,
+          "quote": "Name (Trade)\nNilgiri Biopack",
+          "strategy": "inline"
+        }
+      ],
+      "registered_address": [
+        {
+          "value": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+          "page": 3,
+          "quote": "Principal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+          "strategy": "adjacent"
+        }
+      ]
+    },
+    "semantic_candidates": [],
+    "rejected_claims": [],
+    "api_attempts": [
+      {
+        "attempt": 1,
+        "status": "response_received",
+        "usage": {
+          "prompt_tokens": 1126,
+          "completion_tokens": 1040
+        },
+        "provider_rate_limit": {
+          "category": "UNKNOWN",
+          "headers": {
+            "x-ratelimit-limit-requests": "100",
+            "x-ratelimit-remaining-requests": "98",
+            "x-ratelimit-reset-requests": "28m48s",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-tokens": "6710",
+            "x-ratelimit-reset-tokens": "9.675s"
+          },
+          "retry_after_seconds": 1728.0,
+          "provider_error": {}
+        },
+        "elapsed_ms": 2203.9469000010286
+      }
+    ],
+    "complete": false,
+    "partial_cache_hit": true,
+    "cache_reason": "validated_partial_resume",
+    "retry_after_seconds": 0.0,
+    "retry_not_before": 0.0
+  },
+  "wall_ms": 2235.6342999992194,
+  "all_api_attempts": [
+    {
+      "attempt": 1,
+      "document": "vendors/V05/gst_certificate.pdf",
+      "phase": "cold",
+      "status": "http_400",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_usd": null,
+      "reserved_cost_usd": 0.0023407199999999997,
+      "provider_rate_limit": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "99",
+          "x-ratelimit-reset-requests": "14m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6739",
+          "x-ratelimit-reset-tokens": "9.457s"
+        },
+        "retry_after_seconds": 864.0
+      },
+      "latency_ms": 2573.302300006617
+    },
+    {
+      "attempt": 2,
+      "document": "vendors/V05/gst_certificate.pdf",
+      "phase": "single_diagnostic",
+      "status": "response_received",
+      "input_tokens": 1126,
+      "output_tokens": 1040,
+      "estimated_cost_usd": 0.00056582,
+      "reserved_cost_usd": 0.0023407199999999997,
+      "provider_rate_limit": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "98",
+          "x-ratelimit-reset-requests": "28m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6710",
+          "x-ratelimit-reset-tokens": "9.675s"
+        },
+        "retry_after_seconds": 1728.0,
+        "provider_error": {}
+      },
+      "finish_reason": "stop",
+      "latency_ms": 2197.7331999951275
+    }
+  ],
+  "actual_total_attempts": 2
+}

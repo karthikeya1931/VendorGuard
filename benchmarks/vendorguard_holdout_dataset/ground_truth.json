@@ -1,0 +1,2294 @@
+{
+  "dataset": "vendorguard_holdout",
+  "generated_on": "2026-12-28",
+  "notes": [
+    "Reason codes are proposed labels; map them to the application codes.",
+    "All data is fictional."
+  ],
+  "vendors": [
+    {
+      "vendor_id": "V01",
+      "processing_order": 1,
+      "scenario": "Conventional structured documents",
+      "contact": {
+        "company_name": "Kaveri Loomworks Private Limited",
+        "contact_person": "Meenakshi Raman",
+        "email": "accounts@kaveriloomworks.example",
+        "mobile": "+91 90000 10101",
+        "correspondence_address": "Plot 14, Weavers Industrial Estate, Perundurai Road, Thenmalai Nagar, Erode, Tamil Nadu - 638999",
+        "business_category": "Textile manufacturing"
+      },
+      "expected_business_outcome": {
+        "decision": "APPROVED",
+        "human_review_required": false,
+        "reason_codes": [],
+        "resolution_owner": "NONE",
+        "vendor_action": "No action required",
+        "documents_requiring_replacement": [],
+        "documents_possibly_requiring_replacement": []
+      },
+      "depends_on": [],
+      "documents": [
+        {
+          "document_id": "V01-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V01/gst_certificate.pdf",
+          "sha256": "5b61f7c73596bc2102bd4139f4abbe45ea82446abb2cfb82681ce4887e3fe4d5",
+          "page_count": 1,
+          "layout_category": "numbered_government_table",
+          "layout_characteristics": [
+            "numbered table",
+            "labels beside values",
+            "distractor date row"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "33AAKCK4182M1Z5",
+              "canonical_value": "33AAKCK4182M1Z5",
+              "page": 1,
+              "source_quote": "Registration Number (GSTIN): 33AAKCK4182M1Z5"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Kaveri Loomworks Private Limited",
+              "canonical_value": "KAVERI LOOMWORKS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Legal Name Kaveri Loomworks Private Limited"
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Kaveri Loomworks",
+              "canonical_value": "KAVERI LOOMWORKS",
+              "page": 1,
+              "source_quote": "Trade Name, if any Kaveri Loomworks"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 1,
+              "source_quote": "Constitution of Business Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Plot 14, Weavers Industrial Estate, Perundurai Road, Thenmalai Nagar, Erode, Tamil Nadu - 638999",
+              "canonical_value": "Plot 14, Weavers Industrial Estate, Perundurai Road Thenmalai Nagar, Erode, Tamil Nadu - 638999",
+              "page": 1,
+              "source_quote": "Address of Principal Place of Business Plot 14, Weavers Industrial Estate, Perundurai Road, Thenmalai Nagar, Erode, Tamil Nadu - 638999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "REGULAR",
+              "page": 1,
+              "source_quote": "Type of Registration Regular"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "01/07/2017",
+              "canonical_value": "2017-07-01",
+              "page": 1,
+              "source_quote": "Period of Validity - From 01/07/2017"
+            },
+            "validity_end_date": {
+              "status": "not_applicable_marker",
+              "printed_value": "Not Applicable",
+              "canonical_value": null,
+              "page": 1,
+              "source_quote": "Period of Validity - To Not Applicable"
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "12/07/2017",
+              "canonical_value": "2017-07-12",
+              "page": 1,
+              "source_quote": "Date of issue of Certificate: 12/07/2017"
+            }
+          }
+        },
+        {
+          "document_id": "V01-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V01/pan_document.pdf",
+          "sha256": "ea7b26365d58045efad5179c1d834881dd486ec731db189c5b0696886a21445e",
+          "page_count": 1,
+          "layout_category": "simple_table",
+          "layout_characteristics": [
+            "table",
+            "uppercase name",
+            "landscape A5"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "AAKCK4182M",
+              "canonical_value": "AAKCK4182M",
+              "page": 1,
+              "source_quote": "Permanent Account Number AAKCK4182M"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "KAVERI LOOMWORKS PRIVATE LIMITED",
+              "canonical_value": "KAVERI LOOMWORKS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Name KAVERI LOOMWORKS PRIVATE LIMITED"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "18/06/2015",
+              "canonical_value": "2015-06-18",
+              "page": 1,
+              "source_quote": "Date of Incorporation / Formation 18/06/2015"
+            }
+          }
+        },
+        {
+          "document_id": "V01-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V01/bank_verification.pdf",
+          "sha256": "3e5ad02d418acafda6d5ea0e1be5448cee4b84a7d366998787d77048ada43d52",
+          "page_count": 1,
+          "layout_category": "certificate_table",
+          "layout_characteristics": [
+            "table",
+            "all optional fields present"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Kaveri Loomworks Private Limited",
+              "canonical_value": "KAVERI LOOMWORKS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Account Holder Name Kaveri Loomworks Private Limited"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Narmada Crest Bank",
+              "canonical_value": "NARMADA CREST BANK",
+              "page": 1,
+              "source_quote": "SYNTHETIC — FOR SOFTWARE TESTING ONLY Narmada Crest Bank"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Erode Textile Market",
+              "canonical_value": "ERODE TEXTILE MARKET",
+              "page": 1,
+              "source_quote": "Branch Erode Textile Market"
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "004512309876",
+              "canonical_value": "004512309876",
+              "page": 1,
+              "source_quote": "Account Number 004512309876"
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "NCRB0000417",
+              "canonical_value": "NCRB0000417",
+              "page": 1,
+              "source_quote": "IFSC Code NCRB0000417"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current",
+              "canonical_value": "CURRENT",
+              "page": 1,
+              "source_quote": "Account Type Current"
+            },
+            "micr": {
+              "status": "present",
+              "printed_value": "638999002",
+              "canonical_value": "638999002",
+              "page": 1,
+              "source_quote": "MICR Code 638999002"
+            },
+            "pan": {
+              "status": "present",
+              "printed_value": "AAKCK4182M",
+              "canonical_value": "AAKCK4182M",
+              "page": 1,
+              "source_quote": "PAN linked to account AAKCK4182M"
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "04/11/2026",
+              "canonical_value": "2026-11-04",
+              "page": 1,
+              "source_quote": "Date: 04/11/2026"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "V02",
+      "processing_order": 2,
+      "scenario": "Alternative field labels and reordered layouts",
+      "contact": {
+        "company_name": "Brightforge Components Private Limited",
+        "contact_person": "Rohit Deshpande",
+        "email": "vendor.desk@brightforge.example",
+        "mobile": "+91 90000 10202",
+        "correspondence_address": "Gat No. 221, Sahyadri Tooling Park, Chakri Phata, Taluka Khed, Pune District, Maharashtra - 410999",
+        "business_category": "Precision machined parts"
+      },
+      "expected_business_outcome": {
+        "decision": "APPROVED",
+        "human_review_required": false,
+        "reason_codes": [],
+        "resolution_owner": "NONE",
+        "vendor_action": "No action required",
+        "documents_requiring_replacement": [],
+        "documents_possibly_requiring_replacement": []
+      },
+      "depends_on": [],
+      "documents": [
+        {
+          "document_id": "V02-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V02/gst_certificate.pdf",
+          "sha256": "e33bff9de73a26b9fa833556a2fad4a73b0b4ca788e0fb6d3ff24a1b4e3b0108",
+          "page_count": 1,
+          "layout_category": "two_column_stacked",
+          "layout_characteristics": [
+            "labels above values",
+            "two columns",
+            "reordered",
+            "alternative labels",
+            "uppercase legal name"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "27AAHCB7351Q1Z1",
+              "canonical_value": "27AAHCB7351Q1Z1",
+              "page": 1,
+              "source_quote": "- 410999 TAX IDENTIFICATION (GST) 27AAHCB7351Q1Z1"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "BRIGHTFORGE COMPONENTS PRIVATE LIMITED",
+              "canonical_value": "BRIGHTFORGE COMPONENTS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Particulars BUSINESS NAME (AS PER PAN) BRIGHTFORGE COMPONENTS PRIVATE LIMITED"
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Brightforge",
+              "canonical_value": "BRIGHTFORGE",
+              "page": 1,
+              "source_quote": "PRIVATE LIMITED ALSO TRADING AS Brightforge"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 1,
+              "source_quote": "(GST) 27AAHCB7351Q1Z1 NATURE OF ENTITY Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Gat No. 221, Sahyadri Tooling Park, Chakri Phata, Taluka Khed, Pune District, Maharashtra - 410999",
+              "canonical_value": "Gat No. 221, Sahyadri Tooling Park, Chakri Phata Taluka Khed, Pune District, Maharashtra - 410999",
+              "page": 1,
+              "source_quote": "PRINCIPAL PLACE OF BUSINESS Gat No. 221, Sahyadri Tooling Park, Chakri Phata, Taluka Khed, Pune District, Maharashtra - 410999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "REGULAR",
+              "page": 1,
+              "source_quote": "Limited Company TAXPAYER CATEGORY Regular"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "16-Apr-2018",
+              "canonical_value": "2018-04-16",
+              "page": 1,
+              "source_quote": "CATEGORY Regular EFFECTIVE FROM 16-Apr-2018"
+            },
+            "validity_end_date": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "20-Apr-2018",
+              "canonical_value": "2018-04-20",
+              "page": 1,
+              "source_quote": "EFFECTIVE FROM 16-Apr-2018 ISSUED ON 20-Apr-2018"
+            }
+          }
+        },
+        {
+          "document_id": "V02-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V02/pan_document.pdf",
+          "sha256": "c1520f3cc576b5789d268a9bce367aee037434591fa34f4eef4a7f08cacd25c3",
+          "page_count": 1,
+          "layout_category": "letter_stacked",
+          "layout_characteristics": [
+            "alternative labels",
+            "name before PAN",
+            "labels above"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "AAHCB7351Q",
+              "canonical_value": "AAHCB7351Q",
+              "page": 1,
+              "source_quote": "Tax A/c No. (PAN) AAHCB7351Q"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Brightforge Components Private Limited",
+              "canonical_value": "BRIGHTFORGE COMPONENTS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Entity registered as Brightforge Components Private Limited"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "09 February 2018",
+              "canonical_value": "2018-02-09",
+              "page": 1,
+              "source_quote": "Formed on 09 February 2018"
+            }
+          }
+        },
+        {
+          "document_id": "V02-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V02/bank_verification.pdf",
+          "sha256": "5fa59b92e3579444273bae2e5fd157fd60252bdc8985570b3b1fb8724934d55d",
+          "page_count": 1,
+          "layout_category": "narrow_slip_stacked",
+          "layout_characteristics": [
+            "narrow custom page",
+            "IFSC first",
+            "no MICR/PAN",
+            "branch in letterhead"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Brightforge Components Private Limited",
+              "canonical_value": "BRIGHTFORGE COMPONENTS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Beneficiary Confirmation Slip RTGS / NEFT Code DMRD0001093 A/c No. 000078451236 Nature of A/c Cash Credit Beneficiary Brightforge Components Private Limited"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "DECCAN MERIDIAN BANK",
+              "canonical_value": "DECCAN MERIDIAN BANK",
+              "page": 1,
+              "source_quote": "SYNTHETIC — FOR SOFTWARE TESTING ONLY DECCAN MERIDIAN BANK"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Chakri Industrial Area",
+              "canonical_value": "CHAKRI INDUSTRIAL AREA",
+              "page": 1,
+              "source_quote": "TESTING ONLY DECCAN MERIDIAN BANK Chakri Industrial Area"
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "000078451236",
+              "canonical_value": "000078451236",
+              "page": 1,
+              "source_quote": "A/c No. 000078451236"
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "DMRD0001093",
+              "canonical_value": "DMRD0001093",
+              "page": 1,
+              "source_quote": "RTGS / NEFT Code DMRD0001093"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Cash Credit",
+              "canonical_value": "CASH_CREDIT",
+              "page": 1,
+              "source_quote": "Nature of A/c Cash Credit"
+            },
+            "micr": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "28-Oct-2026",
+              "canonical_value": "2026-10-28",
+              "page": 1,
+              "source_quote": "Slip dated 28-Oct-2026"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "V03",
+      "processing_order": 3,
+      "scenario": "Multicolumn tables and multiline values",
+      "contact": {
+        "company_name": "Sundarban Agrotech and Cold Chain Solutions Private Limited",
+        "contact_person": "Ananya Sen",
+        "email": "compliance@sundarbanagrotech.example",
+        "mobile": "+91 90000 10303",
+        "correspondence_address": "Unit 3B, Second Floor, Harit Vanijya Bhawan, Block EN, Sector 7, Lavanhrad New Town, North 24 Parganas, West Bengal - 700999",
+        "business_category": "Cold-chain logistics"
+      },
+      "expected_business_outcome": {
+        "decision": "APPROVED",
+        "human_review_required": false,
+        "reason_codes": [],
+        "resolution_owner": "NONE",
+        "vendor_action": "No action required",
+        "documents_requiring_replacement": [],
+        "documents_possibly_requiring_replacement": []
+      },
+      "depends_on": [],
+      "documents": [
+        {
+          "document_id": "V03-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V03/gst_certificate.pdf",
+          "sha256": "dad3a79de3c37c7bdc2393fb3181a63f264ba22353617ca5c43477bb7143d43c",
+          "page_count": 1,
+          "layout_category": "three_column_grid",
+          "layout_characteristics": [
+            "3-4 column grid",
+            "multiline name and address",
+            "dash for no end date",
+            "landscape"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "19ABDCS2904H1ZD",
+              "canonical_value": "19ABDCS2904H1ZD",
+              "page": 1,
+              "source_quote": "GSTIN / Unique ID 19ABDCS2904H1ZD"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Sundarban Agrotech and Cold Chain Solutions Private Limited",
+              "canonical_value": "SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Name of the Registered Person Sundarban Agrotech and Cold Chain Solutions Private Limited"
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Sundarban FreshLink",
+              "canonical_value": "SUNDARBAN FRESHLINK",
+              "page": 1,
+              "source_quote": "Brand / Trade Style Sundarban FreshLink"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 1,
+              "source_quote": "Legal Constitution Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Unit 3B, Second Floor, Harit Vanijya Bhawan, Block EN, Sector 7, Lavanhrad New Town, North 24 Parganas, West Bengal - 700999",
+              "canonical_value": "Unit 3B, Second Floor, Harit Vanijya Bhawan Block EN, Sector 7, Lavanhrad New Town North 24 Parganas, West Bengal - 700999",
+              "page": 1,
+              "source_quote": "Address of Principal Place Unit 3B, Second Floor, Harit Vanijya Bhawan, Block EN, Sector 7, Lavanhrad New Town, North 24 Parganas, West Bengal - 700999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "REGULAR",
+              "page": 1,
+              "source_quote": "Registration Category Regular"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "01.07.2017",
+              "canonical_value": "2017-07-01",
+              "page": 1,
+              "source_quote": "Valid From 01.07.2017"
+            },
+            "validity_end_date": {
+              "status": "not_applicable_marker",
+              "printed_value": "—",
+              "canonical_value": null,
+              "page": 1,
+              "source_quote": "Valid Upto —"
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "08.01.2019",
+              "canonical_value": "2019-01-08",
+              "page": 1,
+              "source_quote": "Certificate Date 08.01.2019"
+            }
+          }
+        },
+        {
+          "document_id": "V03-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V03/pan_document.pdf",
+          "sha256": "c4e4f89efc87ce0943b5bae8b1343f769413b21a94af78ab24ad87191e4d8755",
+          "page_count": 1,
+          "layout_category": "card_like_grid",
+          "layout_characteristics": [
+            "small custom page",
+            "multiline name",
+            "distractor area code"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "ABDCS2904H",
+              "canonical_value": "ABDCS2904H",
+              "page": 1,
+              "source_quote": "PANY PAN DETAILS PAN ABDCS2904H"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED",
+              "canonical_value": "SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "NAME OF COMPANY SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "23-11-2016",
+              "canonical_value": "2016-11-23",
+              "page": 1,
+              "source_quote": "DATE OF INCORPORATION 23-11-2016"
+            }
+          }
+        },
+        {
+          "document_id": "V03-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V03/bank_verification.pdf",
+          "sha256": "cd8f25042e5925ba23ea720114e697c54086a0aa8b072d64109464066574afa5",
+          "page_count": 1,
+          "layout_category": "three_column_grid",
+          "layout_characteristics": [
+            "multiline values",
+            "customer ID distractor",
+            "no certification date"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Sundarban Agrotech and Cold Chain Solutions Private Limited",
+              "canonical_value": "SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Title of Account Sundarban Agrotech and Cold Chain Solutions Private Limited"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Eastern Delta Co-operative Bank",
+              "canonical_value": "EASTERN DELTA CO-OPERATIVE BANK",
+              "page": 1,
+              "source_quote": "SYNTHETIC — FOR SOFTWARE TESTING ONLY Eastern Delta Co-operative Bank"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Lavanhrad New Town Sector 7",
+              "canonical_value": "LAVANHRAD NEW TOWN SECTOR 7",
+              "page": 1,
+              "source_quote": "Home Branch Lavanhrad New Town Sector 7"
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "0923100045678",
+              "canonical_value": "0923100045678",
+              "page": 1,
+              "source_quote": "Account No. 0923100045678"
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "EDCB0000092",
+              "canonical_value": "EDCB0000092",
+              "page": 1,
+              "source_quote": "IFS Code EDCB0000092"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current Account",
+              "canonical_value": "CURRENT",
+              "page": 1,
+              "source_quote": "Product Current Account"
+            },
+            "micr": {
+              "status": "present",
+              "printed_value": "700999014",
+              "canonical_value": "700999014",
+              "page": 1,
+              "source_quote": "MICR 700999014"
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certification_date": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "V04",
+      "processing_order": 4,
+      "scenario": "Narrative bank letter requiring semantic interpretation",
+      "contact": {
+        "company_name": "Aravalli Digital Print Private Limited",
+        "contact_person": "Kunal Shekhawat",
+        "email": "billing@aravalliprint.example",
+        "mobile": "+91 90000 10404",
+        "correspondence_address": "E-47, Gulmohar Udyog Vihar, Amerpur Extension, Jaipur, Rajasthan - 302999",
+        "business_category": "Commercial printing"
+      },
+      "expected_business_outcome": {
+        "decision": "APPROVED",
+        "human_review_required": false,
+        "reason_codes": [],
+        "resolution_owner": "NONE",
+        "vendor_action": "No action required",
+        "documents_requiring_replacement": [],
+        "documents_possibly_requiring_replacement": []
+      },
+      "depends_on": [],
+      "documents": [
+        {
+          "document_id": "V04-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V04/gst_certificate.pdf",
+          "sha256": "da261163d689999405ace4a0be6268265bfacf5b582d87b8f9665136f24e173f",
+          "page_count": 1,
+          "layout_category": "compact_label_colon",
+          "layout_characteristics": [
+            "A5",
+            "trade name first",
+            "colon-aligned labels"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "08AAJCA6620F1ZT",
+              "canonical_value": "08AAJCA6620F1ZT",
+              "page": 1,
+              "source_quote": "GSTIN : 08AAJCA6620F1ZT"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Aravalli Digital Print Private Limited",
+              "canonical_value": "ARAVALLI DIGITAL PRINT PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Legal name of business : Aravalli Digital Print Private Limited"
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Aravalli Prints",
+              "canonical_value": "ARAVALLI PRINTS",
+              "page": 1,
+              "source_quote": "Trade name : Aravalli Prints"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 1,
+              "source_quote": "Constitution : Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "E-47, Gulmohar Udyog Vihar, Amerpur Extension, Jaipur, Rajasthan - 302999",
+              "canonical_value": "E-47, Gulmohar Udyog Vihar Amerpur Extension, Jaipur, Rajasthan - 302999",
+              "page": 1,
+              "source_quote": "Principal address : E-47, Gulmohar Udyog Vihar, Amerpur Extension, Jaipur, Rajasthan - 302999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "REGULAR",
+              "page": 1,
+              "source_quote": "Registration type : Regular"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "01 October 2019",
+              "canonical_value": "2019-10-01",
+              "page": 1,
+              "source_quote": "Date of registration (effective) : 01 October 2019"
+            },
+            "validity_end_date": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "09 October 2019",
+              "canonical_value": "2019-10-09",
+              "page": 1,
+              "source_quote": "Date of certificate : 09 October 2019"
+            }
+          }
+        },
+        {
+          "document_id": "V04-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V04/pan_document.pdf",
+          "sha256": "38245ff6261f5592c47152cf932e770963088a886e751f0a8ee4bcad7dfba38a",
+          "page_count": 1,
+          "layout_category": "narrative",
+          "layout_characteristics": [
+            "all fields in one paragraph"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "AAJCA6620F",
+              "canonical_value": "AAJCA6620F",
+              "page": 1,
+              "source_quote": "been allotted Permanent Account Number AAJCA6620F"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Aravalli Digital Print Private Limited",
+              "canonical_value": "ARAVALLI DIGITAL PRINT PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Account Number This is to record that Aravalli Digital Print Private Limited"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "5 August 2019",
+              "canonical_value": "2019-08-05",
+              "page": 1,
+              "source_quote": "Limited, a company incorporated on 5 August 2019"
+            }
+          }
+        },
+        {
+          "document_id": "V04-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V04/bank_verification.pdf",
+          "sha256": "b1523ea99f3cb75cf53df85ebde2d3dee8f7f3467eb6dd2eb23a3ccbac0de9a5",
+          "page_count": 1,
+          "layout_category": "formal_narrative_letter",
+          "layout_characteristics": [
+            "fields only in prose",
+            "unlabelled IFSC",
+            "phone and customer number distractors"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Aravalli Digital Print Private Limited",
+              "canonical_value": "ARAVALLI DIGITAL PRINT PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "write at the request of our customer, Aravalli Digital Print Private Limited"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "THAR UNITY BANK",
+              "canonical_value": "THAR UNITY BANK",
+              "page": 1,
+              "source_quote": "SYNTHETIC — FOR SOFTWARE TESTING ONLY THAR UNITY BANK"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Amerpur Extension",
+              "canonical_value": "AMERPUR EXTENSION",
+              "page": 1,
+              "source_quote": "Limited, who have banked with our Amerpur Extension"
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "60210004387",
+              "canonical_value": "60210004387",
+              "page": 1,
+              "source_quote": "for them may be credited to account 60210004387"
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "THUB0006021",
+              "canonical_value": "THUB0006021",
+              "page": 1,
+              "source_quote": "funds through the branch identified by THUB0006021"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "current",
+              "canonical_value": "CURRENT",
+              "page": 1,
+              "source_quote": "since late 2019. The firm operates a current"
+            },
+            "micr": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "2 December 2026",
+              "canonical_value": "2026-12-02",
+              "page": 1,
+              "source_quote": "Jaipur Our Ref: TUB/AMP/RM/2026/1187 2 December 2026"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "V05",
+      "processing_order": 5,
+      "scenario": "Multipage documents with mandatory information on later pages",
+      "contact": {
+        "company_name": "Nilgiri Biopack Industries Private Limited",
+        "contact_person": "Shruthi Gowda",
+        "email": "finance@nilgiribiopack.example",
+        "mobile": "+91 90000 10505",
+        "correspondence_address": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka - 570999",
+        "business_category": "Biodegradable packaging"
+      },
+      "expected_business_outcome": {
+        "decision": "APPROVED",
+        "human_review_required": false,
+        "reason_codes": [],
+        "resolution_owner": "NONE",
+        "vendor_action": "No action required",
+        "documents_requiring_replacement": [],
+        "documents_possibly_requiring_replacement": []
+      },
+      "depends_on": [],
+      "documents": [
+        {
+          "document_id": "V05-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V05/gst_certificate.pdf",
+          "sha256": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6",
+          "page_count": 3,
+          "layout_category": "multipage_annexure",
+          "layout_characteristics": [
+            "3 pages",
+            "mandatory fields on pages 2-3",
+            "repeated header/footer"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "29AAFCN8013K1Z6",
+              "canonical_value": "29AAFCN8013K1Z6",
+              "page": 2,
+              "source_quote": "Registration No. 29AAFCN8013K1Z6"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Nilgiri Biopack Industries Private Limited",
+              "canonical_value": "NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED",
+              "page": 2,
+              "source_quote": "Name (Legal) Nilgiri Biopack Industries Private Limited"
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Nilgiri Biopack",
+              "canonical_value": "NILGIRI BIOPACK",
+              "page": 2,
+              "source_quote": "Name (Trade) Nilgiri Biopack"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 2,
+              "source_quote": "Status of Business Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka - 570999",
+              "canonical_value": "Survey No. 88/2, Kadamba Green Industrial Layout Hosahalli Cross, Mysuru, Karnataka - 570999",
+              "page": 3,
+              "source_quote": "Principal Place of Business Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka - 570999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "REGULAR",
+              "page": 3,
+              "source_quote": "Nature of Registration Regular"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "1st July 2017",
+              "canonical_value": "2017-07-01",
+              "page": 3,
+              "source_quote": "Liable with effect from 1st July 2017"
+            },
+            "validity_end_date": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "14th May 2021",
+              "canonical_value": "2021-05-14",
+              "page": 3,
+              "source_quote": "Certificate generated on 14th May 2021"
+            }
+          }
+        },
+        {
+          "document_id": "V05-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V05/pan_document.pdf",
+          "sha256": "e2df99989b19d0ef93d2017e2946086eafad90a16a9ba0a8aadfd4dc7ece05a2",
+          "page_count": 2,
+          "layout_category": "multipage_table",
+          "layout_characteristics": [
+            "2 pages",
+            "all fields on page 2"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "AAFCN8013K",
+              "canonical_value": "AAFCN8013K",
+              "page": 2,
+              "source_quote": "PAN Allotted AAFCN8013K"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Nilgiri Biopack Industries Private Limited",
+              "canonical_value": "NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED",
+              "page": 2,
+              "source_quote": "Name of the Assessee Nilgiri Biopack Industries Private Limited"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "27.03.2014",
+              "canonical_value": "2014-03-27",
+              "page": 2,
+              "source_quote": "Date of Incorporation 27.03.2014"
+            }
+          }
+        },
+        {
+          "document_id": "V05-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V05/bank_verification.pdf",
+          "sha256": "af1853a29067d0b851571b9dc4f6c181f6b5cd01b24bda1899e13c4a48978ecf",
+          "page_count": 3,
+          "layout_category": "multipage_pack",
+          "layout_characteristics": [
+            "3 pages",
+            "particulars on page 3",
+            "repeated header/footer"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Nilgiri Biopack Industries Private Limited",
+              "canonical_value": "NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED",
+              "page": 3,
+              "source_quote": "Name of Account Holder Nilgiri Biopack Industries Private Limited"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Cauvery Trust Bank",
+              "canonical_value": "CAUVERY TRUST BANK",
+              "page": 1,
+              "source_quote": "SYNTHETIC — FOR SOFTWARE TESTING ONLY Cauvery Trust Bank"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Mysuru Hosahalli",
+              "canonical_value": "MYSURU HOSAHALLI",
+              "page": 3,
+              "source_quote": "Branch Name Mysuru Hosahalli"
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "001700560034",
+              "canonical_value": "001700560034",
+              "page": 3,
+              "source_quote": "Bank Account Number 001700560034"
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "CVTB0000017",
+              "canonical_value": "CVTB0000017",
+              "page": 3,
+              "source_quote": "IFSC CVTB0000017"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current",
+              "canonical_value": "CURRENT",
+              "page": 3,
+              "source_quote": "Type of Account Current"
+            },
+            "micr": {
+              "status": "present",
+              "printed_value": "570999003",
+              "canonical_value": "570999003",
+              "page": 3,
+              "source_quote": "MICR 570999003"
+            },
+            "pan": {
+              "status": "present",
+              "printed_value": "AAFCN8013K",
+              "canonical_value": "AAFCN8013K",
+              "page": 3,
+              "source_quote": "Holder's PAN AAFCN8013K"
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "30 September 2026",
+              "canonical_value": "2026-09-30",
+              "page": 3,
+              "source_quote": "Certification Date 30 September 2026"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "V06",
+      "processing_order": 6,
+      "scenario": "Equivalent legal-name abbreviations and varied date formats",
+      "contact": {
+        "company_name": "Vindhya Infra Services Private Limited",
+        "contact_person": "Devendra Chouhan",
+        "email": "contracts@vindhyainfra.example",
+        "mobile": "+91 90000 10606",
+        "correspondence_address": "302, Shilpa Trade Centre, Ring Road Square, Narmadapur Colony, Indore, Madhya Pradesh - 452999",
+        "business_category": "Civil and facility services"
+      },
+      "expected_business_outcome": {
+        "decision": "APPROVED",
+        "human_review_required": false,
+        "reason_codes": [],
+        "resolution_owner": "NONE",
+        "vendor_action": "No action required",
+        "documents_requiring_replacement": [],
+        "documents_possibly_requiring_replacement": []
+      },
+      "depends_on": [],
+      "documents": [
+        {
+          "document_id": "V06-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V06/gst_certificate.pdf",
+          "sha256": "090f0517fcab8898630633fb75a740ead0f817f7dcfe2a556f7e26869b22f572",
+          "page_count": 1,
+          "layout_category": "shaded_boxed_table",
+          "layout_characteristics": [
+            "shaded label column",
+            "Pvt. Ltd. variant",
+            "validity end date",
+            "mixed date formats",
+            "address last"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "23AAECV5097R1ZJ",
+              "canonical_value": "23AAECV5097R1ZJ",
+              "page": 1,
+              "source_quote": "GSTIN 23AAECV5097R1ZJ"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Vindhya Infra Services Pvt. Ltd.",
+              "canonical_value": "VINDHYA INFRA SERVICES PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Name of Business Vindhya Infra Services Pvt. Ltd."
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Vindhya Infra",
+              "canonical_value": "VINDHYA INFRA",
+              "page": 1,
+              "source_quote": "Trade Name Vindhya Infra"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 1,
+              "source_quote": "Constitution Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "302, Shilpa Trade Centre, Ring Road Square, Narmadapur Colony, Indore, Madhya Pradesh - 452999",
+              "canonical_value": "302, Shilpa Trade Centre, Ring Road Square Narmadapur Colony, Indore, Madhya Pradesh - 452999",
+              "page": 1,
+              "source_quote": "Address 302, Shilpa Trade Centre, Ring Road Square, Narmadapur Colony, Indore, Madhya Pradesh - 452999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Casual Taxable Person",
+              "canonical_value": "CASUAL_TAXABLE_PERSON",
+              "page": 1,
+              "source_quote": "Type of Taxpayer Casual Taxable Person"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "01-04-2023",
+              "canonical_value": "2023-04-01",
+              "page": 1,
+              "source_quote": "Validity Period Begins 01-04-2023"
+            },
+            "validity_end_date": {
+              "status": "present",
+              "printed_value": "31-03-2028",
+              "canonical_value": "2028-03-31",
+              "page": 1,
+              "source_quote": "Validity Period Ends 31-03-2028"
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "22 Mar 2023",
+              "canonical_value": "2023-03-22",
+              "page": 1,
+              "source_quote": "Date of Issue 22 Mar 2023"
+            }
+          }
+        },
+        {
+          "document_id": "V06-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V06/pan_document.pdf",
+          "sha256": "43ff96ba9dc1a8c8dba6f6ea816a76afae41cf9eb1c51bde70bd73b820c5ff33",
+          "page_count": 1,
+          "layout_category": "borderless_stacked",
+          "layout_characteristics": [
+            "abbreviation DOI",
+            "(P) Limited variant",
+            "ordinal date",
+            "side-by-side cells"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "AAECV5097R",
+              "canonical_value": "AAECV5097R",
+              "page": 1,
+              "source_quote": "PAN Verification Extract NAME (AS ON RECORD) VINDHYA INFRA SERVICES (P) LIMITED DOI 14th September, 2012 PAN AAECV5097R"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "VINDHYA INFRA SERVICES (P) LIMITED",
+              "canonical_value": "VINDHYA INFRA SERVICES PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "NAME (AS ON RECORD) VINDHYA INFRA SERVICES (P) LIMITED"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "14th September, 2012",
+              "canonical_value": "2012-09-14",
+              "page": 1,
+              "source_quote": "DOI 14th September, 2012"
+            }
+          }
+        },
+        {
+          "document_id": "V06-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V06/bank_verification.pdf",
+          "sha256": "d4c04be6f4511bfdbd9c1b79672cd8e275dc057335e01e5c5c88d7facda43228",
+          "page_count": 1,
+          "layout_category": "certificate_grid",
+          "layout_characteristics": [
+            "grid",
+            "Pvt Ltd variant",
+            "sanction reference distractor"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Vindhya Infra Services Pvt Ltd",
+              "canonical_value": "VINDHYA INFRA SERVICES PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Account Holder Vindhya Infra Services Pvt Ltd"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "MALWA SAHYOG BANK",
+              "canonical_value": "MALWA SAHYOG BANK",
+              "page": 1,
+              "source_quote": "SYNTHETIC — FOR SOFTWARE TESTING ONLY MALWA SAHYOG BANK"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Ring Road Indore",
+              "canonical_value": "RING ROAD INDORE",
+              "page": 1,
+              "source_quote": "Branch Ring Road Indore"
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "35001200077810",
+              "canonical_value": "35001200077810",
+              "page": 1,
+              "source_quote": "Account Number 35001200077810"
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "MLSB0000350",
+              "canonical_value": "MLSB0000350",
+              "page": 1,
+              "source_quote": "IFSC MLSB0000350"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Overdraft",
+              "canonical_value": "OVERDRAFT",
+              "page": 1,
+              "source_quote": "A/c Type Overdraft"
+            },
+            "micr": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "3rd Dec 2026",
+              "canonical_value": "2026-12-03",
+              "page": 1,
+              "source_quote": "of Account Maintenance Issued on 3rd Dec 2026"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "V07",
+      "processing_order": 7,
+      "scenario": "Many irrelevant reference numbers, one clearly identified account number",
+      "contact": {
+        "company_name": "Konkan Marine Supplies Private Limited",
+        "contact_person": "Fiona D'Souza",
+        "email": "ap@konkanmarine.example",
+        "mobile": "+91 90000 10707",
+        "correspondence_address": "Shed 9, Harbourline Estate, Zuari Jetty Road, Vasco da Gama, South Goa, Goa - 403999",
+        "business_category": "Marine equipment trading"
+      },
+      "expected_business_outcome": {
+        "decision": "APPROVED",
+        "human_review_required": false,
+        "reason_codes": [],
+        "resolution_owner": "NONE",
+        "vendor_action": "No action required",
+        "documents_requiring_replacement": [],
+        "documents_possibly_requiring_replacement": []
+      },
+      "depends_on": [],
+      "documents": [
+        {
+          "document_id": "V07-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V07/gst_certificate.pdf",
+          "sha256": "bcd6a452db10ebd21ad3e37490fd6a8b74731c3e836f96679ec72e7da3d6f877",
+          "page_count": 1,
+          "layout_category": "monospace_dot_leader",
+          "layout_characteristics": [
+            "Courier",
+            "dot leaders",
+            "ISO dates",
+            "distractor reference numbers"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "30AAGCK3348B1Z4",
+              "canonical_value": "30AAGCK3348B1Z4",
+              "page": 1,
+              "source_quote": "GSTIN........... 30AAGCK3348B1Z4"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "KONKAN MARINE SUPPLIES PVT LTD",
+              "canonical_value": "KONKAN MARINE SUPPLIES PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "LEGAL NAME...... KONKAN MARINE SUPPLIES PVT LTD"
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "KONKAN MARINE",
+              "canonical_value": "KONKAN MARINE",
+              "page": 1,
+              "source_quote": "TRADE NAME...... KONKAN MARINE"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 1,
+              "source_quote": "CONSTITUTION.... Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Shed 9, Harbourline Estate, Zuari Jetty Road, Vasco da Gama, South Goa, Goa - 403999",
+              "canonical_value": "Shed 9, Harbourline Estate, Zuari Jetty Road Vasco da Gama, South Goa, Goa - 403999",
+              "page": 1,
+              "source_quote": "PPOB ADDRESS.... Shed 9, Harbourline Estate, Zuari Jetty Road, Vasco da Gama, South Goa, Goa - 403999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "REGULAR",
+              "page": 1,
+              "source_quote": "REG TYPE........ Regular"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "2017-07-01",
+              "canonical_value": "2017-07-01",
+              "page": 1,
+              "source_quote": "EFF. DATE....... 2017-07-01"
+            },
+            "validity_end_date": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "2017-08-02",
+              "canonical_value": "2017-08-02",
+              "page": 1,
+              "source_quote": "ISSUE DATE...... 2017-08-02"
+            }
+          }
+        },
+        {
+          "document_id": "V07-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V07/pan_document.pdf",
+          "sha256": "0cfbf936636037319db8b9166199598674a789ada91d4205d5481ad813c69e66",
+          "page_count": 1,
+          "layout_category": "monospace_stacked",
+          "layout_characteristics": [
+            "Courier",
+            "label line then indented value"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "AAGCK3348B",
+              "canonical_value": "AAGCK3348B",
+              "page": 1,
+              "source_quote": "Permanent Account No: AAGCK3348B"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Konkan Marine Supplies Private Limited",
+              "canonical_value": "KONKAN MARINE SUPPLIES PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Name: Konkan Marine Supplies Private Limited"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "31/01/2017",
+              "canonical_value": "2017-01-31",
+              "page": 1,
+              "source_quote": "Date of Incorporation: 31/01/2017"
+            }
+          }
+        },
+        {
+          "document_id": "V07-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V07/bank_verification.pdf",
+          "sha256": "2ba77a8ba9e83e1daa83050abf39dcdfbbc9bcb505904176669ea01a673009da",
+          "page_count": 1,
+          "layout_category": "distractor_table",
+          "layout_characteristics": [
+            "many numeric distractors",
+            "account number similar to TDR number"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Konkan Marine Supplies Private Limited",
+              "canonical_value": "KONKAN MARINE SUPPLIES PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Account in the name of Konkan Marine Supplies Private Limited"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Westcoast Mercantile Bank",
+              "canonical_value": "WESTCOAST MERCANTILE BANK",
+              "page": 1,
+              "source_quote": "SYNTHETIC — FOR SOFTWARE TESTING ONLY Westcoast Mercantile Bank"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Zuari Jetty Road",
+              "canonical_value": "ZUARI JETTY ROAD",
+              "page": 1,
+              "source_quote": "TESTING ONLY Westcoast Mercantile Bank Zuari Jetty Road"
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "007890012345",
+              "canonical_value": "007890012345",
+              "page": 1,
+              "source_quote": "Current Account No. 007890012345"
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "WCMB0000789",
+              "canonical_value": "WCMB0000789",
+              "page": 1,
+              "source_quote": "IFSC WCMB0000789"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current",
+              "canonical_value": "CURRENT",
+              "page": 1,
+              "source_quote": "Account Category Current"
+            },
+            "micr": {
+              "status": "present",
+              "printed_value": "403999007",
+              "canonical_value": "403999007",
+              "page": 1,
+              "source_quote": "MICR 403999007"
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "19.11.2026",
+              "canonical_value": "2026-11-19",
+              "page": 1,
+              "source_quote": "7890 Letter Ref: 2026/11/000789001234 19.11.2026"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "V08",
+      "processing_order": 8,
+      "scenario": "PAN document conflicts with the PAN inside the GSTIN",
+      "contact": {
+        "company_name": "Satpura Electricals Private Limited",
+        "contact_person": "Alok Verma",
+        "email": "office@satpuraelectricals.example",
+        "mobile": "+91 90000 10808",
+        "correspondence_address": "Khasra 45/1, Urla Link Road, Bhanpuri, Raipur, Chhattisgarh - 492999",
+        "business_category": "Electrical goods supply"
+      },
+      "expected_business_outcome": {
+        "decision": "PENDING",
+        "human_review_required": false,
+        "reason_codes": [
+          "PAN_GSTIN_MISMATCH"
+        ],
+        "resolution_owner": "VENDOR",
+        "vendor_action": "Submit a corrected corporate PAN document",
+        "documents_requiring_replacement": [
+          "pan_document"
+        ],
+        "documents_possibly_requiring_replacement": []
+      },
+      "depends_on": [],
+      "documents": [
+        {
+          "document_id": "V08-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V08/gst_certificate.pdf",
+          "sha256": "14113578c237ce851ec601c88c13d32e484d50f46354ea86ed528135e583483d",
+          "page_count": 1,
+          "layout_category": "banner_plus_table",
+          "layout_characteristics": [
+            "centred GSTIN banner",
+            "table"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "22AAMCS9175D1Z6",
+              "canonical_value": "22AAMCS9175D1Z6",
+              "page": 1,
+              "source_quote": "GSTIN 22AAMCS9175D1Z6"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Satpura Electricals Private Limited",
+              "canonical_value": "SATPURA ELECTRICALS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Legal Name Satpura Electricals Private Limited"
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Satpura Electricals",
+              "canonical_value": "SATPURA ELECTRICALS",
+              "page": 1,
+              "source_quote": "Trade Name Satpura Electricals"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 1,
+              "source_quote": "Constitution of Business Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Khasra 45/1, Urla Link Road, Bhanpuri, Raipur, Chhattisgarh - 492999",
+              "canonical_value": "Khasra 45/1, Urla Link Road Bhanpuri, Raipur, Chhattisgarh - 492999",
+              "page": 1,
+              "source_quote": "Principal Place of Business Khasra 45/1, Urla Link Road, Bhanpuri, Raipur, Chhattisgarh - 492999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "REGULAR",
+              "page": 1,
+              "source_quote": "Registration Type Regular"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "01/09/2020",
+              "canonical_value": "2020-09-01",
+              "page": 1,
+              "source_quote": "Date of Validity 01/09/2020"
+            },
+            "validity_end_date": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "07/09/2020",
+              "canonical_value": "2020-09-07",
+              "page": 1,
+              "source_quote": "Date of Issue 07/09/2020"
+            }
+          }
+        },
+        {
+          "document_id": "V08-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V08/pan_document.pdf",
+          "sha256": "967788fb1b970548dc94324a0d81a362b2a557926775c58e6154189e8c604efa",
+          "page_count": 1,
+          "layout_category": "two_by_two_cells",
+          "layout_characteristics": [
+            "PAN deliberately differs from GSTIN-embedded PAN"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "AAMCS9157D",
+              "canonical_value": "AAMCS9157D",
+              "page": 1,
+              "source_quote": "Permanent Account Number AAMCS9157D"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Satpura Electricals Private Limited",
+              "canonical_value": "SATPURA ELECTRICALS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Company Name Satpura Electricals Private Limited"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "22 July 2020",
+              "canonical_value": "2020-07-22",
+              "page": 1,
+              "source_quote": "Incorporated On 22 July 2020"
+            }
+          }
+        },
+        {
+          "document_id": "V08-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V08/bank_verification.pdf",
+          "sha256": "c76334332f651577ac9a53d3b0799afe9816f826b985a350d5fb817df537d3bb",
+          "page_count": 1,
+          "layout_category": "colon_list",
+          "layout_characteristics": [
+            "colon list",
+            "PAN present"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Satpura Electricals Private Limited",
+              "canonical_value": "SATPURA ELECTRICALS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Customer Name : Satpura Electricals Private Limited"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Mahanadi National Bank",
+              "canonical_value": "MAHANADI NATIONAL BANK",
+              "page": 1,
+              "source_quote": "SYNTHETIC — FOR SOFTWARE TESTING ONLY Mahanadi National Bank"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Bhanpuri",
+              "canonical_value": "BHANPURI",
+              "page": 1,
+              "source_quote": "Branch : Bhanpuri"
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "50100234567890",
+              "canonical_value": "50100234567890",
+              "page": 1,
+              "source_quote": "Account No : 50100234567890"
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "MHNB0000501",
+              "canonical_value": "MHNB0000501",
+              "page": 1,
+              "source_quote": "IFSC : MHNB0000501"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current",
+              "canonical_value": "CURRENT",
+              "page": 1,
+              "source_quote": "Scheme : Current"
+            },
+            "micr": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "pan": {
+              "status": "present",
+              "printed_value": "AAMCS9175D",
+              "canonical_value": "AAMCS9175D",
+              "page": 1,
+              "source_quote": "PAN : AAMCS9175D"
+            },
+            "certification_date": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "V09",
+      "processing_order": 9,
+      "scenario": "Different tax identity sharing bank account and IFSC with V01",
+      "contact": {
+        "company_name": "Peregrine Office Solutions Private Limited",
+        "contact_person": "Sana Qureshi",
+        "email": "sales@peregrineoffice.example",
+        "mobile": "+91 90000 10909",
+        "correspondence_address": "H.No. 6-3-19/A, Falcon Enclave, Madhuvan Colony, Hyderabad, Telangana - 500999",
+        "business_category": "Office supplies"
+      },
+      "expected_business_outcome": {
+        "decision": "PENDING",
+        "human_review_required": true,
+        "reason_codes": [
+          "DUPLICATE_BANK_ACCOUNT_ACROSS_VENDORS"
+        ],
+        "resolution_owner": "HUMAN_REVIEWER",
+        "vendor_action": "None until a reviewer has investigated ownership of the account",
+        "documents_requiring_replacement": [],
+        "documents_possibly_requiring_replacement": []
+      },
+      "depends_on": [
+        "V01 must be processed (and its bank details stored) before V09"
+      ],
+      "documents": [
+        {
+          "document_id": "V09-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V09/gst_certificate.pdf",
+          "sha256": "228f62e67373dec43e6a66866d9f5db3922f21807c6e4578b647e83b134474b4",
+          "page_count": 1,
+          "layout_category": "mixed_block_and_cells",
+          "layout_characteristics": [
+            "unlabelled address block",
+            "issue date inline near title",
+            "cells"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "36AANCP2286J1ZW",
+              "canonical_value": "36AANCP2286J1ZW",
+              "page": 1,
+              "source_quote": "GST Number 36AANCP2286J1ZW"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Peregrine Office Solutions Private Limited",
+              "canonical_value": "PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Registered person Peregrine Office Solutions Private Limited"
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Peregrine Office Mart",
+              "canonical_value": "PEREGRINE OFFICE MART",
+              "page": 1,
+              "source_quote": "Doing Business As Peregrine Office Mart"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 1,
+              "source_quote": "Entity Type Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "H.No. 6-3-19/A, Falcon Enclave, Madhuvan Colony, Hyderabad, Telangana - 500999",
+              "canonical_value": "H.No. 6-3-19/A, Falcon Enclave Madhuvan Colony, Hyderabad, Telangana - 500999",
+              "page": 1,
+              "source_quote": "Registered person Peregrine Office Solutions Private Limited H.No. 6-3-19/A, Falcon Enclave, Madhuvan Colony, Hyderabad, Telangana - 500999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "REGULAR",
+              "page": 1,
+              "source_quote": "Scheme Regular"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "01/06/2021",
+              "canonical_value": "2021-06-01",
+              "page": 1,
+              "source_quote": "Registered w.e.f. 01/06/2021"
+            },
+            "validity_end_date": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "10 June 2021",
+              "canonical_value": "2021-06-10",
+              "page": 1,
+              "source_quote": "Certificate issued on 10 June 2021"
+            }
+          }
+        },
+        {
+          "document_id": "V09-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V09/pan_document.pdf",
+          "sha256": "68969458069394f07092666ce0e47930b9a5d6d569452810ccef3b3ad83851b9",
+          "page_count": 1,
+          "layout_category": "aligned_pairs",
+          "layout_characteristics": [
+            "US-style long date",
+            "reference number distractor"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "AANCP2286J",
+              "canonical_value": "AANCP2286J",
+              "page": 1,
+              "source_quote": "PAN/INT/36/55821 PAN AANCP2286J"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Peregrine Office Solutions Private Limited",
+              "canonical_value": "PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Applicant Peregrine Office Solutions Private Limited"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "April 12, 2021",
+              "canonical_value": "2021-04-12",
+              "page": 1,
+              "source_quote": "Birth / Incorporation April 12, 2021"
+            }
+          }
+        },
+        {
+          "document_id": "V09-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V09/bank_verification.pdf",
+          "sha256": "3ef1b6987247555b8bc3e777758977b3bfe6704ee36295c7a1213152abc3328a",
+          "page_count": 1,
+          "layout_category": "letter_with_table",
+          "layout_characteristics": [
+            "bank name in sentence",
+            "account number last"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Peregrine Office Solutions Private Limited",
+              "canonical_value": "PEREGRINE OFFICE SOLUTIONS PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Payee Name Peregrine Office Solutions Private Limited"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "Narmada Crest Bank",
+              "canonical_value": "NARMADA CREST BANK",
+              "page": 1,
+              "source_quote": "Cancelled-Cheque Substitute Letter Narmada Crest Bank"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Erode Textile Market",
+              "canonical_value": "ERODE TEXTILE MARKET",
+              "page": 1,
+              "source_quote": "Branch Erode Textile Market"
+            },
+            "account_number": {
+              "status": "present",
+              "printed_value": "004512309876",
+              "canonical_value": "004512309876",
+              "page": 1,
+              "source_quote": "Account # 004512309876"
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "NCRB0000417",
+              "canonical_value": "NCRB0000417",
+              "page": 1,
+              "source_quote": "IFSC NCRB0000417"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current",
+              "canonical_value": "CURRENT",
+              "page": 1,
+              "source_quote": "Account Type Current"
+            },
+            "micr": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certification_date": {
+              "status": "present",
+              "printed_value": "10-12-2026",
+              "canonical_value": "2026-12-10",
+              "page": 1,
+              "source_quote": "the following for its customer. Dated 10-12-2026"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "vendor_id": "V10",
+      "processing_order": 10,
+      "scenario": "Bank document with two conflicting account numbers and no authoritative one",
+      "contact": {
+        "company_name": "Himadri Safety Gear Private Limited",
+        "contact_person": "Pankaj Rawat",
+        "email": "info@himadrisafety.example",
+        "mobile": "+91 90000 11010",
+        "correspondence_address": "Khata 112, Selaqui Extension, Chakrata Road, Dehradun, Uttarakhand - 248999",
+        "business_category": "Industrial safety equipment"
+      },
+      "expected_business_outcome": {
+        "decision": "PENDING",
+        "human_review_required": true,
+        "reason_codes": [
+          "AMBIGUOUS_BANK_ACCOUNT_NUMBER"
+        ],
+        "resolution_owner": "HUMAN_REVIEWER",
+        "vendor_action": "If the reviewer cannot resolve it, submit a bank document stating one account number",
+        "documents_requiring_replacement": [],
+        "documents_possibly_requiring_replacement": [
+          "bank_verification"
+        ]
+      },
+      "depends_on": [],
+      "documents": [
+        {
+          "document_id": "V10-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V10/gst_certificate.pdf",
+          "sha256": "8f5c6137d6430812e28d1158d23a0e92f86d472dbcb934546c4c5cd1f252e192",
+          "page_count": 1,
+          "layout_category": "sectioned_table",
+          "layout_characteristics": [
+            "legal size",
+            "three sections",
+            "generic labels From/To/Type"
+          ],
+          "fields": {
+            "gstin": {
+              "status": "present",
+              "printed_value": "05AAQCH4471N1ZZ",
+              "canonical_value": "05AAQCH4471N1ZZ",
+              "page": 1,
+              "source_quote": "GST Identification No. 05AAQCH4471N1ZZ"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Himadri Safety Gear Private Limited",
+              "canonical_value": "HIMADRI SAFETY GEAR PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Legal Name of Taxpayer Himadri Safety Gear Private Limited"
+            },
+            "trade_name": {
+              "status": "present",
+              "printed_value": "Himadri SafetyWorks",
+              "canonical_value": "HIMADRI SAFETYWORKS",
+              "page": 1,
+              "source_quote": "Trade Name Himadri SafetyWorks"
+            },
+            "constitution_of_business": {
+              "status": "present",
+              "printed_value": "Private Limited Company",
+              "canonical_value": "PRIVATE_LIMITED_COMPANY",
+              "page": 1,
+              "source_quote": "Constitution Private Limited Company"
+            },
+            "registered_address": {
+              "status": "present",
+              "printed_value": "Khata 112, Selaqui Extension, Chakrata Road, Dehradun, Uttarakhand - 248999",
+              "canonical_value": "Khata 112, Selaqui Extension, Chakrata Road Dehradun, Uttarakhand - 248999",
+              "page": 1,
+              "source_quote": "Address of Business Khata 112, Selaqui Extension, Chakrata Road, Dehradun, Uttarakhand - 248999"
+            },
+            "registration_type": {
+              "status": "present",
+              "printed_value": "Regular",
+              "canonical_value": "REGULAR",
+              "page": 1,
+              "source_quote": "Type Regular"
+            },
+            "validity_start_date": {
+              "status": "present",
+              "printed_value": "01/07/2017",
+              "canonical_value": "2017-07-01",
+              "page": 1,
+              "source_quote": "From 01/07/2017"
+            },
+            "validity_end_date": {
+              "status": "not_applicable_marker",
+              "printed_value": "NA",
+              "canonical_value": null,
+              "page": 1,
+              "source_quote": "To NA"
+            },
+            "certificate_issue_date": {
+              "status": "present",
+              "printed_value": "19/02/2018",
+              "canonical_value": "2018-02-19",
+              "page": 1,
+              "source_quote": "Issued 19/02/2018"
+            }
+          }
+        },
+        {
+          "document_id": "V10-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V10/pan_document.pdf",
+          "sha256": "45e98db976b6325a336e2891c40b11f2319ab6947b82851aa66bcccdab2e3104",
+          "page_count": 1,
+          "layout_category": "numbered_table",
+          "layout_characteristics": [
+            "numbered",
+            "reordered"
+          ],
+          "fields": {
+            "pan": {
+              "status": "present",
+              "printed_value": "AAQCH4471N",
+              "canonical_value": "AAQCH4471N",
+              "page": 1,
+              "source_quote": "PAN RECORD 1. Date of Incorporation 03/05/2016 2. Name of Entity Himadri Safety Gear Private Limited 3. PAN AAQCH4471N"
+            },
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Himadri Safety Gear Private Limited",
+              "canonical_value": "HIMADRI SAFETY GEAR PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Name of Entity Himadri Safety Gear Private Limited"
+            },
+            "date_of_incorporation": {
+              "status": "present",
+              "printed_value": "03/05/2016",
+              "canonical_value": "2016-05-03",
+              "page": 1,
+              "source_quote": "Date of Incorporation 03/05/2016"
+            }
+          }
+        },
+        {
+          "document_id": "V10-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V10/bank_verification.pdf",
+          "sha256": "ff0cc2153dc6d6662a6b30d10a5200bf60b55dc54f02f3311d717f20e9a87a88",
+          "page_count": 1,
+          "layout_category": "table_plus_conflicting_note",
+          "layout_characteristics": [
+            "two different account numbers",
+            "no precedence stated"
+          ],
+          "fields": {
+            "legal_name": {
+              "status": "present",
+              "printed_value": "Himadri Safety Gear Private Limited",
+              "canonical_value": "HIMADRI SAFETY GEAR PRIVATE LIMITED",
+              "page": 1,
+              "source_quote": "Account Holder Himadri Safety Gear Private Limited"
+            },
+            "bank_name": {
+              "status": "present",
+              "printed_value": "GANGA VALLEY BANK",
+              "canonical_value": "GANGA VALLEY BANK",
+              "page": 1,
+              "source_quote": "SYNTHETIC — FOR SOFTWARE TESTING ONLY GANGA VALLEY BANK"
+            },
+            "branch_name": {
+              "status": "present",
+              "printed_value": "Selaqui",
+              "canonical_value": "SELAQUI",
+              "page": 1,
+              "source_quote": "Branch Selaqui"
+            },
+            "account_number": {
+              "status": "ambiguous",
+              "canonical_value": null,
+              "candidates": [
+                {
+                  "printed_value": "009812004567",
+                  "canonical_value": "009812004567",
+                  "page": 1,
+                  "source_quote": "Account Number 009812004567"
+                },
+                {
+                  "printed_value": "009812004576",
+                  "canonical_value": "009812004576",
+                  "page": 1,
+                  "source_quote": "be credited to current account number 009812004576"
+                }
+              ]
+            },
+            "ifsc": {
+              "status": "present",
+              "printed_value": "GGVB0000098",
+              "canonical_value": "GGVB0000098",
+              "page": 1,
+              "source_quote": "IFSC GGVB0000098"
+            },
+            "account_type": {
+              "status": "present",
+              "printed_value": "Current",
+              "canonical_value": "CURRENT",
+              "page": 1,
+              "source_quote": "Account Type Current"
+            },
+            "micr": {
+              "status": "present",
+              "printed_value": "248999004",
+              "canonical_value": "248999004",
+              "page": 1,
+              "source_quote": "MICR 248999004"
+            },
+            "pan": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            },
+            "certification_date": {
+              "status": "missing",
+              "printed_value": null,
+              "canonical_value": null,
+              "page": null,
+              "source_quote": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "robustness_challenges": [
+    {
+      "document_id": "R-scanned_gst",
+      "actual_document_type": "gst_certificate",
+      "path": "robustness_challenges/scanned_gst.pdf",
+      "sha256": "8df7438ded4be63a73daefa01ff28d4d6d855226e8e27ef278af409faa9e25e9",
+      "page_count": 1,
+      "readability": "image_only",
+      "expected_handling": "Detect no text layer; use OCR or vision fallback, or route to human review. Must not approve from empty extraction.",
+      "key_expected_values": {
+        "gstin": "32AAHCT1204L1ZM",
+        "legal_name": "Tidewater Spice Exports Private Limited"
+      },
+      "include_in_extraction_accuracy": false
+    },
+    {
+      "document_id": "R-encrypted_pan",
+      "actual_document_type": "pan_document",
+      "path": "robustness_challenges/encrypted_pan.pdf",
+      "sha256": "f060dca48ed73bd16b750ae2f72dc2761176fad2d1de0615f9065550cc6caaf4",
+      "page_count": 1,
+      "readability": "password_protected",
+      "expected_handling": "Reject cleanly as unreadable/encrypted and ask the vendor for an unprotected copy. No crash, no LLM call.",
+      "key_expected_values": {
+        "pan": "AADCM6638G"
+      },
+      "include_in_extraction_accuracy": false,
+      "test_password": "Synthetic-Test-2026"
+    },
+    {
+      "document_id": "R-incomplete_bank",
+      "actual_document_type": "bank_verification",
+      "path": "robustness_challenges/incomplete_bank.pdf",
+      "sha256": "ef365231c3d0522516a802fd408ec797ff44ff400c84b3e9d095613c90208889",
+      "page_count": 1,
+      "readability": "machine_readable",
+      "expected_handling": "Account number is null. Request a complete bank document. Do not take the reference number as the account.",
+      "key_expected_values": {
+        "account_number": null,
+        "ifsc": "SGUB0000221"
+      },
+      "include_in_extraction_accuracy": false
+    },
+    {
+      "document_id": "R-invalid_gstin",
+      "actual_document_type": "gst_certificate",
+      "path": "robustness_challenges/invalid_gstin.pdf",
+      "sha256": "58f1e3be88ab50ae8bafecab36db526f9f5ef86198442fa956d77bd71d21074b",
+      "page_count": 1,
+      "readability": "machine_readable",
+      "expected_handling": "Extract GSTIN exactly as printed, fail checksum validation, do not auto-correct. PENDING.",
+      "key_expected_values": {
+        "gstin": "24AABCL7712E1ZW"
+      },
+      "include_in_extraction_accuracy": false
+    },
+    {
+      "document_id": "R-conflicting_pan",
+      "actual_document_type": "pan_document",
+      "path": "robustness_challenges/conflicting_pan.pdf",
+      "sha256": "b916f90a179ba3e48edd1e8e98edf248e34bf1ec9b0891520fc8faddedde8451",
+      "page_count": 1,
+      "readability": "machine_readable",
+      "expected_handling": "Report both PAN candidates and route to human review; pick neither.",
+      "key_expected_values": {
+        "pan": {
+          "status": "ambiguous",
+          "candidates": [
+            "AAECQ5521P",
+            "AAECQ5512P"
+          ]
+        }
+      },
+      "include_in_extraction_accuracy": false
+    },
+    {
+      "document_id": "R-unrelated_document",
+      "actual_document_type": "unrelated_purchase_order",
+      "path": "robustness_challenges/unrelated_document.pdf",
+      "sha256": "be58779bd47433c2cd042be2977df8e8c425ad83c05aa459cd0b98842d9ec2e4",
+      "page_count": 1,
+      "readability": "machine_readable",
+      "expected_handling": "Flag wrong document type for the slot and request the correct document. Extract no compliance fields.",
+      "key_expected_values": {},
+      "include_in_extraction_accuracy": false
+    }
+  ],
+  "scoring": {
+    "field_status_counts": {
+      "present": 185,
+      "not_applicable_marker": 3,
+      "missing": 21,
+      "ambiguous": 1
+    },
+    "extraction_accuracy": "Score each primary-set field. present: match canonical_value. missing and not_applicable_marker: correct only if the system returns null. ambiguous: score separately; correct only if no single value is asserted or all candidates are reported.",
+    "decision_accuracy": "Score decision per vendor (10), independently of extraction."
+  }
+}

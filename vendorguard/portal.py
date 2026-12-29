@@ -13,6 +13,7 @@ from .database import initialize, connect, prior, now
 from .parser import TYPES
 from .router import route, configuration
 from .semantic import Settings, Client
+from .execution import make_budget
 from .review import prefill
 from .schemas import Form
 
@@ -70,7 +71,7 @@ def prepare(
                 raise ValueError("Replacement is not requested for " + kind)
     actual = [inherited[i] if data is None else data for i, data in enumerate(files)]
     settings = Settings()
-    budget = [min(6, max(0, int(os.getenv("LLM_MAX_CALLS", "3"))))]
+    budget = make_budget()
     documents = []
     start = perf_counter()
     for data, kind in zip(actual, TYPES):

@@ -1,0 +1,19 @@
+{
+  "policy_version":"decision-5.0",
+  "dataset_role":"development",
+  "reference_date":"2026-12-28",
+  "scope":"Ideal source-backed extraction and confirmation; not predicted PDF extraction performance. These evaluation expectations are never read by production.",
+  "source":"User-approved revised policy; original vendorguard_holdout_dataset/ground_truth.json remains unchanged",
+  "cases":[
+    {"vendor_id":"V01","original_dataset_decision":"APPROVED","revised_expected":"APPROVED","required_issue_codes":[]},
+    {"vendor_id":"V02","original_dataset_decision":"APPROVED","revised_expected":"PENDING","required_issue_codes":["BANKING_ELIGIBILITY_REVIEW"]},
+    {"vendor_id":"V03","original_dataset_decision":"APPROVED","revised_expected":"APPROVED","required_issue_codes":[]},
+    {"vendor_id":"V04","original_dataset_decision":"APPROVED","revised_expected":"APPROVED","required_issue_codes":[]},
+    {"vendor_id":"V05","original_dataset_decision":"APPROVED","revised_expected":"APPROVED","required_issue_codes":[]},
+    {"vendor_id":"V06","original_dataset_decision":"APPROVED","revised_expected":"PENDING","required_issue_codes":["BANKING_ELIGIBILITY_REVIEW","REGISTRATION_ELIGIBILITY_REVIEW"],"note":"Future supplied expiry is valid on reference date; expiry/effectiveness violations would add actions if present."},
+    {"vendor_id":"V07","original_dataset_decision":"APPROVED","revised_expected":"APPROVED","required_issue_codes":[]},
+    {"vendor_id":"V08","original_dataset_decision":"PENDING","revised_expected":"PENDING","required_issue_codes":["PAN_DOCUMENT_MISMATCH","GSTIN_PAN_DOCUMENT_MISMATCH"]},
+    {"vendor_id":"V09","original_dataset_decision":"PENDING","revised_expected":"PENDING","required_issue_codes":["SHARED_BANK_ACCOUNT"],"depends_on":"V01 actually approved in this isolated policy-only store"},
+    {"vendor_id":"V10","original_dataset_decision":"PENDING","revised_expected":"PENDING","required_issue_codes":["bank_verification"],"note":"Conflicting account candidates remain unresolved, never select one."}
+  ]
+}

@@ -1,0 +1,565 @@
+[
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H01",
+    "document_id": "H01-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H01",
+    "document_id": "H01-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H01",
+    "document_id": "H01-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": [
+      "micr"
+    ]
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H02",
+    "document_id": "H02-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": [
+      "legal_name"
+    ]
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H02",
+    "document_id": "H02-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H02",
+    "document_id": "H02-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H03",
+    "document_id": "H03-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H03",
+    "document_id": "H03-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H03",
+    "document_id": "H03-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H04",
+    "document_id": "H04-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H04",
+    "document_id": "H04-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H04",
+    "document_id": "H04-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": [
+      "branch_name"
+    ]
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H05",
+    "document_id": "H05-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H05",
+    "document_id": "H05-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H05",
+    "document_id": "H05-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H01",
+    "document_id": "H01-GST",
+    "nonnull_semantic_candidates": 7,
+    "rejected_events": 1,
+    "rejected": [
+      {
+        "field": "gstin",
+        "stage": "source_evidence_validation",
+        "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+      }
+    ],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H01",
+    "document_id": "H01-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H01",
+    "document_id": "H01-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": [
+      "micr"
+    ]
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H02",
+    "document_id": "H02-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": [
+      "legal_name"
+    ]
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H02",
+    "document_id": "H02-PAN",
+    "nonnull_semantic_candidates": 3,
+    "rejected_events": 2,
+    "rejected": [
+      {
+        "field": "date_of_incorporation",
+        "stage": "source_evidence_validation",
+        "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+      },
+      {
+        "field": "legal_name",
+        "stage": "source_evidence_validation",
+        "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+      }
+    ],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H02",
+    "document_id": "H02-BANK",
+    "nonnull_semantic_candidates": 6,
+    "rejected_events": 5,
+    "rejected": [
+      {
+        "field": "account_holder_name",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "account_number",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "account_type",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "branch_name",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "ifsc",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      }
+    ],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H03",
+    "document_id": "H03-GST",
+    "nonnull_semantic_candidates": 1,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H03",
+    "document_id": "H03-PAN",
+    "nonnull_semantic_candidates": 3,
+    "rejected_events": 3,
+    "rejected": [
+      {
+        "field": "pan",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "legal_name",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "date_of_incorporation",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      }
+    ],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H03",
+    "document_id": "H03-BANK",
+    "nonnull_semantic_candidates": 5,
+    "rejected_events": 1,
+    "rejected": [
+      {
+        "field": "account_holder_name",
+        "stage": "source_evidence_validation",
+        "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+      }
+    ],
+    "incorrect_nonnull_fields": [
+      "branch_name"
+    ]
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H04",
+    "document_id": "H04-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H04",
+    "document_id": "H04-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H04",
+    "document_id": "H04-BANK",
+    "nonnull_semantic_candidates": 2,
+    "rejected_events": 1,
+    "rejected": [
+      {
+        "field": "certification_date",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      }
+    ],
+    "incorrect_nonnull_fields": [
+      "branch_name"
+    ]
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H05",
+    "document_id": "H05-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H05",
+    "document_id": "H05-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H05",
+    "document_id": "H05-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H01",
+    "document_id": "H01-GST",
+    "nonnull_semantic_candidates": 7,
+    "rejected_events": 1,
+    "rejected": [
+      {
+        "field": "gstin",
+        "stage": "source_evidence_validation",
+        "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+      }
+    ],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H01",
+    "document_id": "H01-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H01",
+    "document_id": "H01-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": [
+      "micr"
+    ]
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H02",
+    "document_id": "H02-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": [
+      "legal_name"
+    ]
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H02",
+    "document_id": "H02-PAN",
+    "nonnull_semantic_candidates": 3,
+    "rejected_events": 2,
+    "rejected": [
+      {
+        "field": "date_of_incorporation",
+        "stage": "source_evidence_validation",
+        "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+      },
+      {
+        "field": "legal_name",
+        "stage": "source_evidence_validation",
+        "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+      }
+    ],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H02",
+    "document_id": "H02-BANK",
+    "nonnull_semantic_candidates": 6,
+    "rejected_events": 5,
+    "rejected": [
+      {
+        "field": "account_holder_name",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "account_number",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "account_type",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "branch_name",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "ifsc",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      }
+    ],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H03",
+    "document_id": "H03-GST",
+    "nonnull_semantic_candidates": 1,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H03",
+    "document_id": "H03-PAN",
+    "nonnull_semantic_candidates": 3,
+    "rejected_events": 3,
+    "rejected": [
+      {
+        "field": "pan",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "legal_name",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      },
+      {
+        "field": "date_of_incorporation",
+        "stage": "source_evidence_validation",
+        "reason": "QUOTE_NOT_ON_SOURCE_PAGE"
+      }
+    ],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H03",
+    "document_id": "H03-BANK",
+    "nonnull_semantic_candidates": 5,
+    "rejected_events": 1,
+    "rejected": [
+      {
+        "field": "account_holder_name",
+        "stage": "source_evidence_validation",
+        "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+      }
+    ],
+    "incorrect_nonnull_fields": [
+      "branch_name"
+    ]
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H04",
+    "document_id": "H04-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H04",
+    "document_id": "H04-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H04",
+    "document_id": "H04-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": [
+      "branch_name"
+    ]
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H05",
+    "document_id": "H05-GST",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H05",
+    "document_id": "H05-PAN",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H05",
+    "document_id": "H05-BANK",
+    "nonnull_semantic_candidates": 0,
+    "rejected_events": 0,
+    "rejected": [],
+    "incorrect_nonnull_fields": []
+  }
+]

@@ -77,6 +77,18 @@ class Document(BaseModel):
     provider: str = ""
     model: str = ""
     extractor_version: str = ""
+    classification: str = "AMBIGUOUS"
+    classification_evidence: list[dict] = []
+    candidates: dict[str, list[dict]] = {}
+    deterministic_candidates: dict[str, list[dict]] = {}
+    semantic_candidates: list[dict] = []
+    rejected_claims: list[dict] = []
+    api_attempts: list[dict] = []
+    complete: bool = False
+    partial_cache_hit: bool = False
+    cache_reason: str = "cold"
+    retry_after_seconds: float = 0
+    retry_not_before: float = 0
 
 
 class RuleResult(BaseModel, frozen=True):

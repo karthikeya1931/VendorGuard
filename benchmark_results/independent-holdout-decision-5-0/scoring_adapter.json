@@ -1,0 +1,13 @@
+{
+  "aliases": {
+    "constitution": "constitution_of_business",
+    "address": "registered_address",
+    "validity_start": "valid_from",
+    "validity_end": "valid_to",
+    "account_holder": "account_holder_name",
+    "branch": "branch_name"
+  },
+  "source_schema": "printed/canonical; categorical constitution enum decoded by frozen evaluator normalizer",
+  "provenance": "post-execution scoring only",
+  "reason_ids": "UNAVAILABLE for pending case: natural-language action only"
+}

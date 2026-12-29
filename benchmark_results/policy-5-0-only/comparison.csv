@@ -1,0 +1,11 @@
+vendor_id,original_dataset_expectation,original_policy_actual_measured_offline,original_policy_ideal_oracle,revised_policy_expected_ideal,revised_policy_actual_oracle,matches_revised,actual_open_issue_codes,replacement_documents,original_policy_actual_hybrid_cold,original_policy_actual_hybrid_warm,revised_actual_end_to_end
+V01,APPROVED,PENDING,PENDING,APPROVED,APPROVED,True,[],[],PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"
+V02,APPROVED,PENDING,PENDING,PENDING,PENDING,True,"[""BANKING_ELIGIBILITY_REVIEW""]",[],PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"
+V03,APPROVED,PENDING,PENDING,APPROVED,APPROVED,True,[],[],PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"
+V04,APPROVED,PENDING,PENDING,APPROVED,APPROVED,True,[],[],PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"
+V05,APPROVED,PENDING,PENDING,APPROVED,APPROVED,True,[],[],PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"
+V06,APPROVED,PENDING,PENDING,PENDING,PENDING,True,"[""BANKING_ELIGIBILITY_REVIEW"", ""REGISTRATION_ELIGIBILITY_REVIEW""]",[],PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"
+V07,APPROVED,PENDING,PENDING,APPROVED,APPROVED,True,[],[],PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"
+V08,PENDING,PENDING,PENDING,PENDING,PENDING,True,"[""PAN_DOCUMENT_MISMATCH"", ""GSTIN_PAN_DOCUMENT_MISMATCH""]","[""pan_document""]",PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"
+V09,PENDING,PENDING,APPROVED,PENDING,PENDING,True,"[""SHARED_BANK_ACCOUNT""]",[],PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"
+V10,PENDING,PENDING,PENDING,PENDING,PENDING,True,"[""bank_verification""]",[],PENDING,PENDING,"NOT_RUN; separate policy-only observations, not extraction approvals"

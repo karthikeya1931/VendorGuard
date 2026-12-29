@@ -1,0 +1,156 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "H01",
+      "processing_order": 1,
+      "contact": {
+        "contact_person": "Synthetic Contact Alpha",
+        "email": "alpha.accounts@example.test",
+        "phone_number": "9000010101",
+        "product_category": "Moulded polymer components",
+        "correspondence_address": "PO Box 0101 (synthetic), Pimpri, Pune 411018"
+      },
+      "documents": [
+        {
+          "document_id": "H01-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H01/gst.pdf",
+          "sha256": "00780d58c6113d076e77322cb3846bb7b2db69046e4b8b69705930b72ec00d80"
+        },
+        {
+          "document_id": "H01-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H01/pan.pdf",
+          "sha256": "c6f460ae25057313e48a09f9d70b57573a3cc4a3b73130b7e266d1e7798858d2"
+        },
+        {
+          "document_id": "H01-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H01/bank.pdf",
+          "sha256": "3254b6667a7e11ee0a14feb471b6b2d6a18f54445f419607424c6715f889c014"
+        }
+      ]
+    },
+    {
+      "vendor_id": "H02",
+      "processing_order": 2,
+      "contact": {
+        "contact_person": "Synthetic Contact Bravo",
+        "email": "bravo.desk@example.test",
+        "phone_number": "9000010202",
+        "product_category": "Agricultural inputs and equipment"
+      },
+      "documents": [
+        {
+          "document_id": "H02-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H02/gst.pdf",
+          "sha256": "669f4d3954bfe2dd3177420e881381e5536dd5eb0a3cd8f3b8a9032bf97aca6a"
+        },
+        {
+          "document_id": "H02-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H02/pan.pdf",
+          "sha256": "c7f54e116aef25dcde614f975faaf03c3ca50e732e7fbd9c54a889c1c7a9ba4d"
+        },
+        {
+          "document_id": "H02-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H02/bank.pdf",
+          "sha256": "e58f9c9dd9f279b5d5a6dcba71cfb5e6f84daddf5a30b59706483f568650c8c9"
+        }
+      ]
+    },
+    {
+      "vendor_id": "H03",
+      "processing_order": 3,
+      "contact": {
+        "contact_person": "Synthetic Contact Charlie",
+        "email": "charlie.sales@example.test",
+        "phone_number": "9000010303",
+        "product_category": "Laboratory and process instruments",
+        "correspondence_address": "PO Box 0303 (synthetic), ECIL, Hyderabad 500062"
+      },
+      "documents": [
+        {
+          "document_id": "H03-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H03/gst.pdf",
+          "sha256": "79fe5477815a4f133f2b317aa1b41d41f5533bdf654ae05b1950fdba360a8d1c"
+        },
+        {
+          "document_id": "H03-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H03/pan.pdf",
+          "sha256": "fd45437037dd4472d216fed50ff11d2436f2384a6a975fe04686098fe683b622"
+        },
+        {
+          "document_id": "H03-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H03/bank.pdf",
+          "sha256": "10a8a722a3caca98c30037b806614f55da0fbb391dcb63282e73a43c9a4ed809"
+        }
+      ]
+    },
+    {
+      "vendor_id": "H04",
+      "processing_order": 4,
+      "contact": {
+        "contact_person": "Synthetic Contact Delta",
+        "email": "delta.ops@example.test",
+        "phone_number": "9000010404",
+        "product_category": "Road freight and warehousing services"
+      },
+      "documents": [
+        {
+          "document_id": "H04-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H04/gst.pdf",
+          "sha256": "6b3d448d08755cb32732a1f3febabbb0f8aee204dde508857a84265121ab1f35"
+        },
+        {
+          "document_id": "H04-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H04/pan.pdf",
+          "sha256": "0640be8193304a34a6fecbbb59b0092f103b192ce6724e1963be02def77d20f6"
+        },
+        {
+          "document_id": "H04-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H04/bank.pdf",
+          "sha256": "529c41f08363326ccbbda755529cc982b7f6048e0c27302011964945368776c5"
+        }
+      ]
+    },
+    {
+      "vendor_id": "H05",
+      "processing_order": 5,
+      "contact": {
+        "contact_person": "Synthetic Contact Echo",
+        "email": "echo.office@example.test",
+        "phone_number": "9000010505",
+        "product_category": "Handloom fabrics"
+      },
+      "documents": [
+        {
+          "document_id": "H05-GST",
+          "document_type": "gst_certificate",
+          "path": "vendors/H05/gst.pdf",
+          "sha256": "cde8b4d02eaa78667dea329d69f5b029771a07e84cc1400a3b9d080382e023f9"
+        },
+        {
+          "document_id": "H05-PAN",
+          "document_type": "pan_document",
+          "path": "vendors/H05/pan.pdf",
+          "sha256": "797a621321c3d594cee105ae0f2ae6a314dad6c6fdcf2ad227fef55ccdf952b7"
+        },
+        {
+          "document_id": "H05-BANK",
+          "document_type": "bank_verification",
+          "path": "vendors/H05/bank.pdf",
+          "sha256": "eb1b3b02223afbe1d2cc6071eb0f9345fa31bd1337c9e08bbd6825c193fda705"
+        }
+      ]
+    }
+  ]
+}

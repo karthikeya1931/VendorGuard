@@ -1,0 +1,37 @@
+{
+  "label": "HISTORICAL_REAL_GROQ_NOT_A_FRESH_LIVE_REQUEST",
+  "source": "benchmark_results/controlled-model-comparison/results.json",
+  "source_sha256": "cb0a309b79812433a464c2b643ccaf0aabf2ac0377703366344dfd6bb895e177",
+  "model": "openai/gpt-oss-20b",
+  "status": "APPROVED",
+  "bank_method": "llm-assisted",
+  "fields": {
+    "document_type": "bank_verification",
+    "account_holder_name": "BRAMBLEARC DEMO MOTORS PVT LTD",
+    "bank_name": "VendorGuard Demo Bank",
+    "branch_name": "Secunderabad Demo Branch",
+    "account_number": "000000000202",
+    "ifsc": "TEST0000202",
+    "account_type": "current account",
+    "micr": null,
+    "pan": null,
+    "certification_date": "2026-12-01"
+  },
+  "quotes": {
+    "bank_name": "VendorGuard Demo Bank",
+    "certification_date": "Date: 01-Dec-2026",
+    "account_holder_name": "This letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD",
+    "account_number": "The account maintained in the above name bears the number 000000000202",
+    "account_type": "who maintains a current account at our Secunderabad Demo Branch",
+    "branch_name": "Secunderabad Demo Branch",
+    "ifsc": "routing identifier is TEST0000202 (IFSC)"
+  },
+  "warm_cache_hit": true,
+  "fresh_calls_this_release": 0,
+  "original_inference_attempts": 1,
+  "original_tokens": {
+    "prompt_tokens": 670,
+    "completion_tokens": 198
+  },
+  "original_task_ms": 59891.21459999296
+}

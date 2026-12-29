@@ -57,6 +57,10 @@ CREATE TABLE IF NOT EXISTS application_access(
 CREATE TABLE IF NOT EXISTS review_previews(
  preview_hash TEXT PRIMARY KEY,created_utc TEXT NOT NULL,
  details_json TEXT NOT NULL,run_id TEXT UNIQUE REFERENCES runs(run_id));
+CREATE TABLE IF NOT EXISTS email_attempts(
+ run_id TEXT NOT NULL REFERENCES runs(run_id),attempt INTEGER NOT NULL,
+ started_utc TEXT NOT NULL,completed_utc TEXT,state TEXT NOT NULL,error_category TEXT,
+ PRIMARY KEY(run_id,attempt));
 CREATE TABLE IF NOT EXISTS email_outbox(
  run_id TEXT PRIMARY KEY REFERENCES runs(run_id),recipient TEXT NOT NULL,
  subject TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL,

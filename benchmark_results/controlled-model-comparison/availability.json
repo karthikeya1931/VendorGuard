@@ -1,0 +1,4 @@
+{
+  "openai/gpt-oss-20b": true,
+  "openai/gpt-oss-120b": true
+}

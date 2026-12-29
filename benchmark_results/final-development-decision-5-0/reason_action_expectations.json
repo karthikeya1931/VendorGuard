@@ -1,0 +1,148 @@
+{
+  "V01": {
+    "expected_decision": "APPROVED",
+    "original_decision": "APPROVED",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": true,
+    "dependency": null
+  },
+  "V02": {
+    "expected_decision": "PENDING",
+    "original_decision": "APPROVED",
+    "required_reasons": [
+      "BANKING_ELIGIBILITY_REVIEW"
+    ],
+    "required_actions": [
+      {
+        "reason": "BANKING_ELIGIBILITY_REVIEW",
+        "owner": "PROCUREMENT_REVIEWER",
+        "action": "AWAIT_HUMAN_REVIEW",
+        "reupload": false,
+        "provenance": "decision-5.0 issues.derive; existing revised-policy required code; PAN correction conditional on unchanged GST tax anchor"
+      }
+    ],
+    "exact_full_set_available": false,
+    "dependency": null
+  },
+  "V03": {
+    "expected_decision": "APPROVED",
+    "original_decision": "APPROVED",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": true,
+    "dependency": null
+  },
+  "V04": {
+    "expected_decision": "APPROVED",
+    "original_decision": "APPROVED",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": true,
+    "dependency": null
+  },
+  "V05": {
+    "expected_decision": "APPROVED",
+    "original_decision": "APPROVED",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": true,
+    "dependency": null
+  },
+  "V06": {
+    "expected_decision": "PENDING",
+    "original_decision": "APPROVED",
+    "required_reasons": [
+      "BANKING_ELIGIBILITY_REVIEW",
+      "REGISTRATION_ELIGIBILITY_REVIEW"
+    ],
+    "required_actions": [
+      {
+        "reason": "BANKING_ELIGIBILITY_REVIEW",
+        "owner": "PROCUREMENT_REVIEWER",
+        "action": "AWAIT_HUMAN_REVIEW",
+        "reupload": false,
+        "provenance": "decision-5.0 issues.derive; existing revised-policy required code; PAN correction conditional on unchanged GST tax anchor"
+      },
+      {
+        "reason": "REGISTRATION_ELIGIBILITY_REVIEW",
+        "owner": "PROCUREMENT_REVIEWER",
+        "action": "AWAIT_HUMAN_REVIEW",
+        "reupload": false,
+        "provenance": "decision-5.0 issues.derive; existing revised-policy required code; PAN correction conditional on unchanged GST tax anchor"
+      }
+    ],
+    "exact_full_set_available": false,
+    "dependency": null
+  },
+  "V07": {
+    "expected_decision": "APPROVED",
+    "original_decision": "APPROVED",
+    "required_reasons": [],
+    "required_actions": [],
+    "exact_full_set_available": true,
+    "dependency": null
+  },
+  "V08": {
+    "expected_decision": "PENDING",
+    "original_decision": "PENDING",
+    "required_reasons": [
+      "PAN_DOCUMENT_MISMATCH",
+      "GSTIN_PAN_DOCUMENT_MISMATCH"
+    ],
+    "required_actions": [
+      {
+        "reason": "PAN_DOCUMENT_MISMATCH",
+        "owner": "VENDOR",
+        "action": "REPLACE_DOCUMENT",
+        "reupload": true,
+        "provenance": "decision-5.0 issues.derive; existing revised-policy required code; PAN correction conditional on unchanged GST tax anchor"
+      },
+      {
+        "reason": "GSTIN_PAN_DOCUMENT_MISMATCH",
+        "owner": "VENDOR",
+        "action": "REPLACE_DOCUMENT",
+        "reupload": true,
+        "provenance": "decision-5.0 issues.derive; existing revised-policy required code; PAN correction conditional on unchanged GST tax anchor"
+      }
+    ],
+    "exact_full_set_available": false,
+    "dependency": null
+  },
+  "V09": {
+    "expected_decision": "PENDING",
+    "original_decision": "PENDING",
+    "required_reasons": [
+      "SHARED_BANK_ACCOUNT"
+    ],
+    "required_actions": [
+      {
+        "reason": "SHARED_BANK_ACCOUNT",
+        "owner": "PROCUREMENT_REVIEWER",
+        "action": "AWAIT_HUMAN_REVIEW",
+        "reupload": false,
+        "provenance": "decision-5.0 issues.derive; existing revised-policy required code; PAN correction conditional on unchanged GST tax anchor"
+      }
+    ],
+    "exact_full_set_available": false,
+    "dependency": "V01 actually approved in this isolated policy-only store"
+  },
+  "V10": {
+    "expected_decision": "PENDING",
+    "original_decision": "PENDING",
+    "required_reasons": [
+      "bank_verification"
+    ],
+    "required_actions": [
+      {
+        "reason": "bank_verification",
+        "owner": "PROCUREMENT_REVIEWER",
+        "action": "AWAIT_HUMAN_REVIEW",
+        "reupload": false,
+        "provenance": "decision-5.0 issues.derive; existing revised-policy required code; PAN correction conditional on unchanged GST tax anchor"
+      }
+    ],
+    "exact_full_set_available": false,
+    "dependency": null
+  }
+}

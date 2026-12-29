@@ -1,0 +1,101 @@
+[
+  {
+    "attempt": 1,
+    "reserved_cost_usd": 0.00017087,
+    "usage": {
+      "queue_time": 0.249734006,
+      "prompt_tokens": 121,
+      "prompt_time": 0.006048683,
+      "completion_tokens": 42,
+      "completion_time": 0.047889687,
+      "total_tokens": 163,
+      "total_time": 0.05393837,
+      "completion_tokens_details": {
+        "reasoning_tokens": 24
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "99",
+        "x-ratelimit-reset-requests": "14m24s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7722",
+        "x-ratelimit-reset-tokens": "2.085s"
+      },
+      "retry_after_seconds": 864.0,
+      "provider_error": {}
+    },
+    "content": "{\"ok\":true}",
+    "finish_reason": "stop",
+    "latency_ms": 633.6911999969743
+  },
+  {
+    "attempt": 2,
+    "reserved_cost_usd": 0.00103152,
+    "usage": {
+      "queue_time": 0.281305067,
+      "prompt_tokens": 524,
+      "prompt_time": 0.031882431,
+      "completion_tokens": 68,
+      "completion_time": 0.073801733,
+      "total_tokens": 592,
+      "total_time": 0.105684164,
+      "completion_tokens_details": {
+        "reasoning_tokens": 27
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "98",
+        "x-ratelimit-reset-requests": "28m48s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7434",
+        "x-ratelimit-reset-tokens": "4.244s"
+      },
+      "retry_after_seconds": 1728.0,
+      "provider_error": {}
+    },
+    "content": "{\"claims\":[{\"field\":\"bank_name\",\"value\":\"THAR UNITY BANK\",\"quote\":\"THAR UNITY BANK\",\"page\":1}]}",
+    "finish_reason": "stop",
+    "latency_ms": 546.9539999903645
+  },
+  {
+    "attempt": 3,
+    "reserved_cost_usd": 0.00155998,
+    "usage": {
+      "queue_time": 0.275624719,
+      "prompt_tokens": 984,
+      "prompt_time": 0.05161992,
+      "completion_tokens": 336,
+      "completion_time": 0.344670835,
+      "total_tokens": 1320,
+      "total_time": 0.396290755,
+      "completion_tokens_details": {
+        "reasoning_tokens": 43
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "97",
+        "x-ratelimit-reset-requests": "43m12s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "6843",
+        "x-ratelimit-reset-tokens": "8.677s"
+      },
+      "retry_after_seconds": 2592.0,
+      "provider_error": {}
+    },
+    "content": "{\"detected_type\":\"GST\",\"classification_page\":2,\"classification_quote\":\"Doc Ref NBI/GST/000017\",\"claims\":[{\"field\":\"gstin\",\"value\":\"29AAFCN8013K1Z6\",\"quote\":\"29AAFCN8013K1Z6\",\"page\":2},{\"field\":\"legal_name\",\"value\":\"Nilgiri Biopack Industries Private Limited\",\"quote\":\"Nilgiri Biopack Industries Private Limited\",\"page\":2},{\"field\":\"trade_name\",\"value\":\"Nilgiri Biopack\",\"quote\":\"Nilgiri Biopack\",\"page\":2},{\"field\":\"registration_type\",\"value\":\"Private Limited Company\",\"quote\":\"Private Limited Company\",\"page\":2},{\"field\":\"registered_address\",\"value\":\"Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka - 570999\",\"quote\":\"Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka - 570999\",\"page\":3},{\"field\":\"valid_from\",\"value\":\"1st July 2017\",\"quote\":\"Liable with effect from 1st July 2017\",\"page\":3},{\"field\":\"certification_date\",\"value\":\"14th May 2021\",\"quote\":\"Certificate generated on 14th May 2021\",\"page\":3}]}",
+    "finish_reason": "stop",
+    "latency_ms": 908.686900002067
+  }
+]

@@ -1,49 +1,48 @@
-# Transactional application email
+# SMTP notification configuration
 
-An email is queued in the same transaction as the completed run and eligible
-vendor write, then dispatched by SMTP after commit. Email failure does not change
-the decision. The message includes outcome, application reference, version,
-correction instructions and a private resume token for portal submissions.
-The token is supplied in memory, never saved in the outbox body. No attachments,
-bank details or other vendors' identities are emailed.
+Notifications are persisted with the decision; authenticated SMTP is attempted only after commit. Email failure never reverses approval. SMTP acceptance is not proof of inbox delivery. No live email test was performed in this release.
 
-## Configure locally
+## Gmail local demonstration
 
-Set these in ignored .env and restart the app:
+1. Use a demonstration Gmail account you control and enable Google Account **2-Step Verification**.
+2. In Account security, create an **App password** for VendorGuard. Use the generated app password, not your normal password. Availability depends on account/admin policy. Do not disable account security if unavailable.
+3. Privately configure the ignored root `.env`:
 
-~~~dotenv
-EMAIL_ENABLED=true
-SMTP_HOST=
+```dotenv
+EMAIL_ENABLED=false
+SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_SECURITY=starttls
-SMTP_FROM=
-SMTP_USERNAME=
-SMTP_PASSWORD=
+SMTP_USERNAME=your-demo-account@gmail.com
+SMTP_PASSWORD=YOUR_PRIVATE_APP_PASSWORD
+EMAIL_FROM=your-demo-account@gmail.com
+PROCUREMENT_CONTACT_EMAIL=your-demo-account@gmail.com
+PUBLIC_APP_URL=http://localhost:8501
 SMTP_TIMEOUT_SECONDS=10
-VENDORGUARD_URL=http://127.0.0.1:8504/
-~~~
+```
 
-Use settings and SMTP credentials authorized by your provider. Do not paste
-passwords into chat. TLS uses certificate validation; security supports starttls
-or ssl (normally port 465). OAuth-only SMTP is not implemented. A localhost link
-works only on the demo computer; remote users need an approved deployed URL.
+4. Obtain explicit approval for the exact test recipient before enabling email. Then set EMAIL_ENABLED=true, restart the server, and submit using that approved recipient. Reserved example/test addresses are deliberately not mailed. Launch tasks can override EMAIL_ENABLED=false; environment values take precedence over `.env`. Set `$env:EMAIL_ENABLED='true'` only for the approved session if necessary.
+5. Check authorized procurement email audit, then independently confirm receipt and check spam. Do not repeatedly create vendor applications as an email retry mechanism.
+6. Known failed delivery: correct configuration and use Procurement dashboard -> Email delivery audit and retries. Maximum three transport attempts per notification. Accepted, sending and uncertain sends are not resent automatically or through this retry control.
 
-Use a recipient address you control for a real test, retaining fictional company
-documents. Reserved .example/.invalid/.test and example.com/org/net addresses are
-deliberately not sent to. No live email has been verified yet.
+SSL alternative: SMTP_PORT=465 and SMTP_SECURITY=ssl. SMTP_FROM and VENDORGUARD_URL remain legacy fallback aliases; prefer EMAIL_FROM and PUBLIC_APP_URL.
 
-## Status and reliability
+Save the private resume token from the portal; it is no longer emailed. Tracking URLs contain no token/query credentials. Never put actual passwords in chat, screenshots or Git.
 
-- pending/not_configured: no attempt; configuration is required.
-- demo_address: reserved synthetic address, deliberately no attempt.
-- sending: attempt claimed; after a process crash acceptance may be uncertain.
-- accepted: SMTP server accepted it, not proof of inbox delivery.
-- failed: connection, authentication or explicit SMTP rejection failed.
-- unknown: connection interrupted during send; do not automatically resend.
+Primary references: [Google App passwords](https://support.google.com/accounts/answer/185833), [Gmail SMTP TLS/ports](https://developers.google.com/workspace/gmail/imap/imap-smtp), [Workspace app configuration](https://knowledge.workspace.google.com/admin/gmail/send-email-from-a-printer-scanner-or-app).
 
-One bounded attempt is made. Repeated clicks do not resend accepted, failed or
-uncertain messages. An unconfigured queued message can be attempted after setup
-when its original submission is retried. The database claim prevents concurrent
-duplicate sends. SMTP does not guarantee exactly-once delivery; uncertain sends
-require operator investigation. In-app messages and the on-screen application
-reference remain available independently.
+## Render
+
+Use a **paid web service** for SMTP on 465/587. Render blocks these outbound ports on free web services: [official outbound restrictions](https://render.com/docs/outbound-connections). Free SMTP deployment is not supported by this integration.
+
+After deployment approval, set the same variables in Render Environment. PUBLIC_APP_URL must be the actual HTTPS application URL. Store SMTP_PASSWORD privately, not in render.yaml. The Blueprint defaults EMAIL_ENABLED=false; enable only after recipient approval. Restart/redeploy for configuration changes. Keep the paid persistent disk for outbox, notifications and attempt history; ephemeral storage provides no persistence guarantee.
+
+## Docker
+
+Compose defaults email off independently of local configuration. Set DEPLOY_EMAIL_ENABLED=true only for an approved test. Supply SMTP settings privately; no credentials are embedded in the image.
+
+## Reliability limits
+
+One synchronous bounded SMTP attempt follows each committed run. Persistent claims and stable Message-ID prevent ordinary rerun/replay duplicates. In-app notifications survive failure. Every actual attempt is audited. A crash during sending remains uncertain and is not resent, avoiding potential duplicates. SMTP does not guarantee exactly-once inbox delivery.
+
+There is no background worker, scheduled retry, bounce processing, delivery webhook or inbox confirmation. Procurement can explicitly retry failed/not-configured notifications, at most three actual attempts. Existing historical outbox entries retain their original template; revised safe templates apply to new events.

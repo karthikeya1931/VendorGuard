@@ -1,0 +1,254 @@
+[
+  {
+    "path": "vendors/V01/gst_certificate.pdf",
+    "sha256": "5b61f7c73596bc2102bd4139f4abbe45ea82446abb2cfb82681ce4887e3fe4d5",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V01/pan_document.pdf",
+    "sha256": "ea7b26365d58045efad5179c1d834881dd486ec731db189c5b0696886a21445e",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V01/bank_verification.pdf",
+    "sha256": "3e5ad02d418acafda6d5ea0e1be5448cee4b84a7d366998787d77048ada43d52",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V02/gst_certificate.pdf",
+    "sha256": "e33bff9de73a26b9fa833556a2fad4a73b0b4ca788e0fb6d3ff24a1b4e3b0108",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V02/pan_document.pdf",
+    "sha256": "c1520f3cc576b5789d268a9bce367aee037434591fa34f4eef4a7f08cacd25c3",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V02/bank_verification.pdf",
+    "sha256": "5fa59b92e3579444273bae2e5fd157fd60252bdc8985570b3b1fb8724934d55d",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V03/gst_certificate.pdf",
+    "sha256": "dad3a79de3c37c7bdc2393fb3181a63f264ba22353617ca5c43477bb7143d43c",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V03/pan_document.pdf",
+    "sha256": "c4e4f89efc87ce0943b5bae8b1343f769413b21a94af78ab24ad87191e4d8755",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V03/bank_verification.pdf",
+    "sha256": "cd8f25042e5925ba23ea720114e697c54086a0aa8b072d64109464066574afa5",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V04/gst_certificate.pdf",
+    "sha256": "da261163d689999405ace4a0be6268265bfacf5b582d87b8f9665136f24e173f",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V04/pan_document.pdf",
+    "sha256": "38245ff6261f5592c47152cf932e770963088a886e751f0a8ee4bcad7dfba38a",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V04/bank_verification.pdf",
+    "sha256": "b1523ea99f3cb75cf53df85ebde2d3dee8f7f3467eb6dd2eb23a3ccbac0de9a5",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V05/gst_certificate.pdf",
+    "sha256": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6",
+    "pages": 3,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V05/pan_document.pdf",
+    "sha256": "e2df99989b19d0ef93d2017e2946086eafad90a16a9ba0a8aadfd4dc7ece05a2",
+    "pages": 2,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V05/bank_verification.pdf",
+    "sha256": "af1853a29067d0b851571b9dc4f6c181f6b5cd01b24bda1899e13c4a48978ecf",
+    "pages": 3,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V06/gst_certificate.pdf",
+    "sha256": "090f0517fcab8898630633fb75a740ead0f817f7dcfe2a556f7e26869b22f572",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V06/pan_document.pdf",
+    "sha256": "43ff96ba9dc1a8c8dba6f6ea816a76afae41cf9eb1c51bde70bd73b820c5ff33",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V06/bank_verification.pdf",
+    "sha256": "d4c04be6f4511bfdbd9c1b79672cd8e275dc057335e01e5c5c88d7facda43228",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V07/gst_certificate.pdf",
+    "sha256": "bcd6a452db10ebd21ad3e37490fd6a8b74731c3e836f96679ec72e7da3d6f877",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V07/pan_document.pdf",
+    "sha256": "0cfbf936636037319db8b9166199598674a789ada91d4205d5481ad813c69e66",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V07/bank_verification.pdf",
+    "sha256": "2ba77a8ba9e83e1daa83050abf39dcdfbbc9bcb505904176669ea01a673009da",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V08/gst_certificate.pdf",
+    "sha256": "14113578c237ce851ec601c88c13d32e484d50f46354ea86ed528135e583483d",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V08/pan_document.pdf",
+    "sha256": "967788fb1b970548dc94324a0d81a362b2a557926775c58e6154189e8c604efa",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V08/bank_verification.pdf",
+    "sha256": "c76334332f651577ac9a53d3b0799afe9816f826b985a350d5fb817df537d3bb",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V09/gst_certificate.pdf",
+    "sha256": "228f62e67373dec43e6a66866d9f5db3922f21807c6e4578b647e83b134474b4",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V09/pan_document.pdf",
+    "sha256": "68969458069394f07092666ce0e47930b9a5d6d569452810ccef3b3ad83851b9",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V09/bank_verification.pdf",
+    "sha256": "3ef1b6987247555b8bc3e777758977b3bfe6704ee36295c7a1213152abc3328a",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V10/gst_certificate.pdf",
+    "sha256": "8f5c6137d6430812e28d1158d23a0e92f86d472dbcb934546c4c5cd1f252e192",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V10/pan_document.pdf",
+    "sha256": "45e98db976b6325a336e2891c40b11f2319ab6947b82851aa66bcccdab2e3104",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "vendors/V10/bank_verification.pdf",
+    "sha256": "ff0cc2153dc6d6662a6b30d10a5200bf60b55dc54f02f3311d717f20e9a87a88",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "robustness_challenges/scanned_gst.pdf",
+    "sha256": "8df7438ded4be63a73daefa01ff28d4d6d855226e8e27ef278af409faa9e25e9",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": false
+  },
+  {
+    "path": "robustness_challenges/encrypted_pan.pdf",
+    "sha256": "f060dca48ed73bd16b750ae2f72dc2761176fad2d1de0615f9065550cc6caaf4",
+    "pages": 1,
+    "encrypted": true,
+    "readable_text": false
+  },
+  {
+    "path": "robustness_challenges/incomplete_bank.pdf",
+    "sha256": "ef365231c3d0522516a802fd408ec797ff44ff400c84b3e9d095613c90208889",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "robustness_challenges/invalid_gstin.pdf",
+    "sha256": "58f1e3be88ab50ae8bafecab36db526f9f5ef86198442fa956d77bd71d21074b",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "robustness_challenges/conflicting_pan.pdf",
+    "sha256": "b916f90a179ba3e48edd1e8e98edf248e34bf1ec9b0891520fc8faddedde8451",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  },
+  {
+    "path": "robustness_challenges/unrelated_document.pdf",
+    "sha256": "be58779bd47433c2cd042be2977df8e8c425ad83c05aa459cd0b98842d9ec2e4",
+    "pages": 1,
+    "encrypted": false,
+    "readable_text": true
+  }
+]

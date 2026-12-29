@@ -1,0 +1,11 @@
+[
+  {
+    "document_id": "H03-GST",
+    "cold_requests": [
+      43
+    ],
+    "warm_complete_cache_hit": true,
+    "warm_requests": 0,
+    "verified_calls_avoided": 1
+  }
+]

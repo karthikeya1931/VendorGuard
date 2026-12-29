@@ -1,0 +1,11 @@
+{
+  "available": true,
+  "configuration_checks_cumulative": 2,
+  "quota": {
+    "category": "UNKNOWN",
+    "headers": {},
+    "retry_after_seconds": 0.0,
+    "provider_error": {}
+  },
+  "note": "No quota headers on model list means remaining quota unavailable until first actual response; latest prior observation was 62 requests remaining."
+}

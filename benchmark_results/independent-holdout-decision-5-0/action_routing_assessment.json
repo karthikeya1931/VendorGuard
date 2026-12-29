@@ -1,0 +1,173 @@
+[
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H01",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H02",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H03",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H04",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "deterministic",
+    "vendor_id": "H05",
+    "expected_actions": [
+      {
+        "action": "Human reviewer confirms the correct account number directly with the issuing bank branch before any decision or payment setup.",
+        "resolution_owner": "internal_human_reviewer",
+        "document_id": "H05-BANK",
+        "field": "account_number"
+      }
+    ],
+    "routing_matches": [
+      {
+        "expected": {
+          "action": "Human reviewer confirms the correct account number directly with the issuing bank branch before any decision or payment setup.",
+          "resolution_owner": "internal_human_reviewer",
+          "document_id": "H05-BANK",
+          "field": "account_number"
+        },
+        "route_matched": true
+      }
+    ],
+    "route_agreement": true,
+    "exact_reason_id_agreement": "UNAVAILABLE: no exact rule-ID annotations"
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H01",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H02",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H03",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H04",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "cold",
+    "vendor_id": "H05",
+    "expected_actions": [
+      {
+        "action": "Human reviewer confirms the correct account number directly with the issuing bank branch before any decision or payment setup.",
+        "resolution_owner": "internal_human_reviewer",
+        "document_id": "H05-BANK",
+        "field": "account_number"
+      }
+    ],
+    "routing_matches": [
+      {
+        "expected": {
+          "action": "Human reviewer confirms the correct account number directly with the issuing bank branch before any decision or payment setup.",
+          "resolution_owner": "internal_human_reviewer",
+          "document_id": "H05-BANK",
+          "field": "account_number"
+        },
+        "route_matched": true
+      }
+    ],
+    "route_agreement": true,
+    "exact_reason_id_agreement": "UNAVAILABLE: no exact rule-ID annotations"
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H01",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H02",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H03",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H04",
+    "expected_actions": [],
+    "routing_matches": [],
+    "route_agreement": false,
+    "exact_reason_id_agreement": false
+  },
+  {
+    "configuration": "warm",
+    "vendor_id": "H05",
+    "expected_actions": [
+      {
+        "action": "Human reviewer confirms the correct account number directly with the issuing bank branch before any decision or payment setup.",
+        "resolution_owner": "internal_human_reviewer",
+        "document_id": "H05-BANK",
+        "field": "account_number"
+      }
+    ],
+    "routing_matches": [
+      {
+        "expected": {
+          "action": "Human reviewer confirms the correct account number directly with the issuing bank branch before any decision or payment setup.",
+          "resolution_owner": "internal_human_reviewer",
+          "document_id": "H05-BANK",
+          "field": "account_number"
+        },
+        "route_matched": true
+      }
+    ],
+    "route_agreement": true,
+    "exact_reason_id_agreement": "UNAVAILABLE: no exact rule-ID annotations"
+  }
+]

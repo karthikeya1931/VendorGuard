@@ -1,0 +1,314 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V01",
+      "processing_order": 1,
+      "contact": {
+        "contact_person": "Meenakshi Raman",
+        "email": "accounts@kaveriloomworks.example",
+        "correspondence_address": "Plot 14, Weavers Industrial Estate, Perundurai Road, Thenmalai Nagar, Erode, Tamil Nadu - 638999",
+        "phone_number": "+91 90000 10101",
+        "product_category": "Textile manufacturing"
+      },
+      "documents": [
+        {
+          "document_id": "V01-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V01/gst_certificate.pdf",
+          "sha256": "5b61f7c73596bc2102bd4139f4abbe45ea82446abb2cfb82681ce4887e3fe4d5"
+        },
+        {
+          "document_id": "V01-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V01/pan_document.pdf",
+          "sha256": "ea7b26365d58045efad5179c1d834881dd486ec731db189c5b0696886a21445e"
+        },
+        {
+          "document_id": "V01-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V01/bank_verification.pdf",
+          "sha256": "3e5ad02d418acafda6d5ea0e1be5448cee4b84a7d366998787d77048ada43d52"
+        }
+      ]
+    },
+    {
+      "vendor_id": "V02",
+      "processing_order": 2,
+      "contact": {
+        "contact_person": "Rohit Deshpande",
+        "email": "vendor.desk@brightforge.example",
+        "correspondence_address": "Gat No. 221, Sahyadri Tooling Park, Chakri Phata, Taluka Khed, Pune District, Maharashtra - 410999",
+        "phone_number": "+91 90000 10202",
+        "product_category": "Precision machined parts"
+      },
+      "documents": [
+        {
+          "document_id": "V02-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V02/gst_certificate.pdf",
+          "sha256": "e33bff9de73a26b9fa833556a2fad4a73b0b4ca788e0fb6d3ff24a1b4e3b0108"
+        },
+        {
+          "document_id": "V02-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V02/pan_document.pdf",
+          "sha256": "c1520f3cc576b5789d268a9bce367aee037434591fa34f4eef4a7f08cacd25c3"
+        },
+        {
+          "document_id": "V02-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V02/bank_verification.pdf",
+          "sha256": "5fa59b92e3579444273bae2e5fd157fd60252bdc8985570b3b1fb8724934d55d"
+        }
+      ]
+    },
+    {
+      "vendor_id": "V03",
+      "processing_order": 3,
+      "contact": {
+        "contact_person": "Ananya Sen",
+        "email": "compliance@sundarbanagrotech.example",
+        "correspondence_address": "Unit 3B, Second Floor, Harit Vanijya Bhawan, Block EN, Sector 7, Lavanhrad New Town, North 24 Parganas, West Bengal - 700999",
+        "phone_number": "+91 90000 10303",
+        "product_category": "Cold-chain logistics"
+      },
+      "documents": [
+        {
+          "document_id": "V03-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V03/gst_certificate.pdf",
+          "sha256": "dad3a79de3c37c7bdc2393fb3181a63f264ba22353617ca5c43477bb7143d43c"
+        },
+        {
+          "document_id": "V03-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V03/pan_document.pdf",
+          "sha256": "c4e4f89efc87ce0943b5bae8b1343f769413b21a94af78ab24ad87191e4d8755"
+        },
+        {
+          "document_id": "V03-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V03/bank_verification.pdf",
+          "sha256": "cd8f25042e5925ba23ea720114e697c54086a0aa8b072d64109464066574afa5"
+        }
+      ]
+    },
+    {
+      "vendor_id": "V04",
+      "processing_order": 4,
+      "contact": {
+        "contact_person": "Kunal Shekhawat",
+        "email": "billing@aravalliprint.example",
+        "correspondence_address": "E-47, Gulmohar Udyog Vihar, Amerpur Extension, Jaipur, Rajasthan - 302999",
+        "phone_number": "+91 90000 10404",
+        "product_category": "Commercial printing"
+      },
+      "documents": [
+        {
+          "document_id": "V04-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V04/gst_certificate.pdf",
+          "sha256": "da261163d689999405ace4a0be6268265bfacf5b582d87b8f9665136f24e173f"
+        },
+        {
+          "document_id": "V04-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V04/pan_document.pdf",
+          "sha256": "38245ff6261f5592c47152cf932e770963088a886e751f0a8ee4bcad7dfba38a"
+        },
+        {
+          "document_id": "V04-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V04/bank_verification.pdf",
+          "sha256": "b1523ea99f3cb75cf53df85ebde2d3dee8f7f3467eb6dd2eb23a3ccbac0de9a5"
+        }
+      ]
+    },
+    {
+      "vendor_id": "V05",
+      "processing_order": 5,
+      "contact": {
+        "contact_person": "Shruthi Gowda",
+        "email": "finance@nilgiribiopack.example",
+        "correspondence_address": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka - 570999",
+        "phone_number": "+91 90000 10505",
+        "product_category": "Biodegradable packaging"
+      },
+      "documents": [
+        {
+          "document_id": "V05-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V05/gst_certificate.pdf",
+          "sha256": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6"
+        },
+        {
+          "document_id": "V05-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V05/pan_document.pdf",
+          "sha256": "e2df99989b19d0ef93d2017e2946086eafad90a16a9ba0a8aadfd4dc7ece05a2"
+        },
+        {
+          "document_id": "V05-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V05/bank_verification.pdf",
+          "sha256": "af1853a29067d0b851571b9dc4f6c181f6b5cd01b24bda1899e13c4a48978ecf"
+        }
+      ]
+    },
+    {
+      "vendor_id": "V06",
+      "processing_order": 6,
+      "contact": {
+        "contact_person": "Devendra Chouhan",
+        "email": "contracts@vindhyainfra.example",
+        "correspondence_address": "302, Shilpa Trade Centre, Ring Road Square, Narmadapur Colony, Indore, Madhya Pradesh - 452999",
+        "phone_number": "+91 90000 10606",
+        "product_category": "Civil and facility services"
+      },
+      "documents": [
+        {
+          "document_id": "V06-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V06/gst_certificate.pdf",
+          "sha256": "090f0517fcab8898630633fb75a740ead0f817f7dcfe2a556f7e26869b22f572"
+        },
+        {
+          "document_id": "V06-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V06/pan_document.pdf",
+          "sha256": "43ff96ba9dc1a8c8dba6f6ea816a76afae41cf9eb1c51bde70bd73b820c5ff33"
+        },
+        {
+          "document_id": "V06-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V06/bank_verification.pdf",
+          "sha256": "d4c04be6f4511bfdbd9c1b79672cd8e275dc057335e01e5c5c88d7facda43228"
+        }
+      ]
+    },
+    {
+      "vendor_id": "V07",
+      "processing_order": 7,
+      "contact": {
+        "contact_person": "Fiona D'Souza",
+        "email": "ap@konkanmarine.example",
+        "correspondence_address": "Shed 9, Harbourline Estate, Zuari Jetty Road, Vasco da Gama, South Goa, Goa - 403999",
+        "phone_number": "+91 90000 10707",
+        "product_category": "Marine equipment trading"
+      },
+      "documents": [
+        {
+          "document_id": "V07-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V07/gst_certificate.pdf",
+          "sha256": "bcd6a452db10ebd21ad3e37490fd6a8b74731c3e836f96679ec72e7da3d6f877"
+        },
+        {
+          "document_id": "V07-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V07/pan_document.pdf",
+          "sha256": "0cfbf936636037319db8b9166199598674a789ada91d4205d5481ad813c69e66"
+        },
+        {
+          "document_id": "V07-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V07/bank_verification.pdf",
+          "sha256": "2ba77a8ba9e83e1daa83050abf39dcdfbbc9bcb505904176669ea01a673009da"
+        }
+      ]
+    },
+    {
+      "vendor_id": "V08",
+      "processing_order": 8,
+      "contact": {
+        "contact_person": "Alok Verma",
+        "email": "office@satpuraelectricals.example",
+        "correspondence_address": "Khasra 45/1, Urla Link Road, Bhanpuri, Raipur, Chhattisgarh - 492999",
+        "phone_number": "+91 90000 10808",
+        "product_category": "Electrical goods supply"
+      },
+      "documents": [
+        {
+          "document_id": "V08-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V08/gst_certificate.pdf",
+          "sha256": "14113578c237ce851ec601c88c13d32e484d50f46354ea86ed528135e583483d"
+        },
+        {
+          "document_id": "V08-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V08/pan_document.pdf",
+          "sha256": "967788fb1b970548dc94324a0d81a362b2a557926775c58e6154189e8c604efa"
+        },
+        {
+          "document_id": "V08-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V08/bank_verification.pdf",
+          "sha256": "c76334332f651577ac9a53d3b0799afe9816f826b985a350d5fb817df537d3bb"
+        }
+      ]
+    },
+    {
+      "vendor_id": "V09",
+      "processing_order": 9,
+      "contact": {
+        "contact_person": "Sana Qureshi",
+        "email": "sales@peregrineoffice.example",
+        "correspondence_address": "H.No. 6-3-19/A, Falcon Enclave, Madhuvan Colony, Hyderabad, Telangana - 500999",
+        "phone_number": "+91 90000 10909",
+        "product_category": "Office supplies"
+      },
+      "documents": [
+        {
+          "document_id": "V09-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V09/gst_certificate.pdf",
+          "sha256": "228f62e67373dec43e6a66866d9f5db3922f21807c6e4578b647e83b134474b4"
+        },
+        {
+          "document_id": "V09-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V09/pan_document.pdf",
+          "sha256": "68969458069394f07092666ce0e47930b9a5d6d569452810ccef3b3ad83851b9"
+        },
+        {
+          "document_id": "V09-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V09/bank_verification.pdf",
+          "sha256": "3ef1b6987247555b8bc3e777758977b3bfe6704ee36295c7a1213152abc3328a"
+        }
+      ]
+    },
+    {
+      "vendor_id": "V10",
+      "processing_order": 10,
+      "contact": {
+        "contact_person": "Pankaj Rawat",
+        "email": "info@himadrisafety.example",
+        "correspondence_address": "Khata 112, Selaqui Extension, Chakrata Road, Dehradun, Uttarakhand - 248999",
+        "phone_number": "+91 90000 11010",
+        "product_category": "Industrial safety equipment"
+      },
+      "documents": [
+        {
+          "document_id": "V10-gst_certificate",
+          "document_type": "gst_certificate",
+          "path": "vendors/V10/gst_certificate.pdf",
+          "sha256": "8f5c6137d6430812e28d1158d23a0e92f86d472dbcb934546c4c5cd1f252e192"
+        },
+        {
+          "document_id": "V10-pan_document",
+          "document_type": "pan_document",
+          "path": "vendors/V10/pan_document.pdf",
+          "sha256": "45e98db976b6325a336e2891c40b11f2319ab6947b82851aa66bcccdab2e3104"
+        },
+        {
+          "document_id": "V10-bank_verification",
+          "document_type": "bank_verification",
+          "path": "vendors/V10/bank_verification.pdf",
+          "sha256": "ff0cc2153dc6d6662a6b30d10a5200bf60b55dc54f02f3311d717f20e9a87a88"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "vendors/V05/gst_certificate.pdf",
+    "scope": "OFFLINE_ZERO_BUDGET_CACHE_PROBE",
+    "partial_cache_hit": true,
+    "complete_cache_hit": false,
+    "llm_calls": 0,
+    "complete": false,
+    "retained_nonnull_facts": 0
+  },
+  {
+    "path": "vendors/V04/bank_verification.pdf",
+    "scope": "OFFLINE_ZERO_BUDGET_CACHE_PROBE",
+    "partial_cache_hit": true,
+    "complete_cache_hit": false,
+    "llm_calls": 0,
+    "complete": false,
+    "retained_nonnull_facts": 0
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "document_id": "R-scanned_gst",
+    "path": "robustness_challenges/scanned_gst.pdf",
+    "slot": "gst_certificate"
+  },
+  {
+    "document_id": "R-encrypted_pan",
+    "path": "robustness_challenges/encrypted_pan.pdf",
+    "slot": "pan_document"
+  },
+  {
+    "document_id": "R-incomplete_bank",
+    "path": "robustness_challenges/incomplete_bank.pdf",
+    "slot": "bank_verification"
+  },
+  {
+    "document_id": "R-invalid_gstin",
+    "path": "robustness_challenges/invalid_gstin.pdf",
+    "slot": "gst_certificate"
+  },
+  {
+    "document_id": "R-conflicting_pan",
+    "path": "robustness_challenges/conflicting_pan.pdf",
+    "slot": "pan_document"
+  },
+  {
+    "document_id": "R-unrelated_document",
+    "path": "robustness_challenges/unrelated_document.pdf",
+    "slot": "bank_verification"
+  }
+]

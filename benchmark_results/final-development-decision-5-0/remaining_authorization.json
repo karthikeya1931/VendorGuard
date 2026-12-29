@@ -1,0 +1,29 @@
+{
+  "global_authorized_inference_attempts": 96,
+  "used": 37,
+  "remaining": 59,
+  "development_cold_used": 25,
+  "development_cold_unused": 35,
+  "warm_used": 12,
+  "warm_remaining": 0,
+  "independent_holdout_used": 0,
+  "independent_holdout_reserved": 24,
+  "configuration_checks_used": 1,
+  "configuration_checks_remaining": 1,
+  "estimated_usage_cost_usd": 0.00592382,
+  "estimated_cost_cap_usd": 0.35,
+  "usage_based_remaining_usd": 0.34407617999999995,
+  "conservative_reserved_usd": 0.04420739,
+  "conservative_remaining_usd": 0.30579260999999996,
+  "input_tokens": 21814,
+  "output_tokens": 6154,
+  "reasoning_tokens": 2204,
+  "latest_observed_quota": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-remaining-requests": "62",
+    "x-ratelimit-reset-requests": "9h7m12s",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-tokens": "7323",
+    "x-ratelimit-reset-tokens": "5.077s"
+  }
+}

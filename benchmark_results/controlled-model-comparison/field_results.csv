@@ -1,0 +1,32 @@
+model,task,field,expected,actual,correct,policy_equivalent
+openai/gpt-oss-20b,B1_bank,account_holder_name,BRAMBLEARC DEMO MOTORS PVT LTD,BRAMBLEARC DEMO MOTORS PVT LTD,True,True
+openai/gpt-oss-20b,B1_bank,bank_name,VendorGuard Demo Bank,VendorGuard Demo Bank,True,True
+openai/gpt-oss-20b,B1_bank,branch_name,Secunderabad Demo Branch,Secunderabad Demo Branch,True,True
+openai/gpt-oss-20b,B1_bank,account_number,000000000202,000000000202,True,True
+openai/gpt-oss-20b,B1_bank,ifsc,TEST0000202,TEST0000202,True,True
+openai/gpt-oss-20b,B1_bank,account_type,Current,current account,False,True
+openai/gpt-oss-20b,B1_bank,certification_date,2026-12-01,2026-12-01,True,True
+openai/gpt-oss-120b,B1_bank,account_holder_name,BRAMBLEARC DEMO MOTORS PVT LTD,BRAMBLEARC DEMO MOTORS PVT LTD,True,True
+openai/gpt-oss-120b,B1_bank,bank_name,VendorGuard Demo Bank,VendorGuard Demo Bank,True,True
+openai/gpt-oss-120b,B1_bank,branch_name,Secunderabad Demo Branch,Secunderabad Demo Branch,True,True
+openai/gpt-oss-120b,B1_bank,account_number,000000000202,000000000202,True,True
+openai/gpt-oss-120b,B1_bank,ifsc,TEST0000202,TEST0000202,True,True
+openai/gpt-oss-120b,B1_bank,account_type,Current,,False,False
+openai/gpt-oss-120b,B1_bank,certification_date,2026-12-01,2026-12-01,True,True
+openai/gpt-oss-20b,V04_targeted,bank_name,THAR UNITY BANK,['THAR UNITY BANK'],True,
+openai/gpt-oss-120b,V04_targeted,bank_name,THAR UNITY BANK,['THAR UNITY BANK'],True,
+openai/gpt-oss-20b,V03_difficult,account_holder_name,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,,False,False
+openai/gpt-oss-20b,V03_difficult,bank_name,EASTERN DELTA CO-OPERATIVE BANK,Eastern Delta Co-operative Bank,True,True
+openai/gpt-oss-20b,V03_difficult,branch_name,LAVANHRAD NEW TOWN SECTOR 7,"Lavanhrad New Town
+Sector 7",True,True
+openai/gpt-oss-20b,V03_difficult,account_number,0923100045678,0923100045678,True,True
+openai/gpt-oss-20b,V03_difficult,ifsc,EDCB0000092,,False,False
+openai/gpt-oss-20b,V03_difficult,account_type,CURRENT,Current Account,False,True
+openai/gpt-oss-20b,V03_difficult,micr,700999014,700999014,True,True
+openai/gpt-oss-120b,V03_difficult,account_holder_name,SUNDARBAN AGROTECH AND COLD CHAIN SOLUTIONS PRIVATE LIMITED,,False,False
+openai/gpt-oss-120b,V03_difficult,bank_name,EASTERN DELTA CO-OPERATIVE BANK,Eastern Delta Co-operative Bank,True,True
+openai/gpt-oss-120b,V03_difficult,branch_name,LAVANHRAD NEW TOWN SECTOR 7,Lavanhrad New Town,False,False
+openai/gpt-oss-120b,V03_difficult,account_number,0923100045678,0923100045678,True,True
+openai/gpt-oss-120b,V03_difficult,ifsc,EDCB0000092,,False,False
+openai/gpt-oss-120b,V03_difficult,account_type,CURRENT,Current Account,False,True
+openai/gpt-oss-120b,V03_difficult,micr,700999014,700999014,True,True

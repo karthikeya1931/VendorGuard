@@ -1,0 +1,101 @@
+[
+  {
+    "attempt": 1,
+    "reserved_cost_usd": 0.0010847300000000001,
+    "usage": {
+      "queue_time": 0.276269622,
+      "prompt_tokens": 580,
+      "prompt_time": 0.041299127,
+      "completion_tokens": 82,
+      "completion_time": 0.082882571,
+      "total_tokens": 662,
+      "total_time": 0.124181698,
+      "completion_tokens_details": {
+        "reasoning_tokens": 41
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "96",
+        "x-ratelimit-reset-requests": "57m36s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7234",
+        "x-ratelimit-reset-tokens": "5.745s"
+      },
+      "retry_after_seconds": 3456.0,
+      "provider_error": {}
+    },
+    "content": "{\"claims\":[{\"field\":\"bank_name\",\"value\":\"THAR UNITY BANK\",\"quote\":\"THAR UNITY BANK\",\"page\":1}]}",
+    "finish_reason": "stop",
+    "latency_ms": 708.4845999925165
+  },
+  {
+    "attempt": 2,
+    "reserved_cost_usd": 0.0009059100000000001,
+    "usage": {
+      "queue_time": 0.273760274,
+      "prompt_tokens": 801,
+      "prompt_time": 0.042878004,
+      "completion_tokens": 68,
+      "completion_time": 0.06970878,
+      "total_tokens": 869,
+      "total_time": 0.112586784,
+      "completion_tokens_details": {
+        "reasoning_tokens": 24
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "95",
+        "x-ratelimit-reset-requests": "1h12m0s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7016",
+        "x-ratelimit-reset-tokens": "7.38s"
+      },
+      "retry_after_seconds": 4320.0,
+      "provider_error": {}
+    },
+    "content": "{\"detected_type\":\"GST\",\"classification_page\":2,\"classification_quote\":\"Registration No.\\n29AAFCN8013K1Z6\"}",
+    "finish_reason": "stop",
+    "latency_ms": 568.8053000048967
+  },
+  {
+    "attempt": 3,
+    "reserved_cost_usd": 0.00136278,
+    "usage": {
+      "queue_time": 0.275760145,
+      "prompt_tokens": 641,
+      "prompt_time": 0.038633863,
+      "completion_tokens": 184,
+      "completion_time": 0.186616895,
+      "total_tokens": 825,
+      "total_time": 0.225250758,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "94",
+        "x-ratelimit-reset-requests": "1h26m24s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7277",
+        "x-ratelimit-reset-tokens": "5.422s"
+      },
+      "retry_after_seconds": 5184.0,
+      "provider_error": {}
+    },
+    "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"BRAMBLEARC DEMO MOTORS PVT LTD\",\"quote\":\"this letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD\",\"page\":1},{\"field\":\"account_number\",\"value\":\"000000000202\",\"quote\":\"the account maintained in the above name bears the number 000000000202\",\"page\":1},{\"field\":\"account_type\",\"value\":null,\"quote\":null,\"page\":null},{\"field\":\"branch_name\",\"value\":\"Secunderabad Demo Branch\",\"quote\":\"Secunderabad Demo Branch\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"TEST0000202\",\"quote\":\"routing identifier is TEST0000202 (IFSC)\",\"page\":1}]}",
+    "finish_reason": "stop",
+    "latency_ms": 699.7637000022223
+  }
+]

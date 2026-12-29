@@ -1,0 +1,280 @@
+{
+  "mode": "LIVE_DEVELOPMENT_PILOT_NOT_INDEPENDENT_HOLDOUT",
+  "policy_version": "decision-5.0",
+  "model": "openai/gpt-oss-20b",
+  "settings": {
+    "rpm": 10.0,
+    "max_wait": 10.0,
+    "backoff": 0.25,
+    "total_seconds": 180,
+    "total_tokens": 65536,
+    "max_cost": 0.03,
+    "input_price": 0.17,
+    "output_price": 0.36,
+    "enabled": true,
+    "model": "openai/gpt-oss-20b",
+    "provider": "groq",
+    "timeout": 12.0,
+    "retries": 1,
+    "chars": 8000,
+    "tokens": 1800
+  },
+  "selection": [
+    {
+      "path": "vendors/V05/gst_certificate.pdf",
+      "slot": "gst_certificate",
+      "purpose": "Unknown deterministic classification / multipage"
+    },
+    {
+      "path": "vendors/V04/bank_verification.pdf",
+      "slot": "bank_verification",
+      "purpose": "Narrative bank information"
+    },
+    {
+      "path": "vendors/V03/bank_verification.pdf",
+      "slot": "bank_verification",
+      "purpose": "Multiple missing mandatory fields"
+    },
+    {
+      "path": "vendors/V08/gst_certificate.pdf",
+      "slot": "gst_certificate",
+      "purpose": "Targeted isolated validity-start field"
+    }
+  ],
+  "cold": [
+    {
+      "path": "vendors/V05/gst_certificate.pdf",
+      "slot": "gst_certificate",
+      "purpose": "Unknown deterministic classification / multipage",
+      "document": {
+        "digest": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6",
+        "fields": {},
+        "pages": {},
+        "raw_values": {},
+        "quotes": {},
+        "error": "Unknown or mixed document type; provider HTTP 400",
+        "failure_type": "CONFIGURATION",
+        "method": "failed",
+        "strategies": {},
+        "ambiguity": {},
+        "candidate_counts": {},
+        "cache_hit": false,
+        "preview_reused": false,
+        "llm_calls": 1,
+        "llm_ms": 2575.638700000127,
+        "tokens": null,
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "extractor_version": "layout-5.0.schema-4",
+        "classification": "AMBIGUOUS",
+        "classification_evidence": [],
+        "candidates": {
+          "pan": [],
+          "gstin": [
+            {
+              "value": "29AAFCN8013K1Z6",
+              "page": 2,
+              "quote": "Registration No.\n29AAFCN8013K1Z6",
+              "role": "gstin",
+              "authoritative": true
+            }
+          ],
+          "ifsc": [],
+          "account_number": []
+        },
+        "deterministic_candidates": {
+          "legal_name": [
+            {
+              "value": "(Legal) Nilgiri Biopack Industries Private Limited",
+              "page": 2,
+              "quote": "Name (Legal)\nNilgiri Biopack Industries Private Limited",
+              "strategy": "inline"
+            },
+            {
+              "value": "(Trade) Nilgiri Biopack",
+              "page": 2,
+              "quote": "Name (Trade)\nNilgiri Biopack",
+              "strategy": "inline"
+            }
+          ],
+          "registered_address": [
+            {
+              "value": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+              "page": 3,
+              "quote": "Principal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+              "strategy": "adjacent"
+            }
+          ]
+        },
+        "semantic_candidates": [],
+        "rejected_claims": [],
+        "api_attempts": [
+          {
+            "attempt": 1,
+            "status": "provider HTTP 400",
+            "usage": null,
+            "rate_limit": {},
+            "elapsed_ms": 2575.638700000127
+          }
+        ],
+        "complete": false,
+        "partial_cache_hit": false,
+        "cache_reason": "cold",
+        "retry_after_seconds": 0,
+        "retry_not_before": 0
+      },
+      "wall_ms": 2711.6430000023684,
+      "field_scores": [
+        {
+          "document_id": "V05-gst_certificate",
+          "field": "gstin",
+          "runtime_field": "gstin",
+          "status": "present",
+          "expected": "29AAFCN8013K1Z6",
+          "actual": null,
+          "correct": false,
+          "strict_equal": false,
+          "evidence_contract_valid": null,
+          "ambiguity": null,
+          "strategy": null
+        },
+        {
+          "document_id": "V05-gst_certificate",
+          "field": "legal_name",
+          "runtime_field": "legal_name",
+          "status": "present",
+          "expected": "NILGIRI BIOPACK INDUSTRIES PRIVATE LIMITED",
+          "actual": null,
+          "correct": false,
+          "strict_equal": false,
+          "evidence_contract_valid": null,
+          "ambiguity": null,
+          "strategy": null
+        },
+        {
+          "document_id": "V05-gst_certificate",
+          "field": "trade_name",
+          "runtime_field": "trade_name",
+          "status": "present",
+          "expected": "NILGIRI BIOPACK",
+          "actual": null,
+          "correct": false,
+          "strict_equal": false,
+          "evidence_contract_valid": null,
+          "ambiguity": null,
+          "strategy": null
+        },
+        {
+          "document_id": "V05-gst_certificate",
+          "field": "constitution_of_business",
+          "runtime_field": "constitution_of_business",
+          "status": "present",
+          "expected": "PRIVATE_LIMITED_COMPANY",
+          "actual": null,
+          "correct": false,
+          "strict_equal": false,
+          "evidence_contract_valid": null,
+          "ambiguity": null,
+          "strategy": null
+        },
+        {
+          "document_id": "V05-gst_certificate",
+          "field": "registered_address",
+          "runtime_field": "registered_address",
+          "status": "present",
+          "expected": "Survey No. 88/2, Kadamba Green Industrial Layout Hosahalli Cross, Mysuru, Karnataka - 570999",
+          "actual": null,
+          "correct": false,
+          "strict_equal": false,
+          "evidence_contract_valid": null,
+          "ambiguity": null,
+          "strategy": null
+        },
+        {
+          "document_id": "V05-gst_certificate",
+          "field": "registration_type",
+          "runtime_field": "registration_type",
+          "status": "present",
+          "expected": "REGULAR",
+          "actual": null,
+          "correct": false,
+          "strict_equal": false,
+          "evidence_contract_valid": null,
+          "ambiguity": null,
+          "strategy": null
+        },
+        {
+          "document_id": "V05-gst_certificate",
+          "field": "validity_start_date",
+          "runtime_field": "valid_from",
+          "status": "present",
+          "expected": "2017-07-01",
+          "actual": null,
+          "correct": false,
+          "strict_equal": false,
+          "evidence_contract_valid": null,
+          "ambiguity": null,
+          "strategy": null
+        },
+        {
+          "document_id": "V05-gst_certificate",
+          "field": "validity_end_date",
+          "runtime_field": "valid_to",
+          "status": "missing",
+          "expected": null,
+          "actual": null,
+          "correct": true,
+          "strict_equal": true,
+          "evidence_contract_valid": null,
+          "ambiguity": null,
+          "strategy": null
+        },
+        {
+          "document_id": "V05-gst_certificate",
+          "field": "certificate_issue_date",
+          "runtime_field": "issue_date",
+          "status": "present",
+          "expected": "2021-05-14",
+          "actual": null,
+          "correct": false,
+          "strict_equal": false,
+          "evidence_contract_valid": null,
+          "ambiguity": null,
+          "strategy": null
+        }
+      ]
+    }
+  ],
+  "resume_or_warm": [],
+  "stop_reason": "Quota/persistent errors/configuration failure; no unproductive extra calls",
+  "api_attempts": [
+    {
+      "attempt": 1,
+      "document": "vendors/V05/gst_certificate.pdf",
+      "phase": "cold",
+      "status": "http_400",
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_usd": null,
+      "reserved_cost_usd": 0.0023407199999999997,
+      "provider_rate_limit": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "99",
+          "x-ratelimit-reset-requests": "14m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6739",
+          "x-ratelimit-reset-tokens": "9.457s"
+        },
+        "retry_after_seconds": 864.0
+      },
+      "latency_ms": 2573.302300006617
+    }
+  ],
+  "known_input_tokens": 0,
+  "known_output_tokens": 0,
+  "known_cost_subtotal_usd": 0,
+  "usage_unavailable_attempts": 1,
+  "total_estimated_cost_usd": null
+}

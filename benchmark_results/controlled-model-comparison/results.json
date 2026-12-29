@@ -1,0 +1,2536 @@
+[
+  {
+    "task": "V05_classification",
+    "model": "openai/gpt-oss-20b",
+    "elapsed_ms": 705.9260000096401,
+    "attempts": 1,
+    "result": {
+      "digest": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6",
+      "fields": {},
+      "pages": {},
+      "raw_values": {},
+      "quotes": {},
+      "error": "Unknown or mixed document type; invalid or unsupported classification response",
+      "failure_type": "",
+      "method": "failed",
+      "strategies": {},
+      "ambiguity": {},
+      "candidate_counts": {},
+      "cache_hit": false,
+      "preview_reused": false,
+      "llm_calls": 1,
+      "llm_ms": 637.603900002432,
+      "tokens": {
+        "prompt_tokens": 874,
+        "completion_tokens": 105
+      },
+      "provider": "",
+      "model": "",
+      "extractor_version": "",
+      "classification": "AMBIGUOUS",
+      "classification_evidence": [],
+      "candidates": {
+        "pan": [],
+        "gstin": [
+          {
+            "value": "29AAFCN8013K1Z6",
+            "page": 2,
+            "quote": "Registration No.\n29AAFCN8013K1Z6",
+            "role": "gstin",
+            "authoritative": true
+          }
+        ],
+        "ifsc": [],
+        "account_number": []
+      },
+      "deterministic_candidates": {
+        "legal_name": [
+          {
+            "value": "(Legal) Nilgiri Biopack Industries Private Limited",
+            "page": 2,
+            "quote": "Name (Legal)\nNilgiri Biopack Industries Private Limited",
+            "strategy": "inline"
+          },
+          {
+            "value": "(Trade) Nilgiri Biopack",
+            "page": 2,
+            "quote": "Name (Trade)\nNilgiri Biopack",
+            "strategy": "inline"
+          }
+        ],
+        "registered_address": [
+          {
+            "value": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+            "page": 3,
+            "quote": "Principal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+            "strategy": "adjacent"
+          }
+        ]
+      },
+      "semantic_candidates": [],
+      "rejected_claims": [
+        {
+          "field": "document",
+          "stage": "classification_validation",
+          "reason": "UNSUPPORTED_CLASSIFICATION_EVIDENCE"
+        }
+      ],
+      "api_attempts": [
+        {
+          "attempt": 1,
+          "status": "response_received",
+          "usage": {
+            "prompt_tokens": 874,
+            "completion_tokens": 105
+          },
+          "payload_sha256": "892ccd8f07ce6a947225e5dd3e0e0a3e3ad225738f39f4b3899237fe3d6b7398",
+          "payload_bytes": 3774,
+          "requested_fields": [],
+          "schema": {
+            "$defs": {
+              "ClassificationEvidence": {
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": "integer"
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "page",
+                  "quote"
+                ],
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "detected_type": {
+                "enum": [
+                  "GST",
+                  "PAN",
+                  "BANK",
+                  "OTHER",
+                  "UNKNOWN",
+                  "AMBIGUOUS"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "$ref": "#/$defs/ClassificationEvidence"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "detected_type",
+              "evidence"
+            ],
+            "type": "object"
+          },
+          "completion_cap": 900,
+          "reasoning_effort": "low",
+          "provider_rate_limit": {
+            "category": "UNKNOWN",
+            "headers": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-remaining-requests": "99",
+              "x-ratelimit-reset-requests": "14m24s",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-tokens": "6976",
+              "x-ratelimit-reset-tokens": "7.68s"
+            },
+            "retry_after_seconds": 864.0,
+            "provider_error": {}
+          },
+          "finish_reason": "stop",
+          "content_chars": 264,
+          "content_sha256": "30015b5cfd3026dcde33db70b74ed17194f0ce0e6f509aa99b7e8a03af009e3d",
+          "reasoning_tokens": 13,
+          "elapsed_ms": 637.603900002432
+        }
+      ],
+      "complete": false,
+      "partial_cache_hit": false,
+      "cache_reason": "cold",
+      "retry_after_seconds": 0,
+      "retry_not_before": 0
+    }
+  },
+  {
+    "task": "V05_classification",
+    "model": "openai/gpt-oss-120b",
+    "elapsed_ms": 784.4378000008874,
+    "attempts": 1,
+    "result": {
+      "digest": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6",
+      "fields": {
+        "document_type": "gst_certificate"
+      },
+      "pages": {},
+      "raw_values": {},
+      "quotes": {},
+      "error": "Unknown or mixed document type",
+      "failure_type": "",
+      "method": "failed",
+      "strategies": {},
+      "ambiguity": {},
+      "candidate_counts": {},
+      "cache_hit": false,
+      "preview_reused": false,
+      "llm_calls": 1,
+      "llm_ms": 755.9362000029068,
+      "tokens": {
+        "prompt_tokens": 874,
+        "completion_tokens": 248
+      },
+      "provider": "",
+      "model": "",
+      "extractor_version": "",
+      "classification": "GST",
+      "classification_evidence": [
+        {
+          "source": "semantic",
+          "detected_type": "GST",
+          "page": 1,
+          "quote": "Annexure \u2014 Nilgiri Biopack Industries Private Limited\nDoc Ref NBI/GST/000017\nAnnexure to Registration Certificate"
+        },
+        {
+          "source": "semantic",
+          "detected_type": "GST",
+          "page": 2,
+          "quote": "Part A \u2014 Identity of the Registrant\nRegistration No.\n29AAFCN8013K1Z6\nName (Legal)\nNilgiri Biopack Industries Private Limited"
+        },
+        {
+          "source": "semantic",
+          "detected_type": "GST",
+          "page": 3,
+          "quote": "Part B \u2014 Place of Business and Validity\nPrincipal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -\n570999\nNature of Registration\nRegular"
+        }
+      ],
+      "candidates": {
+        "pan": [],
+        "gstin": [
+          {
+            "value": "29AAFCN8013K1Z6",
+            "page": 2,
+            "quote": "Registration No.\n29AAFCN8013K1Z6",
+            "role": "gstin",
+            "authoritative": true
+          }
+        ],
+        "ifsc": [],
+        "account_number": []
+      },
+      "deterministic_candidates": {
+        "legal_name": [
+          {
+            "value": "(Legal) Nilgiri Biopack Industries Private Limited",
+            "page": 2,
+            "quote": "Name (Legal)\nNilgiri Biopack Industries Private Limited",
+            "strategy": "inline"
+          },
+          {
+            "value": "(Trade) Nilgiri Biopack",
+            "page": 2,
+            "quote": "Name (Trade)\nNilgiri Biopack",
+            "strategy": "inline"
+          }
+        ],
+        "registered_address": [
+          {
+            "value": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+            "page": 3,
+            "quote": "Principal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+            "strategy": "adjacent"
+          }
+        ]
+      },
+      "semantic_candidates": [],
+      "rejected_claims": [],
+      "api_attempts": [
+        {
+          "attempt": 1,
+          "status": "response_received",
+          "usage": {
+            "prompt_tokens": 874,
+            "completion_tokens": 248
+          },
+          "payload_sha256": "70d0ef7e75affe4a5336192b5933a19b27f281499bcee9baaec33131749672f6",
+          "payload_bytes": 3775,
+          "requested_fields": [],
+          "schema": {
+            "$defs": {
+              "ClassificationEvidence": {
+                "additionalProperties": false,
+                "properties": {
+                  "page": {
+                    "type": "integer"
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "page",
+                  "quote"
+                ],
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "detected_type": {
+                "enum": [
+                  "GST",
+                  "PAN",
+                  "BANK",
+                  "OTHER",
+                  "UNKNOWN",
+                  "AMBIGUOUS"
+                ],
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "$ref": "#/$defs/ClassificationEvidence"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "detected_type",
+              "evidence"
+            ],
+            "type": "object"
+          },
+          "completion_cap": 900,
+          "reasoning_effort": "low",
+          "provider_rate_limit": {
+            "category": "UNKNOWN",
+            "headers": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-remaining-requests": "99",
+              "x-ratelimit-reset-requests": "14m24s",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-tokens": "6830",
+              "x-ratelimit-reset-tokens": "8.774s"
+            },
+            "retry_after_seconds": 864.0,
+            "provider_error": {}
+          },
+          "finish_reason": "stop",
+          "content_chars": 647,
+          "content_sha256": "1d15e7e65fc5d9814a9018235d5aab1319cb5ea1b3aa88b46003d3aee480319c",
+          "reasoning_tokens": 38,
+          "elapsed_ms": 755.9362000029068
+        }
+      ],
+      "complete": false,
+      "partial_cache_hit": false,
+      "cache_reason": "cold",
+      "retry_after_seconds": 0,
+      "retry_not_before": 0
+    }
+  },
+  {
+    "task": "B1_bank",
+    "model": "openai/gpt-oss-20b",
+    "elapsed_ms": 59891.21459999296,
+    "attempts": 1,
+    "result": {
+      "digest": "b0af0423e74d67ada4654d71a0b8ead86d778f9dcbfdd16701aecb17ff6d03e1",
+      "fields": {
+        "document_type": "bank_verification",
+        "account_holder_name": "BRAMBLEARC DEMO MOTORS PVT LTD",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Secunderabad Demo Branch",
+        "account_number": "000000000202",
+        "ifsc": "TEST0000202",
+        "account_type": "current account",
+        "micr": null,
+        "pan": null,
+        "certification_date": "2026-12-01"
+      },
+      "pages": {
+        "bank_name": 1,
+        "certification_date": 1,
+        "account_holder_name": 1,
+        "account_number": 1,
+        "account_type": 1,
+        "branch_name": 1,
+        "ifsc": 1
+      },
+      "raw_values": {
+        "bank_name": "VendorGuard Demo Bank",
+        "certification_date": "01-Dec-2026",
+        "account_holder_name": "BRAMBLEARC DEMO MOTORS PVT LTD",
+        "account_number": "000000000202",
+        "account_type": "current account",
+        "branch_name": "Secunderabad Demo Branch",
+        "ifsc": "TEST0000202"
+      },
+      "quotes": {
+        "bank_name": "VendorGuard Demo Bank",
+        "certification_date": "Date: 01-Dec-2026",
+        "account_holder_name": "This letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD",
+        "account_number": "The account maintained in the above name bears the number 000000000202",
+        "account_type": "who maintains a current account at our Secunderabad Demo Branch",
+        "branch_name": "Secunderabad Demo Branch",
+        "ifsc": "routing identifier is TEST0000202 (IFSC)"
+      },
+      "error": "",
+      "failure_type": "",
+      "method": "llm-assisted",
+      "strategies": {
+        "bank_name": "heading",
+        "certification_date": "inline",
+        "account_holder_name": "semantic",
+        "account_number": "semantic",
+        "account_type": "semantic",
+        "branch_name": "semantic",
+        "ifsc": "semantic"
+      },
+      "ambiguity": {},
+      "candidate_counts": {
+        "account_holder_name": 0,
+        "bank_name": 1,
+        "branch_name": 0,
+        "account_number": 0,
+        "ifsc": 0,
+        "account_type": 0,
+        "micr": 0,
+        "pan": 0,
+        "certification_date": 1
+      },
+      "cache_hit": false,
+      "preview_reused": false,
+      "llm_calls": 1,
+      "llm_ms": 59841.875099999015,
+      "tokens": {
+        "prompt_tokens": 670,
+        "completion_tokens": 198
+      },
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "extractor_version": "layout-5.3.schema-7",
+      "classification": "BANK",
+      "classification_evidence": [
+        {
+          "source": "deterministic",
+          "detected_type": "BANK",
+          "page": 1,
+          "quote": "VendorGuard Demo Bank"
+        }
+      ],
+      "candidates": {
+        "pan": [],
+        "gstin": [],
+        "ifsc": [
+          {
+            "value": "TEST0000202",
+            "page": 1,
+            "quote": "within this specimen scenario, the routing identifier is TEST0000202 (IFSC).",
+            "role": "ifsc",
+            "authoritative": true
+          }
+        ],
+        "account_number": [
+          {
+            "value": "000000000202",
+            "page": 1,
+            "quote": "The account maintained in the above name bears the number 000000000202. For electronic transfer",
+            "role": "account_number",
+            "authoritative": true
+          }
+        ]
+      },
+      "deterministic_candidates": {
+        "certification_date": [
+          {
+            "value": "01-Dec-2026",
+            "page": 1,
+            "quote": "Date: 01-Dec-2026",
+            "strategy": "inline"
+          }
+        ],
+        "bank_name": [
+          {
+            "value": "VendorGuard Demo Bank",
+            "page": 1,
+            "quote": "VendorGuard Demo Bank",
+            "strategy": "heading"
+          }
+        ]
+      },
+      "semantic_candidates": [
+        {
+          "source": "document",
+          "field": "account_holder_name",
+          "value": "BRAMBLEARC DEMO MOTORS PVT LTD",
+          "quote": "This letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "account_number",
+          "value": "000000000202",
+          "quote": "The account maintained in the above name bears the number 000000000202",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "account_type",
+          "value": "current account",
+          "quote": "who maintains a current account at our Secunderabad Demo Branch",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "branch_name",
+          "value": "Secunderabad Demo Branch",
+          "quote": "Secunderabad Demo Branch",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "ifsc",
+          "value": "TEST0000202",
+          "quote": "routing identifier is TEST0000202 (IFSC)",
+          "page": 1
+        }
+      ],
+      "rejected_claims": [],
+      "api_attempts": [
+        {
+          "attempt": 1,
+          "status": "response_received",
+          "usage": {
+            "prompt_tokens": 670,
+            "completion_tokens": 198
+          },
+          "payload_sha256": "18dcd73b8a12de3d784b7d3c5103d3afffdd5eba68c628482c1fd4241dba6d31",
+          "payload_bytes": 3118,
+          "requested_fields": [
+            "account_holder_name",
+            "account_number",
+            "account_type",
+            "branch_name",
+            "ifsc"
+          ],
+          "schema": {
+            "$defs": {
+              "RequestedClaim": {
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "account_holder_name",
+                      "account_number",
+                      "account_type",
+                      "branch_name",
+                      "ifsc"
+                    ],
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "value",
+                  "quote",
+                  "page"
+                ],
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "claims": {
+                "items": {
+                  "$ref": "#/$defs/RequestedClaim"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "claims"
+            ],
+            "type": "object"
+          },
+          "completion_cap": 2400,
+          "reasoning_effort": "low",
+          "provider_rate_limit": {
+            "category": "UNKNOWN",
+            "headers": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-remaining-requests": "98",
+              "x-ratelimit-reset-requests": "28m48s",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-tokens": "7225",
+              "x-ratelimit-reset-tokens": "5.812s"
+            },
+            "retry_after_seconds": 1728.0,
+            "provider_error": {}
+          },
+          "finish_reason": "stop",
+          "content_chars": 668,
+          "content_sha256": "d8eb0a22ce918d8453dc5a9be13367d079b18d749b450a12e6a0ae0a8c596043",
+          "reasoning_tokens": 15,
+          "elapsed_ms": 59841.875099999015
+        }
+      ],
+      "complete": true,
+      "partial_cache_hit": false,
+      "cache_reason": "cold",
+      "retry_after_seconds": 0,
+      "retry_not_before": 0
+    }
+  },
+  {
+    "task": "B1_bank",
+    "model": "openai/gpt-oss-120b",
+    "elapsed_ms": 1131.284900009632,
+    "attempts": 1,
+    "result": {
+      "digest": "b0af0423e74d67ada4654d71a0b8ead86d778f9dcbfdd16701aecb17ff6d03e1",
+      "fields": {
+        "document_type": "bank_verification",
+        "account_holder_name": "BRAMBLEARC DEMO MOTORS PVT LTD",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Secunderabad Demo Branch",
+        "account_number": "000000000202",
+        "ifsc": "TEST0000202",
+        "account_type": null,
+        "micr": null,
+        "pan": null,
+        "certification_date": "2026-12-01"
+      },
+      "pages": {
+        "bank_name": 1,
+        "certification_date": 1,
+        "account_holder_name": 1,
+        "account_number": 1,
+        "branch_name": 1,
+        "ifsc": 1
+      },
+      "raw_values": {
+        "bank_name": "VendorGuard Demo Bank",
+        "certification_date": "01-Dec-2026",
+        "account_holder_name": "BRAMBLEARC DEMO MOTORS PVT LTD",
+        "account_number": "000000000202",
+        "branch_name": "Secunderabad Demo Branch",
+        "ifsc": "TEST0000202"
+      },
+      "quotes": {
+        "bank_name": "VendorGuard Demo Bank",
+        "certification_date": "Date: 01-Dec-2026",
+        "account_holder_name": "records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD,",
+        "account_number": "The account maintained in the above name bears the number 000000000202.",
+        "branch_name": "Secunderabad Demo Branch",
+        "ifsc": "routing identifier is TEST0000202 (IFSC)."
+      },
+      "error": "account_type: missing",
+      "failure_type": "UNCERTAIN",
+      "method": "llm-assisted",
+      "strategies": {
+        "bank_name": "heading",
+        "certification_date": "inline",
+        "account_holder_name": "semantic",
+        "account_number": "semantic",
+        "branch_name": "semantic",
+        "ifsc": "semantic"
+      },
+      "ambiguity": {
+        "account_type": "missing"
+      },
+      "candidate_counts": {
+        "account_holder_name": 0,
+        "bank_name": 1,
+        "branch_name": 0,
+        "account_number": 0,
+        "ifsc": 0,
+        "account_type": 0,
+        "micr": 0,
+        "pan": 0,
+        "certification_date": 1
+      },
+      "cache_hit": false,
+      "preview_reused": false,
+      "llm_calls": 1,
+      "llm_ms": 1089.5354999956908,
+      "tokens": {
+        "prompt_tokens": 670,
+        "completion_tokens": 466
+      },
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "extractor_version": "layout-5.3.schema-7",
+      "classification": "BANK",
+      "classification_evidence": [
+        {
+          "source": "deterministic",
+          "detected_type": "BANK",
+          "page": 1,
+          "quote": "VendorGuard Demo Bank"
+        }
+      ],
+      "candidates": {
+        "pan": [],
+        "gstin": [],
+        "ifsc": [
+          {
+            "value": "TEST0000202",
+            "page": 1,
+            "quote": "within this specimen scenario, the routing identifier is TEST0000202 (IFSC).",
+            "role": "ifsc",
+            "authoritative": true
+          }
+        ],
+        "account_number": [
+          {
+            "value": "000000000202",
+            "page": 1,
+            "quote": "The account maintained in the above name bears the number 000000000202. For electronic transfer",
+            "role": "account_number",
+            "authoritative": true
+          }
+        ]
+      },
+      "deterministic_candidates": {
+        "certification_date": [
+          {
+            "value": "01-Dec-2026",
+            "page": 1,
+            "quote": "Date: 01-Dec-2026",
+            "strategy": "inline"
+          }
+        ],
+        "bank_name": [
+          {
+            "value": "VendorGuard Demo Bank",
+            "page": 1,
+            "quote": "VendorGuard Demo Bank",
+            "strategy": "heading"
+          }
+        ]
+      },
+      "semantic_candidates": [
+        {
+          "source": "document",
+          "field": "account_holder_name",
+          "value": "BRAMBLEARC DEMO MOTORS PVT LTD",
+          "quote": "records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD,",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "account_number",
+          "value": "000000000202",
+          "quote": "The account maintained in the above name bears the number 000000000202.",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "account_type",
+          "value": "Current",
+          "quote": "who maintains a current account at our Secunderabad Demo Branch.",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "branch_name",
+          "value": "Secunderabad Demo Branch",
+          "quote": "Secunderabad Demo Branch",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "ifsc",
+          "value": "TEST0000202",
+          "quote": "routing identifier is TEST0000202 (IFSC).",
+          "page": 1
+        }
+      ],
+      "rejected_claims": [
+        {
+          "field": "account_type",
+          "stage": "source_evidence_validation",
+          "reason": "VALUE_NOT_IN_QUOTE"
+        }
+      ],
+      "api_attempts": [
+        {
+          "attempt": 1,
+          "status": "response_received",
+          "usage": {
+            "prompt_tokens": 670,
+            "completion_tokens": 466
+          },
+          "payload_sha256": "f0d6e5ce00a4a45fb04ad02d2e44f14e29223600a267b46a8551f66ada73fa68",
+          "payload_bytes": 3119,
+          "requested_fields": [
+            "account_holder_name",
+            "account_number",
+            "account_type",
+            "branch_name",
+            "ifsc"
+          ],
+          "schema": {
+            "$defs": {
+              "RequestedClaim": {
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "account_holder_name",
+                      "account_number",
+                      "account_type",
+                      "branch_name",
+                      "ifsc"
+                    ],
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "value",
+                  "quote",
+                  "page"
+                ],
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "claims": {
+                "items": {
+                  "$ref": "#/$defs/RequestedClaim"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "claims"
+            ],
+            "type": "object"
+          },
+          "completion_cap": 2400,
+          "reasoning_effort": "low",
+          "provider_rate_limit": {
+            "category": "UNKNOWN",
+            "headers": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-remaining-requests": "98",
+              "x-ratelimit-reset-requests": "28m48s",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-tokens": "7082",
+              "x-ratelimit-reset-tokens": "6.885s"
+            },
+            "retry_after_seconds": 1728.0,
+            "provider_error": {}
+          },
+          "finish_reason": "stop",
+          "content_chars": 870,
+          "content_sha256": "c481ba73f0fa6afb7a643e33b51b471a95cfea31dfcd576fd25cfaa154a30e8a",
+          "reasoning_tokens": 201,
+          "elapsed_ms": 1089.5354999956908
+        }
+      ],
+      "complete": false,
+      "partial_cache_hit": false,
+      "cache_reason": "cold",
+      "retry_after_seconds": 0,
+      "retry_not_before": 0
+    }
+  },
+  {
+    "task": "B1_onboarding",
+    "model": "openai/gpt-oss-20b",
+    "elapsed_ms": 179.74410000897478,
+    "attempts": 0,
+    "result": {
+      "run_id": "df2696c9753e46be9b0724a5351ac508",
+      "application_id": "0d96a8de96504f93bdad42298be1ccda",
+      "status": "APPROVED",
+      "message": "Application 0d96a8de96504f93bdad42298be1ccda, version 1. Offline checks passed. Vendor reference: 020ef4fa45204e4a85f60201b6ccf98c.",
+      "rules": [
+        {
+          "rule_id": "FORM",
+          "stage": "Intake",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Required fields present",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "gst_certificate",
+          "stage": "PDF",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "deterministic",
+          "explanation": "Expected gst_certificate, detected gst_certificate",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "pan_document",
+          "stage": "PDF",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "deterministic",
+          "explanation": "Expected pan_document, detected pan_document",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "bank_verification",
+          "stage": "PDF",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "llm-assisted",
+          "explanation": "Expected bank_verification, detected bank_verification",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "email",
+          "stage": "Format",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "email: [^@\\s.]+(?:\\.[^@\\s.]+)*@[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "phone_number",
+          "stage": "Format",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Optional phone omitted",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "pan",
+          "stage": "Format",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "pan: [A-Z]{3}C[A-Z][0-9]{4}[A-Z]",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "ifsc",
+          "stage": "Format",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "ifsc: [A-Z]{4}0[A-Z0-9]{6}",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "account_number",
+          "stage": "Format",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "account_number: [0-9]{8,18}",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "entity_type",
+          "stage": "Format",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "entity_type: private limited company",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "account_type",
+          "stage": "Format",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "account_type: current",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GSTIN",
+          "stage": "Format",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "GSTIN summary; detailed jurisdiction/structure/checksum/corporate-PAN checks recorded separately",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GSTIN_STRUCTURE",
+          "stage": "GSTIN",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "GSTIN must have the 15-character registration structure, entity sequence and Z marker.",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GSTIN_JURISDICTION",
+          "stage": "GSTIN",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "36",
+          "explanation": "GSTIN jurisdiction must be in the documented current Indian GST jurisdiction reference (not foreign/historical/unknown codes).",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GSTIN_CHECKSUM",
+          "stage": "GSTIN",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "GSTIN base-36 check digit must match the preceding fourteen characters.",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GSTIN_EMBEDDED_PAN",
+          "stage": "GSTIN",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "GSTIN embedded PAN must have the corporate-PAN structure with fourth letter C; identity consistency is checked separately.",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "BANKING_ELIGIBILITY_REVIEW",
+          "stage": "Eligibility",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Current account is eligible",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "REGISTRATION",
+          "stage": "Format",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Regular GST registration",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "REGISTRATION_ELIGIBILITY_REVIEW",
+          "stage": "Eligibility",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Regular registration is eligible",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "date_of_incorporation",
+          "stage": "Dates",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "2019-03-12",
+          "explanation": "date_of_incorporation (ISO date and chronology)",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "valid_from",
+          "stage": "Dates",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "2022-04-01",
+          "explanation": "valid_from (ISO date and chronology)",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "issue_date",
+          "stage": "Dates",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "2022-04-01",
+          "explanation": "issue_date (ISO date and chronology)",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "valid_to",
+          "stage": "Dates",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "Not supplied",
+          "explanation": "valid_to (ISO date and chronology)",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "certification_date",
+          "stage": "Dates",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "2026-12-01",
+          "explanation": "certification_date (ISO date and chronology)",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GSTIN_DOCUMENT_MISMATCH",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "36ZZZCB0002B1Z1 vs 36ZZZCB0002B1Z1",
+          "explanation": "Form gstin vs gst_certificate gstin",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GST_NAME",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "bramblearc demo motors private limited vs bramblearc demo motors private limited",
+          "explanation": "Form legal_name vs gst_certificate legal_name",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "TRADE",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "bramblearc demo vs bramblearc demo",
+          "explanation": "Form trade_name vs gst_certificate trade_name",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "ENTITY",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "private limited company vs private limited company",
+          "explanation": "Form entity_type vs gst_certificate constitution_of_business",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "ADDRESS",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "unit b fictional industrial estate hyderabad telangana india fictional vs unit b fictional industrial estate hyderabad telangana india fictional",
+          "explanation": "Form registered_address vs gst_certificate registered_address",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "PAN_DOCUMENT_MISMATCH",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "ZZZCB0002B vs ZZZCB0002B",
+          "explanation": "Form pan vs pan_document pan",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "PAN_NAME",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "bramblearc demo motors private limited vs bramblearc demo motors private limited",
+          "explanation": "Form legal_name vs pan_document legal_name",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "INCORPORATION",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "2019-03-12 vs 2019-03-12",
+          "explanation": "Form date_of_incorporation vs pan_document date_of_incorporation",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "BANK_HOLDER",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "bramblearc demo motors private limited vs bramblearc demo motors private limited",
+          "explanation": "Form legal_name vs bank_verification account_holder_name",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "ACCOUNT_HOLDER_NAME_MATCH",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "bramblearc demo motors private limited vs bramblearc demo motors private limited",
+          "explanation": "Form account_holder_name vs bank_verification account_holder_name",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "ACCOUNT_NUMBER_MATCH",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "****0202 vs ****0202",
+          "explanation": "Form account_number vs bank_verification account_number",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "BANK_NAME_MATCH",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "vendorguard demo bank vs vendorguard demo bank",
+          "explanation": "Form bank_name vs bank_verification bank_name",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "BRANCH_NAME_MATCH",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "secunderabad demo branch vs secunderabad demo branch",
+          "explanation": "Form branch_name vs bank_verification branch_name",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "IFSC_MATCH",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "TEST0000202 vs TEST0000202",
+          "explanation": "Form ifsc vs bank_verification ifsc",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "ACCOUNT_TYPE_MATCH",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "current vs current",
+          "explanation": "Form account_type vs bank_verification account_type",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GSTIN_FORM_PAN",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Embedded PAN in both GSTINs vs form",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "GSTIN_PAN_DOCUMENT_MISMATCH",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Embedded PAN in both GSTINs vs PAN document",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "BANK_PAN",
+          "stage": "Compare",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Bank PAN if supplied",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "CROSS_GST_PAN_NAME",
+          "stage": "Cross-document",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "Match",
+          "explanation": "Independent GST legal name vs PAN legal name",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "CROSS_GST_BANK_NAME",
+          "stage": "Cross-document",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "Match",
+          "explanation": "Independent GST legal name vs bank holder",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "VENDOR_CONFIRMATION",
+          "stage": "Confirmation",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Trusted declared-form submission (legacy interface).",
+          "required_action": "",
+          "basis": "declaration",
+          "issues": []
+        },
+        {
+          "rule_id": "DUPLICATE_GSTIN",
+          "stage": "Screen",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "No separate approved registration with the same GSTIN",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "SHARED_BANK_ACCOUNT",
+          "stage": "Screen",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "No shared banking conflict",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "APPROVED_IDENTITY_CHANGE",
+          "stage": "Screen",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "Approved application identity unchanged",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "MASTER",
+          "stage": "Screen",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "State-dependent controls evaluated individually",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "PAN_MULTIPLE_GSTIN",
+          "stage": "Screen",
+          "result": "NOT_APPLICABLE",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "No other GST registration with this PAN; relationship review is not applicable.",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "PROHIBITED_IDENTITY",
+          "stage": "Policy",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "No fictional internal policy match",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "PROHIBITED_IDENTITY_REVIEW",
+          "stage": "Policy",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "No unresolved partial fictional registry relationship",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "REVIEWER_ACTIONS",
+          "stage": "Review",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "No outstanding reviewer-requested correction",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        },
+        {
+          "rule_id": "REVIEWER_POLICY",
+          "stage": "Review",
+          "result": "PASS",
+          "severity": "info",
+          "evidence": "",
+          "explanation": "No reviewer-confirmed blocking policy",
+          "required_action": "",
+          "basis": "independent",
+          "issues": []
+        }
+      ],
+      "version": 1,
+      "review_type": null,
+      "reason_codes": [],
+      "vendor_id": "020ef4fa45204e4a85f60201b6ccf98c",
+      "replayed": false,
+      "issues": [],
+      "resolution_categories": [],
+      "technical_status": "completed"
+    }
+  },
+  {
+    "task": "B1_warm",
+    "model": "openai/gpt-oss-20b",
+    "elapsed_ms": 7.238399994093925,
+    "attempts": 0,
+    "result": {
+      "digest": "b0af0423e74d67ada4654d71a0b8ead86d778f9dcbfdd16701aecb17ff6d03e1",
+      "fields": {
+        "document_type": "bank_verification",
+        "account_holder_name": "BRAMBLEARC DEMO MOTORS PVT LTD",
+        "bank_name": "VendorGuard Demo Bank",
+        "branch_name": "Secunderabad Demo Branch",
+        "account_number": "000000000202",
+        "ifsc": "TEST0000202",
+        "account_type": "current account",
+        "micr": null,
+        "pan": null,
+        "certification_date": "2026-12-01"
+      },
+      "pages": {
+        "bank_name": 1,
+        "certification_date": 1,
+        "account_holder_name": 1,
+        "account_number": 1,
+        "account_type": 1,
+        "branch_name": 1,
+        "ifsc": 1
+      },
+      "raw_values": {
+        "bank_name": "VendorGuard Demo Bank",
+        "certification_date": "01-Dec-2026",
+        "account_holder_name": "BRAMBLEARC DEMO MOTORS PVT LTD",
+        "account_number": "000000000202",
+        "account_type": "current account",
+        "branch_name": "Secunderabad Demo Branch",
+        "ifsc": "TEST0000202"
+      },
+      "quotes": {
+        "bank_name": "VendorGuard Demo Bank",
+        "certification_date": "Date: 01-Dec-2026",
+        "account_holder_name": "This letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD",
+        "account_number": "The account maintained in the above name bears the number 000000000202",
+        "account_type": "who maintains a current account at our Secunderabad Demo Branch",
+        "branch_name": "Secunderabad Demo Branch",
+        "ifsc": "routing identifier is TEST0000202 (IFSC)"
+      },
+      "error": "",
+      "failure_type": "",
+      "method": "llm-assisted",
+      "strategies": {
+        "bank_name": "heading",
+        "certification_date": "inline",
+        "account_holder_name": "semantic",
+        "account_number": "semantic",
+        "account_type": "semantic",
+        "branch_name": "semantic",
+        "ifsc": "semantic"
+      },
+      "ambiguity": {},
+      "candidate_counts": {
+        "account_holder_name": 0,
+        "bank_name": 1,
+        "branch_name": 0,
+        "account_number": 0,
+        "ifsc": 0,
+        "account_type": 0,
+        "micr": 0,
+        "pan": 0,
+        "certification_date": 1
+      },
+      "cache_hit": true,
+      "preview_reused": false,
+      "llm_calls": 0,
+      "llm_ms": 0,
+      "tokens": null,
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "extractor_version": "layout-5.3.schema-7",
+      "classification": "BANK",
+      "classification_evidence": [
+        {
+          "source": "deterministic",
+          "detected_type": "BANK",
+          "page": 1,
+          "quote": "VendorGuard Demo Bank"
+        }
+      ],
+      "candidates": {
+        "pan": [],
+        "gstin": [],
+        "ifsc": [
+          {
+            "value": "TEST0000202",
+            "page": 1,
+            "quote": "within this specimen scenario, the routing identifier is TEST0000202 (IFSC).",
+            "role": "ifsc",
+            "authoritative": true
+          }
+        ],
+        "account_number": [
+          {
+            "value": "000000000202",
+            "page": 1,
+            "quote": "The account maintained in the above name bears the number 000000000202. For electronic transfer",
+            "role": "account_number",
+            "authoritative": true
+          }
+        ]
+      },
+      "deterministic_candidates": {
+        "certification_date": [
+          {
+            "value": "01-Dec-2026",
+            "page": 1,
+            "quote": "Date: 01-Dec-2026",
+            "strategy": "inline"
+          }
+        ],
+        "bank_name": [
+          {
+            "value": "VendorGuard Demo Bank",
+            "page": 1,
+            "quote": "VendorGuard Demo Bank",
+            "strategy": "heading"
+          }
+        ]
+      },
+      "semantic_candidates": [
+        {
+          "source": "document",
+          "field": "account_holder_name",
+          "value": "BRAMBLEARC DEMO MOTORS PVT LTD",
+          "quote": "This letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "account_number",
+          "value": "000000000202",
+          "quote": "The account maintained in the above name bears the number 000000000202",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "account_type",
+          "value": "current account",
+          "quote": "who maintains a current account at our Secunderabad Demo Branch",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "branch_name",
+          "value": "Secunderabad Demo Branch",
+          "quote": "Secunderabad Demo Branch",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "ifsc",
+          "value": "TEST0000202",
+          "quote": "routing identifier is TEST0000202 (IFSC)",
+          "page": 1
+        }
+      ],
+      "rejected_claims": [],
+      "api_attempts": [],
+      "complete": true,
+      "partial_cache_hit": false,
+      "cache_reason": "validated_complete",
+      "retry_after_seconds": 0.0,
+      "retry_not_before": 0.0
+    }
+  },
+  {
+    "task": "V04_targeted",
+    "model": "openai/gpt-oss-20b",
+    "elapsed_ms": 59113.51000001014,
+    "attempts": 1,
+    "result": {
+      "claims": [
+        {
+          "field": "bank_name",
+          "value": "THAR UNITY BANK",
+          "quote": "THAR UNITY BANK",
+          "page": 1,
+          "accepted_value": "THAR UNITY BANK"
+        }
+      ],
+      "document": {
+        "digest": "",
+        "fields": {},
+        "pages": {},
+        "raw_values": {},
+        "quotes": {},
+        "error": "",
+        "failure_type": "",
+        "method": "failed",
+        "strategies": {},
+        "ambiguity": {},
+        "candidate_counts": {},
+        "cache_hit": false,
+        "preview_reused": false,
+        "llm_calls": 1,
+        "llm_ms": 59084.95340000081,
+        "tokens": {
+          "prompt_tokens": 579,
+          "completion_tokens": 70
+        },
+        "provider": "",
+        "model": "",
+        "extractor_version": "",
+        "classification": "AMBIGUOUS",
+        "classification_evidence": [],
+        "candidates": {},
+        "deterministic_candidates": {},
+        "semantic_candidates": [],
+        "rejected_claims": [],
+        "api_attempts": [
+          {
+            "attempt": 1,
+            "status": "response_received",
+            "usage": {
+              "prompt_tokens": 579,
+              "completion_tokens": 70
+            },
+            "payload_sha256": "35633a7bdea3342638e9294dcbba88e878e960cf1e4bcf323745b3e938b06abc",
+            "payload_bytes": 2566,
+            "requested_fields": [
+              "bank_name"
+            ],
+            "schema": {
+              "$defs": {
+                "RequestedClaim": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "enum": [
+                        "bank_name"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "quote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "page": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "value",
+                    "quote",
+                    "page"
+                  ],
+                  "type": "object"
+                }
+              },
+              "additionalProperties": false,
+              "properties": {
+                "claims": {
+                  "items": {
+                    "$ref": "#/$defs/RequestedClaim"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "claims"
+              ],
+              "type": "object"
+            },
+            "completion_cap": 1800,
+            "reasoning_effort": "low",
+            "provider_rate_limit": {
+              "category": "UNKNOWN",
+              "headers": {
+                "x-ratelimit-limit-requests": "100",
+                "x-ratelimit-remaining-requests": "97",
+                "x-ratelimit-reset-requests": "43m12s",
+                "x-ratelimit-limit-tokens": "8000",
+                "x-ratelimit-remaining-tokens": "7223",
+                "x-ratelimit-reset-tokens": "5.827s"
+              },
+              "retry_after_seconds": 2592.0,
+              "provider_error": {}
+            },
+            "finish_reason": "stop",
+            "content_chars": 95,
+            "content_sha256": "ab2063de1e8b08991c697e9d13c65645a9d1d380d972d4f7bc19593f2de17384",
+            "reasoning_tokens": 29,
+            "elapsed_ms": 59084.95340000081
+          }
+        ],
+        "complete": false,
+        "partial_cache_hit": false,
+        "cache_reason": "cold",
+        "retry_after_seconds": 0,
+        "retry_not_before": 0
+      }
+    }
+  },
+  {
+    "task": "V04_targeted",
+    "model": "openai/gpt-oss-120b",
+    "elapsed_ms": 1156.5308999997796,
+    "attempts": 1,
+    "result": {
+      "claims": [
+        {
+          "field": "bank_name",
+          "value": "THAR UNITY BANK",
+          "quote": "THAR UNITY BANK",
+          "page": 1,
+          "accepted_value": "THAR UNITY BANK"
+        }
+      ],
+      "document": {
+        "digest": "",
+        "fields": {},
+        "pages": {},
+        "raw_values": {},
+        "quotes": {},
+        "error": "",
+        "failure_type": "",
+        "method": "failed",
+        "strategies": {},
+        "ambiguity": {},
+        "candidate_counts": {},
+        "cache_hit": false,
+        "preview_reused": false,
+        "llm_calls": 1,
+        "llm_ms": 1140.3206999966642,
+        "tokens": {
+          "prompt_tokens": 579,
+          "completion_tokens": 94
+        },
+        "provider": "",
+        "model": "",
+        "extractor_version": "",
+        "classification": "AMBIGUOUS",
+        "classification_evidence": [],
+        "candidates": {},
+        "deterministic_candidates": {},
+        "semantic_candidates": [],
+        "rejected_claims": [],
+        "api_attempts": [
+          {
+            "attempt": 1,
+            "status": "response_received",
+            "usage": {
+              "prompt_tokens": 579,
+              "completion_tokens": 94
+            },
+            "payload_sha256": "6a1829861f5299cd4c4d7708ba07bfd6051570e1a29ad3838496fc2c446cd927",
+            "payload_bytes": 2567,
+            "requested_fields": [
+              "bank_name"
+            ],
+            "schema": {
+              "$defs": {
+                "RequestedClaim": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "enum": [
+                        "bank_name"
+                      ]
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "quote": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "page": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "value",
+                    "quote",
+                    "page"
+                  ],
+                  "type": "object"
+                }
+              },
+              "additionalProperties": false,
+              "properties": {
+                "claims": {
+                  "items": {
+                    "$ref": "#/$defs/RequestedClaim"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "claims"
+              ],
+              "type": "object"
+            },
+            "completion_cap": 1800,
+            "reasoning_effort": "low",
+            "provider_rate_limit": {
+              "category": "UNKNOWN",
+              "headers": {
+                "x-ratelimit-limit-requests": "100",
+                "x-ratelimit-remaining-requests": "97",
+                "x-ratelimit-reset-requests": "43m12s",
+                "x-ratelimit-limit-tokens": "8000",
+                "x-ratelimit-remaining-tokens": "7095",
+                "x-ratelimit-reset-tokens": "6.787s"
+              },
+              "retry_after_seconds": 2592.0,
+              "provider_error": {}
+            },
+            "finish_reason": "stop",
+            "content_chars": 145,
+            "content_sha256": "eacd6ddbbd203924a19eb4128c218c65e396c4732adb12c39b2d601b1f6f681a",
+            "reasoning_tokens": 33,
+            "elapsed_ms": 1140.3206999966642
+          }
+        ],
+        "complete": false,
+        "partial_cache_hit": false,
+        "cache_reason": "cold",
+        "retry_after_seconds": 0,
+        "retry_not_before": 0
+      }
+    }
+  },
+  {
+    "task": "V03_difficult",
+    "model": "openai/gpt-oss-20b",
+    "elapsed_ms": 59513.478799999575,
+    "attempts": 1,
+    "result": {
+      "digest": "cd8f25042e5925ba23ea720114e697c54086a0aa8b072d64109464066574afa5",
+      "fields": {
+        "document_type": "bank_verification",
+        "account_holder_name": null,
+        "bank_name": "Eastern Delta Co-operative Bank",
+        "branch_name": "Lavanhrad New Town\nSector 7",
+        "account_number": "0923100045678",
+        "ifsc": null,
+        "account_type": "Current Account",
+        "micr": "700999014",
+        "pan": null,
+        "certification_date": null
+      },
+      "pages": {
+        "account_number": 1,
+        "micr": 1,
+        "account_type": 1,
+        "bank_name": 1,
+        "branch_name": 1
+      },
+      "raw_values": {
+        "account_number": "0923100045678",
+        "micr": "700999014",
+        "account_type": "Current Account",
+        "bank_name": "Eastern Delta Co-operative Bank",
+        "branch_name": "Lavanhrad New Town\nSector 7"
+      },
+      "quotes": {
+        "account_number": "Account No.\n0923100045678",
+        "micr": "MICR\n700999014",
+        "account_type": "Product\nCurrent Account",
+        "bank_name": "Eastern Delta Co-operative Bank",
+        "branch_name": "Home Branch\nLavanhrad New Town\nSector 7"
+      },
+      "error": "account_holder_name: missing; ifsc: missing",
+      "failure_type": "UNCERTAIN",
+      "method": "llm-assisted",
+      "strategies": {
+        "account_number": "adjacent",
+        "micr": "adjacent",
+        "account_type": "semantic",
+        "bank_name": "semantic",
+        "branch_name": "semantic"
+      },
+      "ambiguity": {
+        "account_holder_name": "missing",
+        "ifsc": "missing"
+      },
+      "candidate_counts": {
+        "account_holder_name": 0,
+        "bank_name": 0,
+        "branch_name": 0,
+        "account_number": 1,
+        "ifsc": 0,
+        "account_type": 0,
+        "micr": 1,
+        "pan": 0,
+        "certification_date": 0
+      },
+      "cache_hit": false,
+      "preview_reused": false,
+      "llm_calls": 1,
+      "llm_ms": 59455.253399995854,
+      "tokens": {
+        "prompt_tokens": 592,
+        "completion_tokens": 186
+      },
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "extractor_version": "layout-5.3.schema-7",
+      "classification": "BANK",
+      "classification_evidence": [
+        {
+          "source": "deterministic",
+          "detected_type": "BANK",
+          "page": 1,
+          "quote": "Eastern Delta Co-operative Bank"
+        }
+      ],
+      "candidates": {
+        "pan": [],
+        "gstin": [],
+        "ifsc": [
+          {
+            "value": "EDCB0000092",
+            "page": 1,
+            "quote": "IFS Code\nEDCB0000092",
+            "role": "irrelevant_or_unresolved",
+            "authoritative": false
+          }
+        ],
+        "account_number": [
+          {
+            "value": "0923100045678",
+            "page": 1,
+            "quote": "Account No.\n0923100045678",
+            "role": "account_number",
+            "authoritative": true
+          },
+          {
+            "value": "700999014",
+            "page": 1,
+            "quote": "MICR\n700999014",
+            "role": "irrelevant_or_unresolved",
+            "authoritative": false
+          },
+          {
+            "value": "44019283",
+            "page": 1,
+            "quote": "Customer ID: 44019283   |   Helpline: 1800 000 0092",
+            "role": "irrelevant_or_unresolved",
+            "authoritative": false
+          }
+        ]
+      },
+      "deterministic_candidates": {
+        "account_number": [
+          {
+            "value": "0923100045678",
+            "page": 1,
+            "quote": "Account No.\n0923100045678",
+            "strategy": "adjacent"
+          }
+        ],
+        "micr": [
+          {
+            "value": "700999014",
+            "page": 1,
+            "quote": "MICR\n700999014",
+            "strategy": "adjacent"
+          }
+        ]
+      },
+      "semantic_candidates": [
+        {
+          "source": "document",
+          "field": "account_holder_name",
+          "value": "Sundarban Agrotech and Cold Chain Solutions Private Limited",
+          "quote": "Title of Account\nSundarban Agrotech and Cold Chain Solutions Private Limited",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "account_type",
+          "value": "Current Account",
+          "quote": "Product\nCurrent Account",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "bank_name",
+          "value": "Eastern Delta Co-operative Bank",
+          "quote": "Eastern Delta Co-operative Bank",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "branch_name",
+          "value": "Lavanhrad New Town\nSector 7",
+          "quote": "Home Branch\nLavanhrad New Town\nSector 7",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "ifsc",
+          "value": "EDCB0000092",
+          "quote": "IFS Code\nEDCB0000092",
+          "page": 1
+        }
+      ],
+      "rejected_claims": [
+        {
+          "field": "account_holder_name",
+          "stage": "source_evidence_validation",
+          "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+        },
+        {
+          "field": "ifsc",
+          "stage": "source_evidence_validation",
+          "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+        }
+      ],
+      "api_attempts": [
+        {
+          "attempt": 1,
+          "status": "response_received",
+          "usage": {
+            "prompt_tokens": 592,
+            "completion_tokens": 186
+          },
+          "payload_sha256": "72ca9eb40b186b6d77225f0626c345873b78b0574e4f24de6dca96a3912ff3fd",
+          "payload_bytes": 2624,
+          "requested_fields": [
+            "account_holder_name",
+            "account_type",
+            "bank_name",
+            "branch_name",
+            "ifsc"
+          ],
+          "schema": {
+            "$defs": {
+              "RequestedClaim": {
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "account_holder_name",
+                      "account_type",
+                      "bank_name",
+                      "branch_name",
+                      "ifsc"
+                    ],
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "value",
+                  "quote",
+                  "page"
+                ],
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "claims": {
+                "items": {
+                  "$ref": "#/$defs/RequestedClaim"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "claims"
+            ],
+            "type": "object"
+          },
+          "completion_cap": 2400,
+          "reasoning_effort": "low",
+          "provider_rate_limit": {
+            "category": "UNKNOWN",
+            "headers": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-remaining-requests": "96",
+              "x-ratelimit-reset-requests": "57m36s",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-tokens": "7210",
+              "x-ratelimit-reset-tokens": "5.925s"
+            },
+            "retry_after_seconds": 3456.0,
+            "provider_error": {}
+          },
+          "finish_reason": "stop",
+          "content_chars": 625,
+          "content_sha256": "456b4e69530aee77ec0fb6fff9835017dd64ac5b0e177c27189df049ffa56664",
+          "reasoning_tokens": 11,
+          "elapsed_ms": 59455.253399995854
+        }
+      ],
+      "complete": false,
+      "partial_cache_hit": false,
+      "cache_reason": "cold",
+      "retry_after_seconds": 0,
+      "retry_not_before": 0
+    }
+  },
+  {
+    "task": "V03_difficult",
+    "model": "openai/gpt-oss-120b",
+    "elapsed_ms": 1357.272599998396,
+    "attempts": 1,
+    "result": {
+      "digest": "cd8f25042e5925ba23ea720114e697c54086a0aa8b072d64109464066574afa5",
+      "fields": {
+        "document_type": "bank_verification",
+        "account_holder_name": null,
+        "bank_name": "Eastern Delta Co-operative Bank",
+        "branch_name": "Lavanhrad New Town",
+        "account_number": "0923100045678",
+        "ifsc": null,
+        "account_type": "Current Account",
+        "micr": "700999014",
+        "pan": null,
+        "certification_date": null
+      },
+      "pages": {
+        "account_number": 1,
+        "micr": 1,
+        "account_type": 1,
+        "bank_name": 1,
+        "branch_name": 1
+      },
+      "raw_values": {
+        "account_number": "0923100045678",
+        "micr": "700999014",
+        "account_type": "Current Account",
+        "bank_name": "Eastern Delta Co-operative Bank",
+        "branch_name": "Lavanhrad New Town"
+      },
+      "quotes": {
+        "account_number": "Account No.\n0923100045678",
+        "micr": "MICR\n700999014",
+        "account_type": "Product\nCurrent Account",
+        "bank_name": "Eastern Delta Co-operative Bank",
+        "branch_name": "Home Branch\nLavanhrad New Town"
+      },
+      "error": "account_holder_name: missing; ifsc: missing",
+      "failure_type": "UNCERTAIN",
+      "method": "llm-assisted",
+      "strategies": {
+        "account_number": "adjacent",
+        "micr": "adjacent",
+        "account_type": "semantic",
+        "bank_name": "semantic",
+        "branch_name": "semantic"
+      },
+      "ambiguity": {
+        "account_holder_name": "missing",
+        "ifsc": "missing"
+      },
+      "candidate_counts": {
+        "account_holder_name": 0,
+        "bank_name": 0,
+        "branch_name": 0,
+        "account_number": 1,
+        "ifsc": 0,
+        "account_type": 0,
+        "micr": 1,
+        "pan": 0,
+        "certification_date": 0
+      },
+      "cache_hit": false,
+      "preview_reused": false,
+      "llm_calls": 1,
+      "llm_ms": 1326.91160000104,
+      "tokens": {
+        "prompt_tokens": 592,
+        "completion_tokens": 381
+      },
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "extractor_version": "layout-5.3.schema-7",
+      "classification": "BANK",
+      "classification_evidence": [
+        {
+          "source": "deterministic",
+          "detected_type": "BANK",
+          "page": 1,
+          "quote": "Eastern Delta Co-operative Bank"
+        }
+      ],
+      "candidates": {
+        "pan": [],
+        "gstin": [],
+        "ifsc": [
+          {
+            "value": "EDCB0000092",
+            "page": 1,
+            "quote": "IFS Code\nEDCB0000092",
+            "role": "irrelevant_or_unresolved",
+            "authoritative": false
+          }
+        ],
+        "account_number": [
+          {
+            "value": "0923100045678",
+            "page": 1,
+            "quote": "Account No.\n0923100045678",
+            "role": "account_number",
+            "authoritative": true
+          },
+          {
+            "value": "700999014",
+            "page": 1,
+            "quote": "MICR\n700999014",
+            "role": "irrelevant_or_unresolved",
+            "authoritative": false
+          },
+          {
+            "value": "44019283",
+            "page": 1,
+            "quote": "Customer ID: 44019283   |   Helpline: 1800 000 0092",
+            "role": "irrelevant_or_unresolved",
+            "authoritative": false
+          }
+        ]
+      },
+      "deterministic_candidates": {
+        "account_number": [
+          {
+            "value": "0923100045678",
+            "page": 1,
+            "quote": "Account No.\n0923100045678",
+            "strategy": "adjacent"
+          }
+        ],
+        "micr": [
+          {
+            "value": "700999014",
+            "page": 1,
+            "quote": "MICR\n700999014",
+            "strategy": "adjacent"
+          }
+        ]
+      },
+      "semantic_candidates": [
+        {
+          "source": "document",
+          "field": "account_holder_name",
+          "value": "Sundarban Agrotech and Cold Chain Solutions Private Limited",
+          "quote": "Title of Account\nSundarban Agrotech and Cold\nChain Solutions Private Limited",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "account_type",
+          "value": "Current Account",
+          "quote": "Product\nCurrent Account",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "bank_name",
+          "value": "Eastern Delta Co-operative Bank",
+          "quote": "Eastern Delta Co-operative Bank",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "branch_name",
+          "value": "Lavanhrad New Town",
+          "quote": "Home Branch\nLavanhrad New Town",
+          "page": 1
+        },
+        {
+          "source": "document",
+          "field": "ifsc",
+          "value": "EDCB0000092",
+          "quote": "IFS Code\nEDCB0000092",
+          "page": 1
+        }
+      ],
+      "rejected_claims": [
+        {
+          "field": "account_holder_name",
+          "stage": "source_evidence_validation",
+          "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+        },
+        {
+          "field": "ifsc",
+          "stage": "source_evidence_validation",
+          "reason": "UNSUPPORTED_ROLE_OR_INJECTION_CONTEXT"
+        }
+      ],
+      "api_attempts": [
+        {
+          "attempt": 1,
+          "status": "response_received",
+          "usage": {
+            "prompt_tokens": 592,
+            "completion_tokens": 381
+          },
+          "payload_sha256": "70506ecfe98ec1a1965bd0a02a8cc3444ab9259b0d234822d998cf0e57dd45ab",
+          "payload_bytes": 2625,
+          "requested_fields": [
+            "account_holder_name",
+            "account_type",
+            "bank_name",
+            "branch_name",
+            "ifsc"
+          ],
+          "schema": {
+            "$defs": {
+              "RequestedClaim": {
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "account_holder_name",
+                      "account_type",
+                      "bank_name",
+                      "branch_name",
+                      "ifsc"
+                    ],
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "value",
+                  "quote",
+                  "page"
+                ],
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "claims": {
+                "items": {
+                  "$ref": "#/$defs/RequestedClaim"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "claims"
+            ],
+            "type": "object"
+          },
+          "completion_cap": 2400,
+          "reasoning_effort": "low",
+          "provider_rate_limit": {
+            "category": "UNKNOWN",
+            "headers": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-remaining-requests": "96",
+              "x-ratelimit-reset-requests": "57m36s",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-tokens": "6942",
+              "x-ratelimit-reset-tokens": "7.935s"
+            },
+            "retry_after_seconds": 3456.0,
+            "provider_error": {}
+          },
+          "finish_reason": "stop",
+          "content_chars": 824,
+          "content_sha256": "c917253027dd0f7c70898bcac8a182b6f54f118da81acbb2550f59fdc4d64d44",
+          "reasoning_tokens": 129,
+          "elapsed_ms": 1326.91160000104
+        }
+      ],
+      "complete": false,
+      "partial_cache_hit": false,
+      "cache_reason": "cold",
+      "retry_after_seconds": 0,
+      "retry_not_before": 0
+    }
+  }
+]

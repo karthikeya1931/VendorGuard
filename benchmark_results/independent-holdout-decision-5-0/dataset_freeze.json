@@ -1,0 +1,20 @@
+{
+  "tests\\fixtures\\independent_holdout\\ground_truth.json": "98b497f346adc7e65ce965b638e18b70d9293914be95a0a228ae4b00ced85db1",
+  "tests\\fixtures\\independent_holdout\\inputs.json": "e5b8331cb492b44192c55e461deddd821c3d0d6bb7df8c32a17607cbfd945c05",
+  "tests\\fixtures\\independent_holdout\\README.md": "d53d8cd3e9922e7348f84dd5e070638bd7ce37e72ffd5a928fccc78e0a18dcc5",
+  "tests\\fixtures\\independent_holdout\\vendors\\H01\\bank.pdf": "3254b6667a7e11ee0a14feb471b6b2d6a18f54445f419607424c6715f889c014",
+  "tests\\fixtures\\independent_holdout\\vendors\\H01\\gst.pdf": "00780d58c6113d076e77322cb3846bb7b2db69046e4b8b69705930b72ec00d80",
+  "tests\\fixtures\\independent_holdout\\vendors\\H01\\pan.pdf": "c6f460ae25057313e48a09f9d70b57573a3cc4a3b73130b7e266d1e7798858d2",
+  "tests\\fixtures\\independent_holdout\\vendors\\H02\\bank.pdf": "e58f9c9dd9f279b5d5a6dcba71cfb5e6f84daddf5a30b59706483f568650c8c9",
+  "tests\\fixtures\\independent_holdout\\vendors\\H02\\gst.pdf": "669f4d3954bfe2dd3177420e881381e5536dd5eb0a3cd8f3b8a9032bf97aca6a",
+  "tests\\fixtures\\independent_holdout\\vendors\\H02\\pan.pdf": "c7f54e116aef25dcde614f975faaf03c3ca50e732e7fbd9c54a889c1c7a9ba4d",
+  "tests\\fixtures\\independent_holdout\\vendors\\H03\\bank.pdf": "10a8a722a3caca98c30037b806614f55da0fbb391dcb63282e73a43c9a4ed809",
+  "tests\\fixtures\\independent_holdout\\vendors\\H03\\gst.pdf": "79fe5477815a4f133f2b317aa1b41d41f5533bdf654ae05b1950fdba360a8d1c",
+  "tests\\fixtures\\independent_holdout\\vendors\\H03\\pan.pdf": "fd45437037dd4472d216fed50ff11d2436f2384a6a975fe04686098fe683b622",
+  "tests\\fixtures\\independent_holdout\\vendors\\H04\\bank.pdf": "529c41f08363326ccbbda755529cc982b7f6048e0c27302011964945368776c5",
+  "tests\\fixtures\\independent_holdout\\vendors\\H04\\gst.pdf": "6b3d448d08755cb32732a1f3febabbb0f8aee204dde508857a84265121ab1f35",
+  "tests\\fixtures\\independent_holdout\\vendors\\H04\\pan.pdf": "0640be8193304a34a6fecbbb59b0092f103b192ce6724e1963be02def77d20f6",
+  "tests\\fixtures\\independent_holdout\\vendors\\H05\\bank.pdf": "eb1b3b02223afbe1d2cc6071eb0f9345fa31bd1337c9e08bbd6825c193fda705",
+  "tests\\fixtures\\independent_holdout\\vendors\\H05\\gst.pdf": "cde8b4d02eaa78667dea329d69f5b029771a07e84cc1400a3b9d080382e023f9",
+  "tests\\fixtures\\independent_holdout\\vendors\\H05\\pan.pdf": "797a621321c3d594cee105ae0f2ae6a314dad6c6fdcf2ad227fef55ccdf952b7"
+}

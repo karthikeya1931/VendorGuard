@@ -1,12 +1,17 @@
 from datetime import date
 import re
 import os
+import json
+from pathlib import Path
 from rapidfuzz.fuzz import ratio
 from .schemas import Form, RuleResult, Document
 from .parser import TYPES
 
 PAN = r"[A-Z]{3}C[A-Z][0-9]{4}[A-Z]"
 ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+GST_JURISDICTIONS = json.loads(
+    Path(__file__).with_name("gst_jurisdictions.json").read_text()
+)["codes"]
 REQUIRED = set(Form.model_fields) - {
     "phone_number",
     "trade_name",
@@ -56,6 +61,12 @@ MANDATORY = (
     {
         "FORM",
         "GSTIN",
+        "GSTIN_STRUCTURE",
+        "GSTIN_JURISDICTION",
+        "GSTIN_CHECKSUM",
+        "GSTIN_EMBEDDED_PAN",
+        "BANKING_ELIGIBILITY_REVIEW",
+        "REGISTRATION_ELIGIBILITY_REVIEW",
         "REGISTRATION",
         "GSTIN_FORM_PAN",
         "GSTIN_PAN_DOCUMENT_MISMATCH",
@@ -84,6 +95,28 @@ def normalize(key: str, value: str | None) -> str:
     value = " ".join((value or "").split())
     if key in {"pan", "gstin", "ifsc"}:
         return value.upper()
+    if key == "registered_address":
+        words = re.findall(r"[0-9]+(?:[/-][0-9]+)+|\w+", value.casefold())
+        aliases = {
+            "rd": "road",
+            "bldg": "building",
+            "flr": "floor",
+            "apt": "apartment",
+            "dist": "district",
+            "no": "number",
+        }
+        return " ".join(aliases.get(w, w) for w in words)
+    if key in {"account_type", "registration_type"}:
+        value = " ".join(value.casefold().replace("_", " ").split())
+        aliases = {
+            "current account": "current",
+            "cc": "cash credit",
+            "cash credit account": "cash credit",
+            "od": "overdraft",
+            "overdraft account": "overdraft",
+            "regular taxpayer": "regular",
+        }
+        return aliases.get(value, value)
     if key in {"legal_name", "account_holder_name", "entity_type"}:
         words = re.findall(r"\w+", value.casefold())
         normalized = " ".join(
@@ -98,13 +131,32 @@ def normalize(key: str, value: str | None) -> str:
     return value.casefold()
 
 
-def gst_valid(value: str) -> bool:
-    if not re.fullmatch("36" + PAN + r"[1-9A-Z]Z[A-Z0-9]", value):
-        return False
+def gst_checksum(value: str) -> bool | None:
+    if not re.fullmatch(r"[A-Z0-9]{15}", value):
+        return None
     total = 0
     for i, char in enumerate(value[:-1]):
         total += sum(divmod(ALPHABET.index(char) * (1 + i % 2), 36))
     return ALPHABET[-total % 36] == value[-1]
+
+
+def gst_parts(value: str) -> dict:
+    return {
+        "GSTIN_STRUCTURE": bool(
+            re.fullmatch(r"[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[A-Z0-9]", value)
+        ),
+        "GSTIN_JURISDICTION": value[:2] in GST_JURISDICTIONS
+        if len(value) >= 2
+        else None,
+        "GSTIN_CHECKSUM": gst_checksum(value),
+        "GSTIN_EMBEDDED_PAN": bool(re.fullmatch(PAN, value[2:12]))
+        if len(value) == 15
+        else None,
+    }
+
+
+def gst_valid(value: str) -> bool:
+    return all(v is True for v in gst_parts(value).values())
 
 
 def rule(
@@ -161,6 +213,7 @@ def structure(
                 f"{key}: {pattern}"
                 if value or key != "phone_number"
                 else "Optional phone omitted",
+                risk=key == "account_type" and bool(value) and not ok,
             )
         )
     checks.append(
@@ -168,16 +221,59 @@ def structure(
             "GSTIN",
             "Format",
             gst_valid(f["gstin"]) if f["gstin"] else None,
-            "GSTIN structure, state 36 and checksum",
+            "GSTIN summary; detailed jurisdiction/structure/checksum/corporate-PAN checks recorded separately",
+        )
+    )
+    descriptions = {
+        "GSTIN_STRUCTURE": "GSTIN must have the 15-character registration structure, entity sequence and Z marker.",
+        "GSTIN_JURISDICTION": "GSTIN jurisdiction must be in the documented current Indian GST jurisdiction reference (not foreign/historical/unknown codes).",
+        "GSTIN_CHECKSUM": "GSTIN base-36 check digit must match the preceding fourteen characters.",
+        "GSTIN_EMBEDDED_PAN": "GSTIN embedded PAN must have the corporate-PAN structure with fourth letter C; identity consistency is checked separately.",
+    }
+    for code, ok in gst_parts(f["gstin"]).items():
+        checks.append(
+            rule(
+                code,
+                "GSTIN",
+                ok if f["gstin"] else None,
+                descriptions[code],
+                f["gstin"][:2] if code == "GSTIN_JURISDICTION" else "",
+            )
+        )
+    account = normalize("account_type", f.get("account_type"))
+    checks.append(
+        rule(
+            "BANKING_ELIGIBILITY_REVIEW",
+            "Eligibility",
+            account == "current" if account else None,
+            "Current account is eligible"
+            if account == "current"
+            else "Banking eligibility review required for account category: "
+            + (account or "unresolved"),
+            risk=bool(account) and account != "current",
         )
     )
     reg = docs[0].get("registration_type")
+    reg = normalize("registration_type", reg)
     checks.append(
         rule(
             "REGISTRATION",
             "Format",
             reg == "regular" if reg else None,
             "Regular GST registration",
+            risk=bool(reg) and reg != "regular",
+        )
+    )
+    checks.append(
+        rule(
+            "REGISTRATION_ELIGIBILITY_REVIEW",
+            "Eligibility",
+            reg == "regular" if reg else None,
+            "Regular registration is eligible"
+            if reg == "regular"
+            else "Registration eligibility review required for category: "
+            + (reg or "unresolved"),
+            risk=bool(reg) and reg != "regular",
         )
     )
     dates = {}
@@ -202,7 +298,7 @@ def structure(
             ok = parsed >= today if key == "valid_to" else parsed <= today
             dependencies = {
                 "valid_from": ["date_of_incorporation"],
-                "issue_date": ["date_of_incorporation", "valid_from"],
+                "issue_date": ["date_of_incorporation"],
                 "valid_to": ["issue_date", "valid_from"],
             }.get(key, [])
             for dependency in dependencies:
@@ -217,7 +313,14 @@ def structure(
                 key,
                 "Dates",
                 ok,
-                key + " (ISO date and chronology)",
+                (
+                    "Registration is not yet effective as of "
+                    + today.isoformat()
+                    + "; starts "
+                    + value
+                )
+                if key == "valid_from" and key in dates and dates[key] > today
+                else key + " (ISO date and chronology)",
                 value or "Not supplied",
             )
         )

@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "operation": "GET models",
+    "status": "HTTP_403",
+    "user_agent": "Python urllib default",
+    "body_retained": false
+  },
+  {
+    "attempt": 2,
+    "operation": "GET models",
+    "status": "success"
+  }
+]

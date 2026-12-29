@@ -1,0 +1,143 @@
+{
+  "synthetic_only": true,
+  "order": [
+    "A1",
+    "B1",
+    "C1",
+    "C2",
+    "D1"
+  ],
+  "cases": [
+    {
+      "case": "A1",
+      "contact": {
+        "contact_person": "Demo Contact VG-A",
+        "email": "vg-a@vendorguard.example",
+        "phone_number": "9000010101",
+        "product_category": "Industrial components",
+        "correspondence_address": ""
+      },
+      "documents": [
+        {
+          "path": "documents/01_happy_path/gst_registration.pdf",
+          "sha256": "d9b46f91e0fd84b0cdad2830a25fee2de90f073c1677c01eaec4bfb72992b3a7"
+        },
+        {
+          "path": "documents/01_happy_path/company_pan.pdf",
+          "sha256": "6d063e4a8764d3de9cea2c340a1e18bbf6ef0add16b9bd2f51c840e6bb68e59f"
+        },
+        {
+          "path": "documents/01_happy_path/bank_verification.pdf",
+          "sha256": "1c70450baaf3f27e24caaf998f7bffd2459b010610ec7a91deab055e2ae4d47a"
+        }
+      ],
+      "expected": "APPROVED",
+      "previous": null
+    },
+    {
+      "case": "B1",
+      "contact": {
+        "contact_person": "Demo Contact VG-B",
+        "email": "vg-b@vendorguard.example",
+        "phone_number": "9000010102",
+        "product_category": "Industrial components",
+        "correspondence_address": ""
+      },
+      "documents": [
+        {
+          "path": "documents/02_name_variations/gst_registration.pdf",
+          "sha256": "9b24d6e783e5ed5a3cd3c995562b583333497d725531d514d15bc50db9fa4f5a"
+        },
+        {
+          "path": "documents/02_name_variations/company_pan.pdf",
+          "sha256": "6389afada177ffa805fe6de9fc16e8bdebe35c4f953ddf367e95053d7e0275fb"
+        },
+        {
+          "path": "documents/02_name_variations/bank_verification.pdf",
+          "sha256": "b0af0423e74d67ada4654d71a0b8ead86d778f9dcbfdd16701aecb17ff6d03e1"
+        }
+      ],
+      "expected": "APPROVED",
+      "previous": null
+    },
+    {
+      "case": "C1",
+      "contact": {
+        "contact_person": "Demo Contact VG-C",
+        "email": "vg-c@vendorguard.example",
+        "phone_number": "9000010103",
+        "product_category": "Industrial components",
+        "correspondence_address": ""
+      },
+      "documents": [
+        {
+          "path": "documents/03_tax_mismatch/gst_registration.pdf",
+          "sha256": "f7bb7e067340406ddafc5b97fdc8d01a790ab42e75ceb42ac6dbad65e5a1747d"
+        },
+        {
+          "path": "documents/03_tax_mismatch/company_pan.pdf",
+          "sha256": "a59dad6a85da8fecdb2601e96a4787a17b941049ee3ae05eb4cbef4d1a438480"
+        },
+        {
+          "path": "documents/03_tax_mismatch/bank_verification.pdf",
+          "sha256": "a0954177f4d87aa4a7ae9a046d5c5dd08f51731e9f5a6488f1be43520dce630d"
+        }
+      ],
+      "expected": "PENDING",
+      "previous": null
+    },
+    {
+      "case": "C2",
+      "contact": {
+        "contact_person": "Demo Contact VG-C",
+        "email": "vg-c@vendorguard.example",
+        "phone_number": "9000010103",
+        "product_category": "Industrial components",
+        "correspondence_address": ""
+      },
+      "documents": [
+        {
+          "path": "documents/03_tax_mismatch/gst_registration.pdf",
+          "sha256": "f7bb7e067340406ddafc5b97fdc8d01a790ab42e75ceb42ac6dbad65e5a1747d"
+        },
+        {
+          "path": "documents/03_tax_mismatch/company_pan_corrected.pdf",
+          "sha256": "45f6b5676882114d1fc107c55efa653efc361e46a59a9fbe12fb5ee81a5024f3"
+        },
+        {
+          "path": "documents/03_tax_mismatch/bank_verification.pdf",
+          "sha256": "a0954177f4d87aa4a7ae9a046d5c5dd08f51731e9f5a6488f1be43520dce630d"
+        }
+      ],
+      "expected": "APPROVED",
+      "previous": "C1"
+    },
+    {
+      "case": "D1",
+      "contact": {
+        "contact_person": "Demo Contact VG-D",
+        "email": "vg-d@vendorguard.example",
+        "phone_number": "9000010105",
+        "product_category": "Industrial components",
+        "correspondence_address": ""
+      },
+      "documents": [
+        {
+          "path": "documents/04_shared_bank_account/gst_registration.pdf",
+          "sha256": "adba1bec11936a92444a85a49772f514cb059a8b7484309c2a5453c7facd3a86"
+        },
+        {
+          "path": "documents/04_shared_bank_account/company_pan.pdf",
+          "sha256": "48c5d90f58c5bc36e9dca1ef375b6d66da0a5d490e71edc0bcfd23fcd5b30083"
+        },
+        {
+          "path": "documents/04_shared_bank_account/bank_verification.pdf",
+          "sha256": "56896059b1125a5efbc1d1cd626b1b02fe65b1d17a480283903a18b20c9fec4a"
+        }
+      ],
+      "expected": "PENDING",
+      "previous": null
+    }
+  ],
+  "contact_note": "Mobile numbers are separately declared fictional demo contact values; original PDFs are unchanged."
+}

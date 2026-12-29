@@ -1,0 +1,13 @@
+{
+  "production_and_historical_fingerprints_checked": 202,
+  "fingerprint_mismatches": 0,
+  "ruff_lint": "PASS",
+  "ruff_format": "PASS: 65 files",
+  "fixture_integrity": "PASS: 13 PDFs, 15 pages, 4 GSTIN checksums, 5 case contracts",
+  "yaml_syntax": "PASS: Compose, Render, GitHub Actions",
+  "locked_dependency_compatibility": "PASS: 51 packages",
+  "native_streamlit_health": 200,
+  "docker": "NOT EXECUTED: Docker unavailable locally",
+  "fresh_paid_inference_attempts": 0,
+  "push_or_deployment_performed": false
+}

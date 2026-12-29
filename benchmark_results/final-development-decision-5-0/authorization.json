@@ -1,0 +1,9 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "global_attempts": 96,
+  "cold": 60,
+  "holdout_reserved": 24,
+  "warm": 12,
+  "estimated_usd": 0.35,
+  "checks": 2
+}

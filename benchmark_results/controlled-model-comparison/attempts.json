@@ -1,0 +1,282 @@
+[
+  {
+    "attempt": 1,
+    "reserved_cost_usd": 0.0009655800000000001,
+    "usage": {
+      "queue_time": 0.249778329,
+      "prompt_tokens": 874,
+      "prompt_time": 0.04725127,
+      "completion_tokens": 105,
+      "completion_time": 0.113400449,
+      "total_tokens": 979,
+      "total_time": 0.160651719,
+      "completion_tokens_details": {
+        "reasoning_tokens": 13
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "99",
+        "x-ratelimit-reset-requests": "14m24s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "6976",
+        "x-ratelimit-reset-tokens": "7.68s"
+      },
+      "retry_after_seconds": 864.0,
+      "provider_error": {}
+    },
+    "content": "{\"detected_type\":\"GST\",\"evidence\":[{\"page\":2,\"quote\":\"Part A \\u2014 Identity of the Registrant\\nRegistration No.\\n29AAFCN8013K1Z6\"},{\"page\":2,\"quote\":\"Name (Legal)\\nNilgiri Biopack Industries Private Limited\"},{\"page\":3,\"quote\":\"Nature of Registration\\nRegular\"}]}",
+    "finish_reason": "stop",
+    "latency_ms": 632.0297999918694,
+    "model": "openai/gpt-oss-20b",
+    "stage": "V05_classification"
+  },
+  {
+    "attempt": 2,
+    "reserved_cost_usd": 0.00188475,
+    "usage": {
+      "queue_time": 0.283457756,
+      "prompt_tokens": 874,
+      "prompt_time": 0.019802252,
+      "completion_tokens": 248,
+      "completion_time": 0.289577797,
+      "total_tokens": 1122,
+      "total_time": 0.309380049,
+      "completion_tokens_details": {
+        "reasoning_tokens": 38
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "99",
+        "x-ratelimit-reset-requests": "14m24s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "6830",
+        "x-ratelimit-reset-tokens": "8.774s"
+      },
+      "retry_after_seconds": 864.0,
+      "provider_error": {}
+    },
+    "content": "{\n  \"detected_type\": \"GST\",\n  \"evidence\": [\n    {\n      \"page\": 1,\n      \"quote\": \"Annexure \\u2014 Nilgiri Biopack Industries Private Limited\\nDoc Ref NBI/GST/000017\\nAnnexure to Registration Certificate\"\n    },\n    {\n      \"page\": 2,\n      \"quote\": \"Part A \\u2014 Identity of the Registrant\\nRegistration No.\\n29AAFCN8013K1Z6\\nName (Legal)\\nNilgiri Biopack Industries Private Limited\"\n    },\n    {\n      \"page\": 3,\n      \"quote\": \"Part B \\u2014 Place of Business and Validity\\nPrincipal Place of Business\\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -\\n570999\\nNature of Registration\\nRegular\"\n    }\n  ]\n}",
+    "finish_reason": "stop",
+    "latency_ms": 751.00800000655,
+    "model": "openai/gpt-oss-120b",
+    "stage": "V05_classification"
+  },
+  {
+    "attempt": 3,
+    "reserved_cost_usd": 0.00139406,
+    "usage": {
+      "queue_time": 0.274360821,
+      "prompt_tokens": 670,
+      "prompt_time": 0.035102167,
+      "completion_tokens": 198,
+      "completion_time": 0.202897136,
+      "total_tokens": 868,
+      "total_time": 0.237999303,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "98",
+        "x-ratelimit-reset-requests": "28m48s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7225",
+        "x-ratelimit-reset-tokens": "5.812s"
+      },
+      "retry_after_seconds": 1728.0,
+      "provider_error": {}
+    },
+    "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"BRAMBLEARC DEMO MOTORS PVT LTD\",\"quote\":\"This letter records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD\",\"page\":1},{\"field\":\"account_number\",\"value\":\"000000000202\",\"quote\":\"The account maintained in the above name bears the number 000000000202\",\"page\":1},{\"field\":\"account_type\",\"value\":\"current account\",\"quote\":\"who maintains a current account at our Secunderabad Demo Branch\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Secunderabad Demo Branch\",\"quote\":\"Secunderabad Demo Branch\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"TEST0000202\",\"quote\":\"routing identifier is TEST0000202 (IFSC)\",\"page\":1}]}",
+    "finish_reason": "stop",
+    "latency_ms": 677.0277999894461,
+    "model": "openai/gpt-oss-20b",
+    "stage": "B1_bank"
+  },
+  {
+    "attempt": 4,
+    "reserved_cost_usd": 0.00273327,
+    "usage": {
+      "queue_time": 0.322940814,
+      "prompt_tokens": 670,
+      "prompt_time": 0.015739384,
+      "completion_tokens": 466,
+      "completion_time": 0.51946514,
+      "total_tokens": 1136,
+      "total_time": 0.535204524,
+      "completion_tokens_details": {
+        "reasoning_tokens": 201
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "98",
+        "x-ratelimit-reset-requests": "28m48s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7082",
+        "x-ratelimit-reset-tokens": "6.885s"
+      },
+      "retry_after_seconds": 1728.0,
+      "provider_error": {}
+    },
+    "content": "{\n  \"claims\": [\n    {\n      \"field\": \"account_holder_name\",\n      \"value\": \"BRAMBLEARC DEMO MOTORS PVT LTD\",\n      \"quote\": \"records the fictional banking particulars of BRAMBLEARC DEMO MOTORS PVT LTD,\",\n      \"page\": 1\n    },\n    {\n      \"field\": \"account_number\",\n      \"value\": \"000000000202\",\n      \"quote\": \"The account maintained in the above name bears the number 000000000202.\",\n      \"page\": 1\n    },\n    {\n      \"field\": \"account_type\",\n      \"value\": \"Current\",\n      \"quote\": \"who maintains a current account at our Secunderabad Demo Branch.\",\n      \"page\": 1\n    },\n    {\n      \"field\": \"branch_name\",\n      \"value\": \"Secunderabad Demo Branch\",\n      \"quote\": \"Secunderabad Demo Branch\",\n      \"page\": 1\n    },\n    {\n      \"field\": \"ifsc\",\n      \"value\": \"TEST0000202\",\n      \"quote\": \"routing identifier is TEST0000202 (IFSC).\",\n      \"page\": 1\n    }\n  ]\n}",
+    "finish_reason": "stop",
+    "latency_ms": 983.7091000081273,
+    "model": "openai/gpt-oss-120b",
+    "stage": "B1_bank"
+  },
+  {
+    "attempt": 5,
+    "reserved_cost_usd": 0.00108422,
+    "usage": {
+      "queue_time": 0.274572877,
+      "prompt_tokens": 579,
+      "prompt_time": 0.031367781,
+      "completion_tokens": 70,
+      "completion_time": 0.07352124,
+      "total_tokens": 649,
+      "total_time": 0.104889021,
+      "completion_tokens_details": {
+        "reasoning_tokens": 29
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "97",
+        "x-ratelimit-reset-requests": "43m12s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7223",
+        "x-ratelimit-reset-tokens": "5.827s"
+      },
+      "retry_after_seconds": 2592.0,
+      "provider_error": {}
+    },
+    "content": "{\"claims\":[{\"field\":\"bank_name\",\"value\":\"THAR UNITY BANK\",\"quote\":\"THAR UNITY BANK\",\"page\":1}]}",
+    "finish_reason": "stop",
+    "latency_ms": 560.0584999920102,
+    "model": "openai/gpt-oss-20b",
+    "stage": "V04_targeted"
+  },
+  {
+    "attempt": 6,
+    "reserved_cost_usd": 0.00212511,
+    "usage": {
+      "queue_time": 0.30773609,
+      "prompt_tokens": 579,
+      "prompt_time": 0.0136899,
+      "completion_tokens": 94,
+      "completion_time": 0.110612058,
+      "total_tokens": 673,
+      "total_time": 0.124301958,
+      "completion_tokens_details": {
+        "reasoning_tokens": 33
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "97",
+        "x-ratelimit-reset-requests": "43m12s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7095",
+        "x-ratelimit-reset-tokens": "6.787s"
+      },
+      "retry_after_seconds": 2592.0,
+      "provider_error": {}
+    },
+    "content": "{\n  \"claims\": [\n    {\n      \"field\": \"bank_name\",\n      \"value\": \"THAR UNITY BANK\",\n      \"quote\": \"THAR UNITY BANK\",\n      \"page\": 1\n    }\n  ]\n}",
+    "finish_reason": "stop",
+    "latency_ms": 586.9576000113739,
+    "model": "openai/gpt-oss-120b",
+    "stage": "V04_targeted"
+  },
+  {
+    "attempt": 7,
+    "reserved_cost_usd": 0.00131008,
+    "usage": {
+      "queue_time": 0.274435852,
+      "prompt_tokens": 592,
+      "prompt_time": 0.031209286,
+      "completion_tokens": 186,
+      "completion_time": 0.191055793,
+      "total_tokens": 778,
+      "total_time": 0.222265079,
+      "completion_tokens_details": {
+        "reasoning_tokens": 11
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "96",
+        "x-ratelimit-reset-requests": "57m36s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "7210",
+        "x-ratelimit-reset-tokens": "5.925s"
+      },
+      "retry_after_seconds": 3456.0,
+      "provider_error": {}
+    },
+    "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Sundarban Agrotech and Cold Chain Solutions Private Limited\",\"quote\":\"Title of Account\\nSundarban Agrotech and Cold Chain Solutions Private Limited\",\"page\":1},{\"field\":\"account_type\",\"value\":\"Current Account\",\"quote\":\"Product\\nCurrent Account\",\"page\":1},{\"field\":\"bank_name\",\"value\":\"Eastern Delta Co-operative Bank\",\"quote\":\"Eastern Delta Co-operative Bank\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Lavanhrad New Town\\nSector 7\",\"quote\":\"Home Branch\\nLavanhrad New Town\\nSector 7\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"EDCB0000092\",\"quote\":\"IFS Code\\nEDCB0000092\",\"page\":1}]}",
+    "finish_reason": "stop",
+    "latency_ms": 650.4236000037054,
+    "model": "openai/gpt-oss-20b",
+    "stage": "V03_difficult"
+  },
+  {
+    "attempt": 8,
+    "reserved_cost_usd": 0.00257025,
+    "usage": {
+      "queue_time": 0.285595984,
+      "prompt_tokens": 592,
+      "prompt_time": 0.014436114,
+      "completion_tokens": 381,
+      "completion_time": 0.42385262,
+      "total_tokens": 973,
+      "total_time": 0.438288734,
+      "completion_tokens_details": {
+        "reasoning_tokens": 129
+      }
+    },
+    "status": "response_received",
+    "rate_limit": {
+      "category": "UNKNOWN",
+      "headers": {
+        "x-ratelimit-limit-requests": "100",
+        "x-ratelimit-remaining-requests": "96",
+        "x-ratelimit-reset-requests": "57m36s",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-tokens": "6942",
+        "x-ratelimit-reset-tokens": "7.935s"
+      },
+      "retry_after_seconds": 3456.0,
+      "provider_error": {}
+    },
+    "content": "{\n  \"claims\": [\n    {\n      \"field\": \"account_holder_name\",\n      \"value\": \"Sundarban Agrotech and Cold Chain Solutions Private Limited\",\n      \"quote\": \"Title of Account\\nSundarban Agrotech and Cold\\nChain Solutions Private Limited\",\n      \"page\": 1\n    },\n    {\n      \"field\": \"account_type\",\n      \"value\": \"Current Account\",\n      \"quote\": \"Product\\nCurrent Account\",\n      \"page\": 1\n    },\n    {\n      \"field\": \"bank_name\",\n      \"value\": \"Eastern Delta Co-operative Bank\",\n      \"quote\": \"Eastern Delta Co-operative Bank\",\n      \"page\": 1\n    },\n    {\n      \"field\": \"branch_name\",\n      \"value\": \"Lavanhrad New Town\",\n      \"quote\": \"Home Branch\\nLavanhrad New Town\",\n      \"page\": 1\n    },\n    {\n      \"field\": \"ifsc\",\n      \"value\": \"EDCB0000092\",\n      \"quote\": \"IFS Code\\nEDCB0000092\",\n      \"page\": 1\n    }\n  ]\n}",
+    "finish_reason": "stop",
+    "latency_ms": 867.3383999994257,
+    "model": "openai/gpt-oss-120b",
+    "stage": "V03_difficult"
+  }
+]

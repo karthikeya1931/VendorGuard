@@ -1,0 +1,69 @@
+{
+  "mode": "OFFLINE_MOCKED_AI_NOT_LIVE",
+  "database": "C:\\study material\\ZAMP AI assignment\\data\\offline-release-verification.db",
+  "runs": [
+    {
+      "case": "A1",
+      "application_id": "83765722f3d1416f8d583a7a63ea5c0a",
+      "version": 1,
+      "status": "APPROVED",
+      "reason_codes": []
+    },
+    {
+      "case": "B1",
+      "application_id": "42c6be849ae74016a928e7a0e7e5143e",
+      "version": 1,
+      "status": "APPROVED",
+      "reason_codes": []
+    },
+    {
+      "case": "C1",
+      "application_id": "40e3b991b0064a138542de83b6d43d4e",
+      "version": 1,
+      "status": "PENDING",
+      "reason_codes": [
+        "PAN_DOCUMENT_MISMATCH",
+        "GSTIN_PAN_DOCUMENT_MISMATCH"
+      ]
+    },
+    {
+      "case": "C2",
+      "application_id": "40e3b991b0064a138542de83b6d43d4e",
+      "version": 2,
+      "status": "APPROVED",
+      "reason_codes": []
+    },
+    {
+      "case": "D1",
+      "application_id": "f65fae867684410a86fdddbec9504e03",
+      "version": 1,
+      "status": "PENDING",
+      "reason_codes": [
+        "SHARED_BANK_ACCOUNT"
+      ]
+    }
+  ],
+  "counts": {
+    "runs": 6,
+    "applications": 5,
+    "application_versions": 6,
+    "notifications": 6,
+    "vendor_master": 3
+  },
+  "evidence_snapshots": 6,
+  "rejection": "REJECTED",
+  "dashboard_signature": "(code: str) -> dict",
+  "dashboard": {
+    "total": 5,
+    "counts": {
+      "REJECTED": 1,
+      "PENDING": 1,
+      "APPROVED": 3
+    },
+    "approval_rate": 0.6,
+    "high_risk": 1,
+    "llm_calls": 1,
+    "cache_hits": 5
+  },
+  "actual_paid_api_calls": 0
+}

@@ -59,182 +59,108 @@ def source_label(value):
     )
 
 
-def result(outcome, token):
-    display = (
-        st.success
-        if outcome.status == "APPROVED"
-        else st.error
-        if outcome.status == "REJECTED"
-        else st.warning
+def status_panel(status, issues):
+    from .presentation import status_view
+
+    view = status_view(status, issues)
+    icons = {
+        "success": "\u2705",
+        "warning": "\u26a0",
+        "error": "\u26d4",
+        "info": "\U0001f552",
+    }
+    getattr(st, view["color"])(
+        icons[view["color"]] + " **" + view["title"] + "**\n\n" + view["message"]
     )
-    display(outcome.status)
-    if outcome.technical_status == "incomplete":
-        st.warning(
-            "Verification temporarily incomplete — processing service action is required."
+    for action in view["actions"]:
+        st.write("- " + action)
+    st.caption(view["action"])
+    if view["actions"] and view["human_review"]:
+        st.caption(
+            "Procurement is also reviewing this application. No action is needed for that review."
         )
-    st.subheader("Your application reference")
+    contact = os.getenv("PROCUREMENT_CONTACT_EMAIL", "")
+    if contact and status != "APPROVED":
+        st.caption("Procurement contact: " + contact)
+
+
+def result(outcome, token):
+    status_panel(outcome.status, outcome.issues)
+    st.subheader("Save your application reference")
     st.code(outcome.application_id, language=None)
-    st.caption(f"Version {outcome.version} · Verification {outcome.run_id}")
     st.caption(
-        "Save both the reference and private resume token to track this application."
+        "Copy this reference and save your private token to track or correct your application."
     )
-    with st.expander("Private resume token — keep this safe"):
+    with st.expander("Private resume token - keep this safe"):
         st.code(token, language=None)
         st.caption(
-            "Anyone with this token and reference can view this synthetic application."
+            "Keep this token private. Both the reference and token are required for access."
         )
     if outcome.replayed:
-        st.info(
-            "Showing the previously committed submission; no duplicate was created."
-        )
-    if outcome.review_type:
-        st.caption(outcome.review_type)
-    st.markdown(outcome.message)
-    action_panel(outcome.issues, outcome.status)
-    from .email_delivery import delivery
-
-    try:
-        mail = delivery(portal.db_path(), outcome.run_id)
-        labels = {
-            "accepted": "Your application email was accepted by the mail server. Inbox delivery is not yet confirmed.",
-            "not_configured": "Email is not configured yet. Save the reference and private token shown above.",
-            "demo_address": "The sample email address cannot receive mail. Use an address you control for a real email test.",
-            "failed": "Email could not be sent. Your application result is saved; keep its reference and token.",
-            "unknown": "Email delivery is uncertain. No automatic resend will occur.",
-            "sending": "Email delivery is in progress or its outcome is uncertain. No automatic resend will occur.",
-            "pending": "Application email is queued.",
-            "not_requested": "No email was requested for this older submission.",
-        }
-        st.info(labels.get(mail["status"], "Email status unavailable."))
-    except sqlite3.Error:
-        st.info(
-            "Email status is unavailable. Your committed application reference remains valid."
-        )
-    with st.expander("Detailed verification evidence"):
-        st.dataframe(
-            vendor_rules([r.model_dump() for r in outcome.rules]),
-            hide_index=True,
-            width="stretch",
-        )
-
-
-def vendor_rules(rules):
-    safe = []
-    for item in rules:
-        row = {k: v for k, v in item.items() if k != "issues"}
-        if any(
-            i.get("resolution_owner") == "SYSTEM_ADMINISTRATOR"
-            for i in item.get("issues", [])
-        ):
-            row["explanation"] = (
-                "Processing service temporarily unavailable; administrator action is required."
-            )
-            row["evidence"] = ""
-        safe.append(row)
-    return masked(safe)
-
-
-def action_panel(issues, status):
-    from .schemas import Issue
-    from .issues import summary
-
-    items = [i if isinstance(i, Issue) else Issue.model_validate(i) for i in issues]
-    if status == "APPROVED":
-        st.success(
-            "No further action is required. This application is closed to ordinary resubmission."
-        )
-        return
-    if status == "REJECTED":
-        st.info(
-            "This application is closed. Contact procurement for the permitted policy explanation; ordinary correction and retry are unavailable."
-        )
-        return
-    plan = summary(items, status)
-    shown = set()
-    for item in items:
-        if item.resolution_status != "OPEN" or item.vendor_message in shown:
-            continue
-        shown.add(item.vendor_message)
-        st.write(item.vendor_message)
-        if item.resolution_owner == "VENDOR" and item.affected_documents:
-            st.caption(
-                "Requested documents: "
-                + ", ".join(d.replace("_", " ") for d in item.affected_documents)
-            )
-        if item.resolution_owner == "VENDOR" and item.affected_fields:
-            st.caption("Requested fields: " + ", ".join(item.affected_fields))
-    if plan["human_review"] and not plan["documents"] and not plan["fields"]:
-        st.info(
-            "Under procurement review. No document upload or detail correction is currently requested."
+        st.caption(
+            "Your saved submission is shown. No duplicate application was created."
         )
 
 
 def history_view(package):
-    latest = package["latest"]
-    st.subheader("Current status: " + latest["status"])
-    st.code(package["application_id"], language=None)
-    st.caption(f"Version {latest['version']} · UTC {latest['submitted_utc']}")
-    st.markdown(latest["message"])
-    action_panel(latest["issues"], latest["status"])
-    with st.expander("Detailed unresolved controls", expanded=False):
-        issues = [
-            r for r in latest["rules"] if r["result"] not in {"PASS", "NOT_APPLICABLE"}
-        ]
-        if issues:
-            st.dataframe(vendor_rules(issues), hide_index=True, width="stretch")
-        else:
-            st.caption("No unresolved controls in this version.")
-    st.subheader("Notification inbox")
-    st.caption(
-        "Saved in-app messages. Email acceptance is shown separately; it does not guarantee inbox delivery."
-    )
-    if not package["notifications"]:
-        st.info("No persisted messages for this legacy application.")
-    for notice in reversed(package["notifications"]):
-        with st.expander(f"Version {notice['version']} · {notice['created_utc']} UTC"):
-            st.markdown(notice["message"])
-            st.caption(f"{notice['channel']} · {notice['delivery_state']}")
-            record = next(
-                (r for r in package["history"] if r["run_id"] == notice["run_id"]),
-                None,
-            )
-            if record:
-                from .email_delivery import delivery
+    from .presentation import status_view, timestamp
+    from .email_delivery import delivery
 
-                try:
-                    mail = delivery(portal.db_path(), record["run_id"])
-                    st.caption("Email: " + mail["status"].replace("_", " "))
-                except sqlite3.Error:
-                    st.caption("Email status unavailable")
-    st.subheader("Version history")
-    for record in reversed(package["history"]):
-        with st.expander(f"Version {record['version']} — {record['status']}"):
-            st.caption("Decision policy: " + record["policy"])
-            st.dataframe(
-                vendor_rules(record["rules"]), hide_index=True, width="stretch"
-            )
-            snapshot = record["snapshot"]
-            st.json(
-                masked(
-                    {
-                        "confirmed_values": snapshot.get("form", {}),
-                        "field_origins": snapshot.get("field_origins", {}),
-                        "vendor_corrections": snapshot.get("vendor_corrections", {}),
-                        "document_evidence": snapshot.get("documents", []),
-                    }
-                )
-            )
+    latest = package["latest"]
+    status_panel(latest["status"], latest["issues"])
+    with st.expander("Application reference"):
+        st.code(package["application_id"], language=None)
+    st.subheader("Notification history")
+    if not package["notifications"]:
+        st.caption("No notifications yet.")
+    for notice in reversed(package["notifications"]):
+        record = next(
+            (r for r in package["history"] if r["run_id"] == notice["run_id"]), None
+        )
+        if not record:
+            continue
+        view = status_view(record["status"], record["issues"])
+        title = ("Application updated - " if record["version"] > 1 else "") + view[
+            "title"
+        ]
+        with st.expander(timestamp(notice["created_utc"]) + " - " + title):
+            st.write("Your application update has been saved.")
+            try:
+                mail = delivery(portal.db_path(), record["run_id"])
+                labels = {
+                    "accepted": "Accepted by SMTP server; inbox delivery is not confirmed.",
+                    "pending": "Pending delivery",
+                    "sending": "Delivery in progress or unconfirmed",
+                    "failed": "Email unavailable; this in-app update remains saved.",
+                    "unknown": "Delivery unconfirmed",
+                    "demo_address": "Disabled for sample email address",
+                    "not_configured": "Email disabled or not configured",
+                }
+                st.caption("Email: " + labels.get(mail["status"], "Not requested"))
+            except sqlite3.Error:
+                st.caption("Email status unavailable")
 
 
 def tracking():
-    with st.form("resume"):
-        reference = st.text_input(
-            "Application reference", key="resume_reference", max_chars=128
-        )
-        token = st.text_input(
-            "Private resume token", type="password", key="resume_secret", max_chars=256
-        )
-        open_clicked = st.form_submit_button("Open application")
+    if st.session_state.get("authorized_application"):
+        if st.button("Open another application"):
+            st.session_state.pop("authorized_application", None)
+            st.session_state.pop("correction", None)
+            st.session_state.pop("active_draft", None)
+            st.rerun()
+    open_clicked = False
+    if not st.session_state.get("authorized_application"):
+        with st.form("resume"):
+            reference = st.text_input(
+                "Application reference", key="resume_reference", max_chars=128
+            )
+            token = st.text_input(
+                "Private resume token",
+                type="password",
+                key="resume_secret",
+                max_chars=256,
+            )
+            open_clicked = st.form_submit_button("Open application")
     if open_clicked:
         st.session_state.pop("authorized_application", None)
         st.session_state.pop("active_draft", None)
@@ -267,14 +193,6 @@ def tracking():
         st.error("Application is unavailable. Re-enter its reference and token.")
         return None
     history_view(package)
-    last = st.session_state.get("last_vendor_result")
-    if (
-        last
-        and last[0].application_id == authorized[0]
-        and last[0].run_id == package["latest"]["run_id"]
-        and package["latest"]["status"] != "PENDING"
-    ):
-        result(last[0], last[1])
     plan = package["latest"]["actions"]
     if package["latest"]["status"] == "PENDING" and plan["retry_allowed"]:
         retry_key = "retry:" + package["latest"]["run_id"]
@@ -346,6 +264,9 @@ def intake(target=None):
                 )
     cols = st.columns(2)
     for i, key in enumerate(CONTACT):
+        if target and old.get(key) and key not in plan["fields"]:
+            contact[key] = old[key]
+            continue
         st.session_state.setdefault(
             "contact_" + key,
             st.session_state.get("active_draft", {}).get("form", {}).get(key) or "",
@@ -415,13 +336,16 @@ def intake(target=None):
         else:
             st.session_state.pop("active_draft", None)
             with st.status("Extracting document information", expanded=True) as status:
+                detail = st.empty()
                 try:
                     draft = portal.prepare(
                         contact,
                         files,
                         application_id=target[0] if target else None,
                         resume_token=target[1] if target else None,
-                        emit=st.write,
+                        emit=lambda event: detail.caption(
+                            "Reading document information..."
+                        ),
                     )
                 except ERRORS:
                     status.update(label="Extraction could not complete", state="error")
@@ -497,8 +421,6 @@ def review_view(contact, body=None):
         st.info(
             "Your manual corrections will be stored separately from the original document evidence."
         )
-    with st.expander("Original document evidence and extraction methods"):
-        st.json(masked(draft["documents"]))
     confirm = st.checkbox(
         "I have reviewed and confirm the information above",
         key="confirm_" + draft["preview_token"],
@@ -515,10 +437,11 @@ def review_view(contact, body=None):
             progress = st.progress(0.0)
             events = []
             with st.status("Verifying your application", expanded=True) as status:
+                detail = st.empty()
 
                 def update(line):
                     events.append(line)
-                    st.write(line)
+                    detail.caption("Checking your application...")
                     # Only the returned committed outcome can reach 100%.
                     progress.progress(min(0.95, len(events) * 0.09))
 
@@ -744,6 +667,44 @@ def internal():
     except ERRORS:
         st.error("Could not read dashboard data.")
         return
+    from .email_delivery import audit, retry
+
+    with st.expander("Email delivery audit and retries"):
+        mail_rows, mail_attempts = audit(portal.db_path(), code)
+        if mail_rows:
+            st.dataframe(
+                [
+                    dict(
+                        zip(
+                            ("Run", "State", "Attempts", "Error category", "Updated"),
+                            row,
+                        )
+                    )
+                    for row in mail_rows
+                ],
+                hide_index=True,
+            )
+            st.write(
+                "SMTP acceptance does not confirm inbox delivery. Maximum three attempts; uncertain sends are not resent."
+            )
+            eligible = [
+                r[0]
+                for r in mail_rows
+                if r[1] in {"failed", "not_configured"} and r[2] < 3
+            ]
+            if eligible:
+                selected_mail = st.selectbox("Email notification to retry", eligible)
+                if st.button("Retry email delivery"):
+                    try:
+                        retry(portal.db_path(), selected_mail, code)
+                        st.rerun()
+                    except ERRORS:
+                        st.error(
+                            "Email retry unavailable. The application decision is unchanged."
+                        )
+            st.write(mail_attempts)
+        else:
+            st.caption("No email events yet.")
     review_queue(data, code)
     cols = st.columns(4)
     cols[0].metric("Unique applications", data["total"])

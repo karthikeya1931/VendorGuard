@@ -1,0 +1,9 @@
+{
+  "attempts": 8,
+  "reserved_cost_usd": 0.01406732,
+  "max_attempts": 16,
+  "max_estimated_usd": 0.1,
+  "availability_attempts": 2,
+  "total_api_attempts": 10,
+  "max_inference_attempts_after_preflight": 14
+}

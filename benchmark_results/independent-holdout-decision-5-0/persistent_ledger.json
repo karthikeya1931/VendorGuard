@@ -1,0 +1,1832 @@
+{
+  "rows": [
+    {
+      "index": 1,
+      "phase": "cold",
+      "vendor": "V01",
+      "source": "0ac03b376661f2439bb42bf79539bc190c068ede26bcef5959f2656b5fb26f75",
+      "reservation_usd": 0.00133218,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.249586125,
+        "prompt_tokens": 594,
+        "prompt_time": 0.032101793,
+        "completion_tokens": 83,
+        "completion_time": 0.087365486,
+        "total_tokens": 677,
+        "total_time": 0.119467279,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "98",
+          "x-ratelimit-reset-requests": "28m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7243",
+          "x-ratelimit-reset-tokens": "5.677s"
+        },
+        "retry_after_seconds": 1728.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"trade_name\",\"value\":\"SYNTHETIC \u2011 FOR SOFTWARE TESTING ONLY Kaveri Loomworks\",\"quote\":\"Trade Name, if any | SYNTHETIC \u2011 FOR SOFTWARE TESTING ONLY Kaveri Loomworks\",\"page\":1}]}",
+      "provider_ms": 714.2910999973537
+    },
+    {
+      "index": 2,
+      "phase": "cold",
+      "vendor": "V02",
+      "source": "0e69db397c6e27642d7fcfd2c5eef36c71eeb3ed314e4628491f50f1abe56ecf",
+      "reservation_usd": 0.00127217,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.049941274,
+        "prompt_tokens": 493,
+        "prompt_time": 0.025417626,
+        "completion_tokens": 107,
+        "completion_time": 0.148645013,
+        "total_tokens": 600,
+        "total_time": 0.174062639,
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "97",
+          "x-ratelimit-reset-requests": "43m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7424",
+          "x-ratelimit-reset-tokens": "4.319s"
+        },
+        "retry_after_seconds": 2592.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"legal_name\",\"value\":\"Brightforge Components Private Limited\",\"quote\":\"Entity registered as\\nBrightforge Components Private Limited\",\"page\":1},{\"field\":\"pan\",\"value\":\"AAHCB7351Q\",\"quote\":\"Tax A/c No. (PAN)\\nAAHCB7351Q\",\"page\":1}]}",
+      "provider_ms": 525.5415999999968
+    },
+    {
+      "index": 3,
+      "phase": "cold",
+      "vendor": "V02",
+      "source": "5f1c92e7c6e891cd9edfe799d613978f527bbdccc882ff0b988a4fd53c01d0c0",
+      "reservation_usd": 0.00077076,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.24933783,
+        "prompt_tokens": 512,
+        "prompt_time": 0.026237782,
+        "completion_tokens": 135,
+        "completion_time": 0.144173533,
+        "total_tokens": 647,
+        "total_time": 0.170411315,
+        "completion_tokens_details": {
+          "reasoning_tokens": 61
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "96",
+          "x-ratelimit-reset-requests": "57m36s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7323",
+          "x-ratelimit-reset-tokens": "5.077s"
+        },
+        "retry_after_seconds": 3456.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"detected_type\":\"BANK\",\"evidence\":[{\"page\":1,\"quote\":\"Beneficiary Confirmation Slip\"},{\"page\":1,\"quote\":\"RTGS / NEFT Code\"},{\"page\":1,\"quote\":\"A/c No.\"},{\"page\":1,\"quote\":\"Chakri Industrial Area Branch\"}]}",
+      "provider_ms": 646.3098999956856
+    },
+    {
+      "index": 4,
+      "phase": "cold",
+      "vendor": "V03",
+      "source": "9231f51ce7aa1ae704fc74c41057f2e2fffbfab83f0c8a76e157d935cd47e5da",
+      "reservation_usd": 0.0013338800000000002,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.844926037,
+        "prompt_tokens": 586,
+        "prompt_time": 0.107639255,
+        "completion_tokens": 71,
+        "completion_time": 0.076809048,
+        "total_tokens": 657,
+        "total_time": 0.184448303,
+        "completion_tokens_details": {
+          "reasoning_tokens": 35
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "95",
+          "x-ratelimit-reset-requests": "1h12m0s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7307",
+          "x-ratelimit-reset-tokens": "5.197s"
+        },
+        "retry_after_seconds": 4320.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"valid_to\",\"value\":null,\"quote\":null,\"page\":1}]}",
+      "provider_ms": 1185.6840000109514
+    },
+    {
+      "index": 5,
+      "phase": "cold",
+      "vendor": "V03",
+      "source": "e8263eee3b8d0f340d861fc12a614984b0dccc843db97c1b034b3eb9575d02e1",
+      "reservation_usd": 0.0013536,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.257969008,
+        "prompt_tokens": 592,
+        "prompt_time": 0.03446242,
+        "completion_tokens": 256,
+        "completion_time": 0.268987589,
+        "total_tokens": 848,
+        "total_time": 0.303450009,
+        "completion_tokens_details": {
+          "reasoning_tokens": 82
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "94",
+          "x-ratelimit-reset-requests": "1h26m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7273",
+          "x-ratelimit-reset-tokens": "5.452s"
+        },
+        "retry_after_seconds": 5184.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Sundarban Agrotech and Cold Chain Solutions Private Limited\",\"quote\":\"Title of Account\\nSundarban Agrotech and Cold Chain Solutions Private Limited\",\"page\":1},{\"field\":\"account_type\",\"value\":\"Current Account\",\"quote\":\"Product\\nCurrent Account\",\"page\":1},{\"field\":\"bank_name\",\"value\":\"Eastern Delta Co-operative Bank\",\"quote\":\"Eastern Delta Co-operative Bank\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Lavanhrad New Town Sector 7\",\"quote\":\"Home Branch\\nLavanhrad New Town\\nSector 7\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"EDCB0000092\",\"quote\":\"IFS Code\\nEDCB0000092\",\"page\":1}]}",
+      "provider_ms": 713.3640999963973
+    },
+    {
+      "index": 6,
+      "phase": "cold",
+      "vendor": "V04",
+      "source": "27256a66b082e68165049f5b206abdd7ba6846ed3af70047f0f20d047bc92fbd",
+      "reservation_usd": 0.0013502,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.159580239,
+        "prompt_tokens": 578,
+        "prompt_time": 0.163940203,
+        "completion_tokens": 271,
+        "completion_time": 0.279251233,
+        "total_tokens": 849,
+        "total_time": 0.443191436,
+        "completion_tokens_details": {
+          "reasoning_tokens": 121
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "93",
+          "x-ratelimit-reset-requests": "1h40m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7166",
+          "x-ratelimit-reset-tokens": "6.255s"
+        },
+        "retry_after_seconds": 6048.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"issue_date\",\"value\":\"09 October 2019\",\"quote\":\"Date of certificate : 09 October 2019\",\"page\":1},{\"field\":\"valid_from\",\"value\":\"01 October 2019\",\"quote\":\"Date of registration (effective) : 01 October 2019\",\"page\":1},{\"field\":\"registered_address\",\"value\":\"E-47, Gulmohar Udyog Vihar, Amerpur Extension, Jaipur, Rajasthan - 302999\",\"quote\":\"Principal address : E-47, Gulmohar Udyog Vihar, Amerpur Extension, Jaipur, Rajasthan - 302999\",\"page\":1}]}",
+      "provider_ms": 742.1758999989834
+    },
+    {
+      "index": 7,
+      "phase": "cold",
+      "vendor": "V04",
+      "source": "43734bc37d9faa84dd1b304872b3b33650627c462f156d952585cb5d724b7565",
+      "reservation_usd": 0.00129461,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.255139775,
+        "prompt_tokens": 506,
+        "prompt_time": 0.026273503,
+        "completion_tokens": 241,
+        "completion_time": 0.250905839,
+        "total_tokens": 747,
+        "total_time": 0.277179342,
+        "completion_tokens_details": {
+          "reasoning_tokens": 131
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "92",
+          "x-ratelimit-reset-requests": "1h55m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7339",
+          "x-ratelimit-reset-tokens": "4.957s"
+        },
+        "retry_after_seconds": 6912.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"date_of_incorporation\",\"value\":\"5 August 2019\",\"quote\":\"a company incorporated on 5 August 2019\",\"page\":1},{\"field\":\"legal_name\",\"value\":\"Aravalli Digital Print Private Limited\",\"quote\":\"Aravalli Digital Print Private Limited\",\"page\":1},{\"field\":\"pan\",\"value\":\"AAJCA6620F\",\"quote\":\"Permanent Account Number AAJCA6620F\",\"page\":1}]}",
+      "provider_ms": 703.7407000025269
+    },
+    {
+      "index": 8,
+      "phase": "cold",
+      "vendor": "V04",
+      "source": "61ef2ed3d90c8b1117b90fc3e5e8860efd733be4761f5d67204c9ab7469ec29e",
+      "reservation_usd": 0.00086086,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.153180468,
+        "prompt_tokens": 628,
+        "prompt_time": 0.0332556,
+        "completion_tokens": 141,
+        "completion_time": 0.15158832,
+        "total_tokens": 769,
+        "total_time": 0.18484392,
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "91",
+          "x-ratelimit-reset-requests": "2h9m36s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7265",
+          "x-ratelimit-reset-tokens": "5.512s"
+        },
+        "retry_after_seconds": 7776.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"detected_type\":\"BANK\",\"evidence\":[{\"page\":1,\"quote\":\"We write at the request of our customer, Aravalli Digital Print Private Limited, who have banked with our Amerpur Extension branch since late 2019. The firm operates a current account with us, and payments intended for them may be credited to account 60210004387 held in their own name.\"},{\"page\":1,\"quote\":\"This letter is issued without any financial liability on the part of the Bank or its officers.\"}]}",
+      "provider_ms": 583.5356000025058
+    },
+    {
+      "index": 9,
+      "phase": "cold",
+      "vendor": "V04",
+      "source": "61ef2ed3d90c8b1117b90fc3e5e8860efd733be4761f5d67204c9ab7469ec29e",
+      "reservation_usd": 0.0014482899999999999,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.277152481,
+        "prompt_tokens": 701,
+        "prompt_time": 0.042708037,
+        "completion_tokens": 303,
+        "completion_time": 0.314392484,
+        "total_tokens": 1004,
+        "total_time": 0.357100521,
+        "completion_tokens_details": {
+          "reasoning_tokens": 127
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "90",
+          "x-ratelimit-reset-requests": "2h24m0s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7158",
+          "x-ratelimit-reset-tokens": "6.314s"
+        },
+        "retry_after_seconds": 8640.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Aravalli Digital Print Private Limited\",\"quote\":\"\\\"Aravalli Digital Print Private Limited\\\"\",\"page\":1},{\"field\":\"account_number\",\"value\":\"60210004387\",\"quote\":\"\\\"account 60210004387\\\"\",\"page\":1},{\"field\":\"account_type\",\"value\":\"current account\",\"quote\":\"\\\"current account\\\"\",\"page\":1},{\"field\":\"bank_name\",\"value\":\"THAR UNITY BANK\",\"quote\":\"\\\"THAR UNITY BANK\\\"\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Amerpur Extension branch\",\"quote\":\"\\\"Amerpur Extension branch\\\"\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"THUB0006021\",\"quote\":\"\\\"THUB0006021\\\"\",\"page\":1}]}",
+      "provider_ms": 2747.860999996192
+    },
+    {
+      "index": 10,
+      "phase": "cold",
+      "vendor": "V05",
+      "source": "a53b5c0f08e4e7adb0c4fd691d74af39fdd1f8b24a53b4f38604d4b7770eebd6",
+      "reservation_usd": 0.0010091,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.256198398,
+        "prompt_tokens": 874,
+        "prompt_time": 0.04648628,
+        "completion_tokens": 178,
+        "completion_time": 0.193877154,
+        "total_tokens": 1052,
+        "total_time": 0.240363434,
+        "completion_tokens_details": {
+          "reasoning_tokens": 79
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "89",
+          "x-ratelimit-reset-requests": "2h38m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6823",
+          "x-ratelimit-reset-tokens": "8.827s"
+        },
+        "retry_after_seconds": 9504.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"detected_type\":\"GST\",\"evidence\":[{\"page\":2,\"quote\":\"Registration No.\\n29AAFCN8013K1Z6\"},{\"page\":2,\"quote\":\"Name (Legal)\\nNilgiri Biopack Industries Private Limited\"},{\"page\":3,\"quote\":\"Nature of Registration\\nRegular\"},{\"page\":3,\"quote\":\"Liable with effect from\\n1st July 2017\"}]}",
+      "provider_ms": 634.9170999892522
+    },
+    {
+      "index": 11,
+      "phase": "cold",
+      "vendor": "V05",
+      "source": "381558ad076c53e68b9437e8b50d27ff006d3197a1f7e99683332f67b4054b52",
+      "reservation_usd": 0.00122668,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.277216572,
+        "prompt_tokens": 759,
+        "prompt_time": 0.039453237,
+        "completion_tokens": 57,
+        "completion_time": 0.058791628,
+        "total_tokens": 816,
+        "total_time": 0.098244865,
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "88",
+          "x-ratelimit-reset-requests": "2h52m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7000",
+          "x-ratelimit-reset-tokens": "7.5s"
+        },
+        "retry_after_seconds": 10368.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_number\",\"value\":\"001700560034\",\"quote\":\"Bank Account Number\\n001700560034\",\"page\":3}]}",
+      "provider_ms": 4415.832300001057
+    },
+    {
+      "index": 12,
+      "phase": "cold",
+      "vendor": "V06",
+      "source": "bc3c6a024ba5dfa27c7ed3fdbf4b58c519d41b14077a2b17b87193a36b12b85a",
+      "reservation_usd": 0.0010976500000000001,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.250451886,
+        "prompt_tokens": 546,
+        "prompt_time": 0.026562373,
+        "completion_tokens": 104,
+        "completion_time": 0.105833619,
+        "total_tokens": 650,
+        "total_time": 0.132395992,
+        "completion_tokens_details": {
+          "reasoning_tokens": 14
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "87",
+          "x-ratelimit-reset-requests": "3h7m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7213",
+          "x-ratelimit-reset-tokens": "5.902s"
+        },
+        "retry_after_seconds": 11232.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"registered_address\",\"value\":\"302, Shilpa Trade Centre, Ring Road Square, Narmadapur Colony, Indore, Madhya Pradesh - 452999\",\"quote\":\"302, Shilpa Trade Centre, Ring Road Square, Narmadapur Colony,\\nIndore, Madhya Pradesh - 452999\",\"page\":1}]}",
+      "provider_ms": 517.661699996097
+    },
+    {
+      "index": 13,
+      "phase": "cold",
+      "vendor": "V06",
+      "source": "61a238737114ce9b65f8859e31c210c5c9d86887fb55d2722bfca796251dd11d",
+      "reservation_usd": 0.00124633,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.275395999,
+        "prompt_tokens": 464,
+        "prompt_time": 0.02394372,
+        "completion_tokens": 102,
+        "completion_time": 0.105799516,
+        "total_tokens": 566,
+        "total_time": 0.129743236,
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "86",
+          "x-ratelimit-reset-requests": "3h21m36s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7295",
+          "x-ratelimit-reset-tokens": "5.287s"
+        },
+        "retry_after_seconds": 12096.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"date_of_incorporation\",\"page\":1,\"quote\":\"DOI 14th September, 2012\",\"value\":\"14th September, 2012\"},{\"field\":\"pan\",\"page\":1,\"quote\":\"PAN AAECV5097R\",\"value\":\"AAECV5097R\"}]}",
+      "provider_ms": 614.4832999998471
+    },
+    {
+      "index": 14,
+      "phase": "cold",
+      "vendor": "V06",
+      "source": "e9002bdf19e6c59a976b5eb7d2a2c8b44427302025f594a70a735e2e48934091",
+      "reservation_usd": 0.00107895,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.315875283,
+        "prompt_tokens": 512,
+        "prompt_time": 0.029779457,
+        "completion_tokens": 66,
+        "completion_time": 0.067780289,
+        "total_tokens": 578,
+        "total_time": 0.097559746,
+        "completion_tokens_details": {
+          "reasoning_tokens": 25
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "85",
+          "x-ratelimit-reset-requests": "3h36m0s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7321",
+          "x-ratelimit-reset-tokens": "5.092s"
+        },
+        "retry_after_seconds": 12960.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_type\",\"value\":\"Overdraft\",\"quote\":\"A/c Type\\nOverdraft\",\"page\":1}]}",
+      "provider_ms": 861.615100002382
+    },
+    {
+      "index": 15,
+      "phase": "cold",
+      "vendor": "V07",
+      "source": "b73102f642bb5db66c997635083aad8dd9ebe90c98932c07acfa83331011098f",
+      "reservation_usd": 0.0008156400000000001,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.274908484,
+        "prompt_tokens": 604,
+        "prompt_time": 0.036719505,
+        "completion_tokens": 107,
+        "completion_time": 0.110482985,
+        "total_tokens": 711,
+        "total_time": 0.14720249,
+        "completion_tokens_details": {
+          "reasoning_tokens": 42
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "84",
+          "x-ratelimit-reset-requests": "3h50m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7155",
+          "x-ratelimit-reset-tokens": "6.337s"
+        },
+        "retry_after_seconds": 13824.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"detected_type\":\"GST\",\"evidence\":[{\"page\":1,\"quote\":\"GSTIN...........\\n30AAGCK3348B1Z4\\nLEGAL NAME......\\nKONKAN MARINE SUPPLIES PVT LTD\"}]}",
+      "provider_ms": 568.063800004893
+    },
+    {
+      "index": 16,
+      "phase": "cold",
+      "vendor": "V07",
+      "source": "418ab2d11761fcacf9911ad60399e376ce3f858b589c85384928e5a757aa39a6",
+      "reservation_usd": 0.0010118,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.249575579,
+        "prompt_tokens": 435,
+        "prompt_time": 0.02591274,
+        "completion_tokens": 77,
+        "completion_time": 0.078901565,
+        "total_tokens": 512,
+        "total_time": 0.104814305,
+        "completion_tokens_details": {
+          "reasoning_tokens": 13
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "83",
+          "x-ratelimit-reset-requests": "4h4m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7412",
+          "x-ratelimit-reset-tokens": "4.41s"
+        },
+        "retry_after_seconds": 14688.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"pan\",\"value\":\"AAGCK3348B\",\"quote\":\"Permanent Account No:\\nSYNTHETIC \\u2014 FOR SOFTWARE TESTING ONLY\\nAAGCK3348B\",\"page\":1}]}",
+      "provider_ms": 487.0904999988852
+    },
+    {
+      "index": 17,
+      "phase": "cold",
+      "vendor": "V07",
+      "source": "f70955f142a45801505630244a4c280e0d9ce7d473c5ac4e2f0430883ca9978f",
+      "reservation_usd": 0.0013993299999999998,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.304535376,
+        "prompt_tokens": 661,
+        "prompt_time": 0.034626132,
+        "completion_tokens": 287,
+        "completion_time": 0.304091258,
+        "total_tokens": 948,
+        "total_time": 0.33871739,
+        "completion_tokens_details": {
+          "reasoning_tokens": 161
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "82",
+          "x-ratelimit-reset-requests": "4h19m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7098",
+          "x-ratelimit-reset-tokens": "6.765s"
+        },
+        "retry_after_seconds": 15552.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Konkan Marine Supplies Private Limited\",\"quote\":\"Account in the name of Konkan Marine Supplies Private Limited\",\"page\":1},{\"field\":\"account_number\",\"value\":\"007890012345\",\"quote\":\"Current Account No. 007890012345\",\"page\":1},{\"field\":\"account_type\",\"value\":\"Current\",\"quote\":\"Account Category Current\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Zuari Jetty Road Branch\",\"quote\":\"Zuari Jetty Road Branch\",\"page\":1}]}",
+      "provider_ms": 769.3367000028957
+    },
+    {
+      "index": 18,
+      "phase": "cold",
+      "vendor": "V08",
+      "source": "7ce613104c44d24e93ebd6c3e895017a577c8a5035112dd6276bbd6400f5e835",
+      "reservation_usd": 0.00106705,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.255764575,
+        "prompt_tokens": 515,
+        "prompt_time": 0.032837994,
+        "completion_tokens": 95,
+        "completion_time": 0.097615642,
+        "total_tokens": 610,
+        "total_time": 0.130453636,
+        "completion_tokens_details": {
+          "reasoning_tokens": 45
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "81",
+          "x-ratelimit-reset-requests": "4h33m36s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7198",
+          "x-ratelimit-reset-tokens": "6.015s"
+        },
+        "retry_after_seconds": 16416.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"valid_from\",\"value\":\"01/09/2020\",\"quote\":\"Date of Validity 01/09/2020\",\"page\":1}]}",
+      "provider_ms": 540.9553999925265
+    },
+    {
+      "index": 19,
+      "phase": "cold",
+      "vendor": "V08",
+      "source": "a05f44efc6dc94b8ca681e7715bdac41f5092cc120fbcd665277790ec0dea860",
+      "reservation_usd": 0.0013478200000000002,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.285769955,
+        "prompt_tokens": 587,
+        "prompt_time": 0.102847373,
+        "completion_tokens": 205,
+        "completion_time": 0.208858636,
+        "total_tokens": 792,
+        "total_time": 0.311706009,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "80",
+          "x-ratelimit-reset-requests": "4h48m0s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7347",
+          "x-ratelimit-reset-tokens": "4.897s"
+        },
+        "retry_after_seconds": 17280.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Satpura Electricals Private Limited\",\"quote\":\"Customer Name\\n:\\nSatpura Electricals Private Limited\",\"page\":1},{\"field\":\"account_number\",\"value\":\"50100234567890\",\"quote\":\"Account No | :\\n50100234567890\",\"page\":1},{\"field\":\"account_type\",\"value\":\"Current\",\"quote\":\"Scheme\\n:\\nCurrent\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Bhanpuri\",\"quote\":\"Branch | :\\nBhanpuri\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"MHNB0000501\",\"quote\":\"IFSC | :\\nMHNB0000501\",\"page\":1},{\"field\":\"pan\",\"value\":\"AAMCS9175D\",\"quote\":\"PAN | :\\nAAMCS9175D\",\"page\":1}]}",
+      "provider_ms": 805.4458000115119
+    },
+    {
+      "index": 20,
+      "phase": "cold",
+      "vendor": "V09",
+      "source": "16d33d33e2a06282b361744e4191c63e8378df336ccbd34db693583aa1cbc3a4",
+      "reservation_usd": 0.0007926900000000001,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.254084905,
+        "prompt_tokens": 548,
+        "prompt_time": 0.019434306,
+        "completion_tokens": 157,
+        "completion_time": 0.163163421,
+        "total_tokens": 705,
+        "total_time": 0.182597727,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 83
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "79",
+          "x-ratelimit-reset-requests": "5h2m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7247",
+          "x-ratelimit-reset-tokens": "5.647s"
+        },
+        "retry_after_seconds": 18144.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"detected_type\":\"GST\",\"evidence\":[{\"page\":1,\"quote\":\"Registered Taxpayer Certificate\"},{\"page\":1,\"quote\":\"GST Number\\n36AANCP2286J1ZW\"},{\"page\":1,\"quote\":\"Registered person\\nPeregrine Office Solutions Private Limited\"}]}",
+      "provider_ms": 631.5484000078868
+    },
+    {
+      "index": 21,
+      "phase": "cold",
+      "vendor": "V09",
+      "source": "f30327b97e4424af642672bf3b6a2c505d927a1895a37369bb8222c847d4075a",
+      "reservation_usd": 0.0012482,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.621434333,
+        "prompt_tokens": 461,
+        "prompt_time": 0.090491134,
+        "completion_tokens": 117,
+        "completion_time": 0.124211612,
+        "total_tokens": 578,
+        "total_time": 0.214702746,
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "78",
+          "x-ratelimit-reset-requests": "5h16m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7462",
+          "x-ratelimit-reset-tokens": "4.035s"
+        },
+        "retry_after_seconds": 19008.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"legal_name\",\"value\":\"Peregrine Office Solutions Private Limited\",\"quote\":\"Applicant\\nPeregrine Office Solutions Private Limited\",\"page\":1},{\"field\":\"pan\",\"value\":\"AANCP2286J\",\"quote\":\"PAN\\nAANCP2286J\",\"page\":1}]}",
+      "provider_ms": 1273.5481999989133
+    },
+    {
+      "index": 22,
+      "phase": "cold",
+      "vendor": "V09",
+      "source": "5c3bce4e7658b56a0492c193c0f7f54a8ad3eb5e6aeb934cfcbe6ad1508c4e8d",
+      "reservation_usd": 0.0012986900000000001,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.275937845,
+        "prompt_tokens": 515,
+        "prompt_time": 0.026309508,
+        "completion_tokens": 159,
+        "completion_time": 0.161912559,
+        "total_tokens": 674,
+        "total_time": 0.188222067,
+        "completion_tokens_details": {
+          "reasoning_tokens": 49
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "77",
+          "x-ratelimit-reset-requests": "5h31m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7280",
+          "x-ratelimit-reset-tokens": "5.399s"
+        },
+        "retry_after_seconds": 19872.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Peregrine Office Solutions Private Limited\",\"quote\":\"Payee Name Peregrine Office Solutions Private Limited\",\"page\":1},{\"field\":\"account_number\",\"value\":\"004512309876\",\"quote\":\"Account # 004512309876\",\"page\":1},{\"field\":\"bank_name\",\"value\":\"Narmada Crest Bank\",\"quote\":\"Narmada Crest Bank confirms the following for its customer.\",\"page\":1}]}",
+      "provider_ms": 614.3574000016088
+    },
+    {
+      "index": 23,
+      "phase": "cold",
+      "vendor": "V10",
+      "source": "5c2c780c89403c9fd879ea598b47bff35fd7f80295cad5d356a3ff64302ada33",
+      "reservation_usd": 0.0014049400000000001,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.255673422,
+        "prompt_tokens": 642,
+        "prompt_time": 0.039741188,
+        "completion_tokens": 538,
+        "completion_time": 0.615816779,
+        "total_tokens": 1180,
+        "total_time": 0.655557967,
+        "completion_tokens_details": {
+          "reasoning_tokens": 296
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "76",
+          "x-ratelimit-reset-requests": "5h45m36s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7153",
+          "x-ratelimit-reset-tokens": "6.352s"
+        },
+        "retry_after_seconds": 20736.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"constitution_of_business\",\"value\":\"Private Limited Company\",\"quote\":\"Constitution | SYNTHETIC  \u2014 FOR SOFTWARE TESTING ONLY\\nPrivate Limited Company\",\"page\":1},{\"field\":\"gstin\",\"value\":\"05AAQCH4471N1ZZ\",\"quote\":\"GST Identification No.\\n05AAQCH4471N1ZZ\",\"page\":1},{\"field\":\"issue_date\",\"value\":\"19/02/2018\",\"quote\":\"Issued\\n19/02/2018\",\"page\":1},{\"field\":\"registered_address\",\"value\":\"Khata 112, Selaqui Extension, Chakrata Road, Dehradun, Uttarakhand - 248999\",\"quote\":\"Address of Business\\nKhata 112, Selaqui Extension, Chakrata Road, Dehradun, Uttarakhand - 248999\",\"page\":1},{\"field\":\"registration_type\",\"value\":\"Regular\",\"quote\":\"Type\\nRegular\",\"page\":1},{\"field\":\"valid_from\",\"value\":\"01/07/2017\",\"quote\":\"From\\n01/07/2017\",\"page\":1}]}",
+      "provider_ms": 1058.6815999995451
+    },
+    {
+      "index": 24,
+      "phase": "cold",
+      "vendor": "R-incomplete_bank",
+      "source": "936b0f4d62a84e8f406c085a97bb3548e8115bfd99ba949bc96c3dae79faa732",
+      "reservation_usd": 0.00134442,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.25158723,
+        "prompt_tokens": 565,
+        "prompt_time": 0.043253098,
+        "completion_tokens": 164,
+        "completion_time": 0.179290382,
+        "total_tokens": 729,
+        "total_time": 0.22254348,
+        "completion_tokens_details": {
+          "reasoning_tokens": 26
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "75",
+          "x-ratelimit-reset-requests": "6h0m0s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7318",
+          "x-ratelimit-reset-tokens": "5.115s"
+        },
+        "retry_after_seconds": 21600.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Lotus Quarry Minerals Private Limited\",\"quote\":\"Lotus Quarry Minerals Private Limited maintains a current account\",\"page\":1},{\"field\":\"account_type\",\"value\":\"current\",\"quote\":\"maintains a current account\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Harbour Road\",\"quote\":\"our Harbour Road branch\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"SGUB0000221\",\"quote\":\"IFSC SGUB0000221\",\"page\":1},{\"field\":\"account_number\",\"value\":null,\"quote\":null,\"page\":null}]}",
+      "provider_ms": 707.3259000026155
+    },
+    {
+      "index": 25,
+      "phase": "cold",
+      "vendor": "R-invalid_gstin",
+      "source": "4aef8f43d4b2251cd031eb154c673aacf0c00ccdd5ef8714091accb6ffc1d3ea",
+      "reservation_usd": 0.00106025,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.274518363,
+        "prompt_tokens": 490,
+        "prompt_time": 0.025155499,
+        "completion_tokens": 116,
+        "completion_time": 0.117715998,
+        "total_tokens": 606,
+        "total_time": 0.142871497,
+        "completion_tokens_details": {
+          "reasoning_tokens": 51
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "74",
+          "x-ratelimit-reset-requests": "6h14m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6972",
+          "x-ratelimit-reset-tokens": "7.71s"
+        },
+        "retry_after_seconds": 22464.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"registered_address\",\"value\":\"Plot 7, Kiln Estate, Morbi, Gujarat - 363999\",\"quote\":\"Plot 7, Kiln Estate, Morbi, Gujarat - 363999\",\"page\":1}]}",
+      "provider_ms": 571.9588000065414
+    },
+    {
+      "index": 26,
+      "phase": "warm",
+      "vendor": "V01",
+      "source": "0ac03b376661f2439bb42bf79539bc190c068ede26bcef5959f2656b5fb26f75",
+      "reservation_usd": 0.00133218,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.31842706,
+        "prompt_tokens": 594,
+        "prompt_time": 0.032037009,
+        "completion_tokens": 83,
+        "completion_time": 0.086911027,
+        "total_tokens": 677,
+        "total_time": 0.118948036,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "73",
+          "x-ratelimit-reset-requests": "6h28m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7242",
+          "x-ratelimit-reset-tokens": "5.685s"
+        },
+        "retry_after_seconds": 23328.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"trade_name\",\"value\":\"SYNTHETIC \\u2014 FOR SOFTWARE TESTING ONLY\",\"quote\":\"Trade Name, if any | SYNTHETIC \\u2014 FOR SOFTWARE TESTING ONLY\",\"page\":1}]}",
+      "provider_ms": 567.5042999937432
+    },
+    {
+      "index": 27,
+      "phase": "warm",
+      "vendor": "V02",
+      "source": "5f1c92e7c6e891cd9edfe799d613978f527bbdccc882ff0b988a4fd53c01d0c0",
+      "reservation_usd": 0.00077076,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.27281448,
+        "prompt_tokens": 512,
+        "prompt_time": 0.026588182,
+        "completion_tokens": 104,
+        "completion_time": 0.107823643,
+        "total_tokens": 616,
+        "total_time": 0.134411825,
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "72",
+          "x-ratelimit-reset-requests": "6h43m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6950",
+          "x-ratelimit-reset-tokens": "7.875s"
+        },
+        "retry_after_seconds": 24192.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"detected_type\":\"BANK\",\"evidence\":[{\"page\":1,\"quote\":\"DECCAN MERIDIAN BANK\"}]}",
+      "provider_ms": 534.3144999933429
+    },
+    {
+      "index": 28,
+      "phase": "warm",
+      "vendor": "V02",
+      "source": "5f1c92e7c6e891cd9edfe799d613978f527bbdccc882ff0b988a4fd53c01d0c0",
+      "reservation_usd": 0.00135819,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.275203126,
+        "prompt_tokens": 585,
+        "prompt_time": 0.031014889,
+        "completion_tokens": 200,
+        "completion_time": 0.205140838,
+        "total_tokens": 785,
+        "total_time": 0.236155727,
+        "completion_tokens_details": {
+          "reasoning_tokens": 27
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "71",
+          "x-ratelimit-reset-requests": "6h57m36s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6877",
+          "x-ratelimit-reset-tokens": "8.422s"
+        },
+        "retry_after_seconds": 25056.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Brightforge Components Private Limited\",\"quote\":\"Beneficiary\\nBrightforge Components Private Limited\",\"page\":1},{\"field\":\"account_number\",\"value\":\"000078451236\",\"quote\":\"A/c No.\\n000078451236\",\"page\":1},{\"field\":\"account_type\",\"value\":\"Cash Credit\",\"quote\":\"Nature of A/c\\nCash Credit\",\"page\":1},{\"field\":\"bank_name\",\"value\":\"DECCAN MERIDIAN BANK\",\"quote\":\"DECCAN MERIDIAN BANK\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Chakri Industrial Area Branch\",\"quote\":\"Chakri Industrial Area Branch\",\"page\":1},{\"field\":\"ifsc\",\"value\":null,\"quote\":null,\"page\":null}]}",
+      "provider_ms": 692.0952000073157
+    },
+    {
+      "index": 29,
+      "phase": "warm",
+      "vendor": "V03",
+      "source": "9231f51ce7aa1ae704fc74c41057f2e2fffbfab83f0c8a76e157d935cd47e5da",
+      "reservation_usd": 0.0013338800000000002,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.163624284,
+        "prompt_tokens": 586,
+        "prompt_time": 0.073570963,
+        "completion_tokens": 175,
+        "completion_time": 0.178375615,
+        "total_tokens": 761,
+        "total_time": 0.251946578,
+        "completion_tokens_details": {
+          "reasoning_tokens": 139
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "70",
+          "x-ratelimit-reset-requests": "7h12m0s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6876",
+          "x-ratelimit-reset-tokens": "8.43s"
+        },
+        "retry_after_seconds": 25920.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"valid_to\",\"value\":null,\"quote\":null,\"page\":null}]}",
+      "provider_ms": 1045.6558000005316
+    },
+    {
+      "index": 30,
+      "phase": "warm",
+      "vendor": "V03",
+      "source": "e8263eee3b8d0f340d861fc12a614984b0dccc843db97c1b034b3eb9575d02e1",
+      "reservation_usd": 0.0012803299999999999,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.313324703,
+        "prompt_tokens": 514,
+        "prompt_time": 0.033151536,
+        "completion_tokens": 165,
+        "completion_time": 0.174934685,
+        "total_tokens": 679,
+        "total_time": 0.208086221,
+        "completion_tokens_details": {
+          "reasoning_tokens": 72
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "69",
+          "x-ratelimit-reset-requests": "7h26m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7322",
+          "x-ratelimit-reset-tokens": "5.085s"
+        },
+        "retry_after_seconds": 26784.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Sundarban Agrotech and Cold Chain Solutions Private Limited\",\"quote\":\"Title of Account\\nSundarban Agrotech and Cold Chain Solutions Private Limited\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"EDCB0000092\",\"quote\":\"IFS Code\\nEDCB0000092\",\"page\":1}]}",
+      "provider_ms": 664.3824000057066
+    },
+    {
+      "index": 31,
+      "phase": "warm",
+      "vendor": "V04",
+      "source": "27256a66b082e68165049f5b206abdd7ba6846ed3af70047f0f20d047bc92fbd",
+      "reservation_usd": 0.0013502,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.271211112,
+        "prompt_tokens": 578,
+        "prompt_time": 0.036933664,
+        "completion_tokens": 185,
+        "completion_time": 0.189707443,
+        "total_tokens": 763,
+        "total_time": 0.226641107,
+        "completion_tokens_details": {
+          "reasoning_tokens": 35
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "68",
+          "x-ratelimit-reset-requests": "7h40m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6884",
+          "x-ratelimit-reset-tokens": "8.37s"
+        },
+        "retry_after_seconds": 27648.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"issue_date\",\"value\":\"09 October 2019\",\"quote\":\"Date of certificate : 09 October 2019\",\"page\":1},{\"field\":\"registered_address\",\"value\":\"E-47, Gulmohar Udyog Vihar, Amerpur Extension, Jaipur, Rajasthan - 302999\",\"quote\":\"Principal address : E-47, Gulmohar Udyog Vihar, Amerpur Extension, Jaipur, Rajasthan - 302999\",\"page\":1},{\"field\":\"valid_from\",\"value\":\"01 October 2019\",\"quote\":\"Date of registration (effective) : 01 October 2019\",\"page\":1}]}",
+      "provider_ms": 669.9460999952862
+    },
+    {
+      "index": 32,
+      "phase": "warm",
+      "vendor": "V04",
+      "source": "43734bc37d9faa84dd1b304872b3b33650627c462f156d952585cb5d724b7565",
+      "reservation_usd": 0.001056,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.275783133,
+        "prompt_tokens": 471,
+        "prompt_time": 0.028533986,
+        "completion_tokens": 73,
+        "completion_time": 0.079889973,
+        "total_tokens": 544,
+        "total_time": 0.108423959,
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "67",
+          "x-ratelimit-reset-requests": "7h55m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7364",
+          "x-ratelimit-reset-tokens": "4.77s"
+        },
+        "retry_after_seconds": 28512.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"legal_name\",\"value\":\"Aravalli Digital Print Private Limited\",\"quote\":\"\\\"Aravalli Digital Print Private Limited\\\"\",\"page\":1}]}",
+      "provider_ms": 545.2629000064917
+    },
+    {
+      "index": 33,
+      "phase": "warm",
+      "vendor": "V04",
+      "source": "61ef2ed3d90c8b1117b90fc3e5e8860efd733be4761f5d67204c9ab7469ec29e",
+      "reservation_usd": 0.0014482899999999999,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.282912841,
+        "prompt_tokens": 701,
+        "prompt_time": 0.037037827,
+        "completion_tokens": 374,
+        "completion_time": 0.380000586,
+        "total_tokens": 1075,
+        "total_time": 0.417038413,
+        "completion_tokens_details": {
+          "reasoning_tokens": 119
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "66",
+          "x-ratelimit-reset-requests": "8h9m36s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7125",
+          "x-ratelimit-reset-tokens": "6.562s"
+        },
+        "retry_after_seconds": 29376.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Aravalli Digital Print Private Limited\",\"quote\":\"\\\"Our Ref: TUB/AMP/RM/2026/1187\\\" \\n\\\"...At the request of our customer, Aravalli Digital Print Private Limited, who have banked with...\\\"\",\"page\":1},{\"field\":\"account_number\",\"value\":\"60210004387\",\"quote\":\"\\\"...payments intended for them may be credited to account 60210004387 held in their own name.\\\"\",\"page\":1},{\"field\":\"account_type\",\"value\":\"current account\",\"quote\":\"\\\"The firm operates a current account with us...\\\"\",\"page\":1},{\"field\":\"bank_name\",\"value\":\"Thar Unity Bank\",\"quote\":\"\\\"SYNTHETIC \u2014 FOR SOFTWARE TESTING ONLY\\nTHAR UNITY BANK\\\"\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Amerpur Extension branch\",\"quote\":\"\\\"...with our Amerpur Extension branch since late 2019.\\\"\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"THUB0006021\",\"quote\":\"\\\"...branch identified by THUB0006021.\\\"\",\"page\":1}]}",
+      "provider_ms": 848.3264999958919
+    },
+    {
+      "index": 34,
+      "phase": "warm",
+      "vendor": "V05",
+      "source": "a53b5c0f08e4e7adb0c4fd691d74af39fdd1f8b24a53b4f38604d4b7770eebd6",
+      "reservation_usd": 0.0010091,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.156066954,
+        "prompt_tokens": 874,
+        "prompt_time": 0.038562286,
+        "completion_tokens": 174,
+        "completion_time": 0.177410447,
+        "total_tokens": 1048,
+        "total_time": 0.215972733,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 66
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "65",
+          "x-ratelimit-reset-requests": "8h23m59.999s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6752",
+          "x-ratelimit-reset-tokens": "9.36s"
+        },
+        "retry_after_seconds": 30239.999,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"detected_type\":\"GST\",\"evidence\":[{\"page\":2,\"quote\":\"Registration No.\\n29AAFCN8013K1Z6\"},{\"page\":2,\"quote\":\"Name (Legal)\\nNilgiri Biopack Industries Private Limited\"},{\"page\":1,\"quote\":\"Annexure \\u2014 Nilgiri Biopack Industries Private Limited\\nDoc Ref NBI/GST/000017\\nAnnexure to Registration Certificate\"}]}",
+      "provider_ms": 595.9327000018675
+    },
+    {
+      "index": 35,
+      "phase": "warm",
+      "vendor": "V05",
+      "source": "a53b5c0f08e4e7adb0c4fd691d74af39fdd1f8b24a53b4f38604d4b7770eebd6",
+      "reservation_usd": 0.00162577,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.276556411,
+        "prompt_tokens": 973,
+        "prompt_time": 0.056904768,
+        "completion_tokens": 306,
+        "completion_time": 0.31750624,
+        "total_tokens": 1279,
+        "total_time": 0.374411008,
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "64",
+          "x-ratelimit-reset-requests": "8h38m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6653",
+          "x-ratelimit-reset-tokens": "10.102s"
+        },
+        "retry_after_seconds": 31104.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"constitution_of_business\",\"value\":\"Private Limited Company\",\"quote\":\"Status of Business\\nPrivate Limited Company\",\"page\":2},{\"field\":\"gstin\",\"value\":\"29AAFCN8013K1Z6\",\"quote\":\"Registration No.\\n29AAFCN8013K1Z6\",\"page\":2},{\"field\":\"issue_date\",\"value\":\"14th May 2021\",\"quote\":\"Certificate generated on\\n14th May 2021\",\"page\":3},{\"field\":\"legal_name\",\"value\":\"Nilgiri Biopack Industries Private Limited\",\"quote\":\"Name (Legal)\\nNilgiri Biopack Industries Private Limited\",\"page\":2},{\"field\":\"registered_address\",\"value\":\"Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka - 570999\",\"quote\":\"Principal Place of Business\\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -\\n570999\",\"page\":3},{\"field\":\"registration_type\",\"value\":\"Regular\",\"quote\":\"Nature of Registration\\nRegular\",\"page\":3},{\"field\":\"valid_from\",\"value\":\"1st July 2017\",\"quote\":\"Liable with effect from\\n1st July 2017\",\"page\":3}]}",
+      "provider_ms": 799.8110999906203
+    },
+    {
+      "index": 36,
+      "phase": "warm",
+      "vendor": "V06",
+      "source": "bc3c6a024ba5dfa27c7ed3fdbf4b58c519d41b14077a2b17b87193a36b12b85a",
+      "reservation_usd": 0.0010976500000000001,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.051112468,
+        "prompt_tokens": 546,
+        "prompt_time": 0.029084195,
+        "completion_tokens": 115,
+        "completion_time": 0.136191564,
+        "total_tokens": 661,
+        "total_time": 0.165275759,
+        "completion_tokens_details": {
+          "reasoning_tokens": 23
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "63",
+          "x-ratelimit-reset-requests": "8h52m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6916",
+          "x-ratelimit-reset-tokens": "8.13s"
+        },
+        "retry_after_seconds": 31968.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"registered_address\",\"value\":\"302, Shilpa Trade Centre, Ring Road Square, Narmadapur Colony, Indore, Madhya Pradesh - 452999\",\"quote\":\"Address\\n302, Shilpa Trade Centre, Ring Road Square, Narmadapur Colony,\\nIndore, Madhya Pradesh - 452999\",\"page\":1}]}",
+      "provider_ms": 373.748699988937
+    },
+    {
+      "index": 37,
+      "phase": "warm",
+      "vendor": "V06",
+      "source": "e9002bdf19e6c59a976b5eb7d2a2c8b44427302025f594a70a735e2e48934091",
+      "reservation_usd": 0.00107895,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.277221401,
+        "prompt_tokens": 512,
+        "prompt_time": 0.053342557,
+        "completion_tokens": 63,
+        "completion_time": 0.064386324,
+        "total_tokens": 575,
+        "total_time": 0.117728881,
+        "completion_tokens_details": {
+          "reasoning_tokens": 21
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "62",
+          "x-ratelimit-reset-requests": "9h7m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7323",
+          "x-ratelimit-reset-tokens": "5.077s"
+        },
+        "retry_after_seconds": 32832.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_type\",\"value\":\"Overdraft\",\"quote\":\"\\\"A/c Type Overdraft\\\"\",\"page\":1}]}",
+      "provider_ms": 554.8701999941841
+    },
+    {
+      "index": 38,
+      "phase": "holdout",
+      "vendor": "H01",
+      "source": "8b9a8b1d2e4ca0a181059ae3e8a0cf62c507f22c65beef538138dfc3483f45a2",
+      "reservation_usd": 0.00088075,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.27765293,
+        "prompt_tokens": 676,
+        "prompt_time": 0.026284484,
+        "completion_tokens": 117,
+        "completion_time": 0.122819081,
+        "total_tokens": 793,
+        "total_time": 0.149103565,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "65",
+          "x-ratelimit-reset-requests": "8h23m59.999s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7176",
+          "x-ratelimit-reset-tokens": "6.18s"
+        },
+        "retry_after_seconds": 30239.999,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"detected_type\":\"GST\",\"evidence\":[{\"page\":1,\"quote\":\"GOODS AND SERVICES TAX\\nRegistration Certificate (specimen in the style of Form GST REG-06)\"},{\"page\":1,\"quote\":\"Registration Number : 27QXZCZ4821K1ZN\"}]}",
+      "provider_ms": 657.9052000015508
+    },
+    {
+      "index": 39,
+      "phase": "holdout",
+      "vendor": "H01",
+      "source": "8b9a8b1d2e4ca0a181059ae3e8a0cf62c507f22c65beef538138dfc3483f45a2",
+      "reservation_usd": 0.0014974200000000002,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.282826638,
+        "prompt_tokens": 775,
+        "prompt_time": 0.044802885,
+        "completion_tokens": 300,
+        "completion_time": 0.304946287,
+        "total_tokens": 1075,
+        "total_time": 0.349749172,
+        "completion_tokens_details": {
+          "reasoning_tokens": 22
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "64",
+          "x-ratelimit-reset-requests": "8h38m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7108",
+          "x-ratelimit-reset-tokens": "6.69s"
+        },
+        "retry_after_seconds": 31104.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"constitution_of_business\",\"value\":\"Private Limited Company\",\"quote\":\"Constitution of Business | Private Limited Company\",\"page\":1},{\"field\":\"gstin\",\"value\":\"27QXZCZ4821K1ZN\",\"quote\":\"Registration Number : 27QXZCZ4821K1ZN\",\"page\":1},{\"field\":\"issue_date\",\"value\":\"27/07/2018\",\"quote\":\"Date of issue of Certificate | 27/07/2018\",\"page\":1},{\"field\":\"legal_name\",\"value\":\"Zorvanta Polymers Private Limited\",\"quote\":\"Legal Name | Zorvanta Polymers Private Limited\",\"page\":1},{\"field\":\"registered_address\",\"value\":\"Plot No. 18, Kestrel Industrial Enclave, Bhosari, Pune, Maharashtra 411026\",\"quote\":\"Address of Principal Place of Business\\nPlot No. 18, Kestrel Industrial Enclave,\\nBhosari, Pune, Maharashtra 411026\",\"page\":1},{\"field\":\"registration_type\",\"value\":\"Regular\",\"quote\":\"Type of Registration | Regular\",\"page\":1},{\"field\":\"valid_from\",\"value\":\"20/07/2018\",\"quote\":\"Period of Validity - From | 20/07/2018\",\"page\":1}]}",
+      "provider_ms": 770.6217000086326
+    },
+    {
+      "index": 40,
+      "phase": "holdout",
+      "vendor": "H02",
+      "source": "35fdbe68bb2ad73457a6c1eb16ff90cd587aa7da9398a34d6166d06443c1a6d2",
+      "reservation_usd": 0.0013199400000000001,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.316140965,
+        "prompt_tokens": 550,
+        "prompt_time": 0.033665224,
+        "completion_tokens": 164,
+        "completion_time": 0.167689808,
+        "total_tokens": 714,
+        "total_time": 0.201355032,
+        "completion_tokens_details": {
+          "reasoning_tokens": 17
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "63",
+          "x-ratelimit-reset-requests": "8h52m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7021",
+          "x-ratelimit-reset-tokens": "7.342s"
+        },
+        "retry_after_seconds": 31968.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"date_of_incorporation\",\"value\":\"08-02-2021\",\"quote\":\"Entity came into existence on\\nAssessee status\\n08-02-2021\",\"page\":1},{\"field\":\"legal_name\",\"value\":\"QUILLMERE AGROTECH AND ALLIED SOLUTIONS PRIVATE LIMITED\",\"quote\":\"Assessee (name in full)\\nQUILLMERE AGROTECH AND ALLIED SOLUTIONS\\nPRIVATE LIMITED\",\"page\":1},{\"field\":\"pan\",\"value\":\"ZQKCQ7305M\",\"quote\":\"Identifier allotted (PAN)\\nZQKCQ7305M\",\"page\":1}]}",
+      "provider_ms": 649.8204999952577
+    },
+    {
+      "index": 41,
+      "phase": "holdout",
+      "vendor": "H02",
+      "source": "2b56c70754166989ffb249e40e9f5f88457b0b6ff79e0f05aa998f9f63a55b8b",
+      "reservation_usd": 0.0008482800000000001,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.336561373,
+        "prompt_tokens": 614,
+        "prompt_time": 0.052949845,
+        "completion_tokens": 182,
+        "completion_time": 0.19647103,
+        "total_tokens": 796,
+        "total_time": 0.249420875,
+        "completion_tokens_details": {
+          "reasoning_tokens": 35
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "62",
+          "x-ratelimit-reset-requests": "9h7m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7034",
+          "x-ratelimit-reset-tokens": "7.245s"
+        },
+        "retry_after_seconds": 32832.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"detected_type\":\"BANK\",\"evidence\":[{\"page\":1,\"quote\":\"KAVERI CREST BANK\\nAccount profile sheet\\nOperative A/c No.\\nRouting code for NEFT / RTGS\\nFacility category\\n0044 1700 2386 51\\nZKCB0CBE017\\nCurrent\\nBeneficiary title (as maintained in our books)\\nInstitution\\nQuillmere Agrotech and Allied Solutions\\nPrivate Limited\\nKaveri Crest Bank\\nServicing office\\nSheet prepared on\\nVelandipalayam (Thadagam Road),\\nCoimbatore\\n04-Dec-2026\"}] }",
+      "provider_ms": 730.9795000037411
+    },
+    {
+      "index": 42,
+      "phase": "holdout",
+      "vendor": "H02",
+      "source": "2b56c70754166989ffb249e40e9f5f88457b0b6ff79e0f05aa998f9f63a55b8b",
+      "reservation_usd": 0.00143571,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.288683051,
+        "prompt_tokens": 687,
+        "prompt_time": 0.197250916,
+        "completion_tokens": 410,
+        "completion_time": 0.423497489,
+        "total_tokens": 1097,
+        "total_time": 0.620748405,
+        "completion_tokens_details": {
+          "reasoning_tokens": 172
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "61",
+          "x-ratelimit-reset-requests": "9h21m36s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7013",
+          "x-ratelimit-reset-tokens": "7.402s"
+        },
+        "retry_after_seconds": 33696.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Quillmere Agrotech and Allied Solutions Private Limited\",\"quote\":\"Beneficiary title (as maintained in our books) Quillmere Agrotech and Allied Solutions Private Limited\",\"page\":1},{\"field\":\"account_number\",\"value\":\"0044 1700 2386 51\",\"quote\":\"Operative A/c No. 0044 1700 2386 51\",\"page\":1},{\"field\":\"account_type\",\"value\":\"Current\",\"quote\":\"Facility category Current\",\"page\":1},{\"field\":\"bank_name\",\"value\":\"KAVERI CREST BANK\",\"quote\":\"KAVERI CREST BANK\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Velandipalayam (Thadagam Road), Coimbatore\",\"quote\":\"Servicing office Velandipalayam (Thadagam Road), Coimbatore\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"ZKCB0CBE017\",\"quote\":\"Routing code for NEFT / RTGS ZKCB0CBE017\",\"page\":1}]}",
+      "provider_ms": 1053.4486999968067
+    },
+    {
+      "index": 43,
+      "phase": "holdout",
+      "vendor": "H03",
+      "source": "dc1901c3eff6e0e4686dfb5abd523e27fbd0b9c3f74b0b928cd6664149330295",
+      "reservation_usd": 0.00111856,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.292399506,
+        "prompt_tokens": 556,
+        "prompt_time": 0.070281802,
+        "completion_tokens": 59,
+        "completion_time": 0.060779103,
+        "total_tokens": 615,
+        "total_time": 0.131060905,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "60",
+          "x-ratelimit-reset-requests": "9h36m0s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "6965",
+          "x-ratelimit-reset-tokens": "7.762s"
+        },
+        "retry_after_seconds": 34560.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"valid_from\",\"value\":\"1 July 2017\",\"quote\":\"Date of validity: from 1 July 2017\",\"page\":1}]}",
+      "provider_ms": 570.0460999942152
+    },
+    {
+      "index": 44,
+      "phase": "holdout",
+      "vendor": "H03",
+      "source": "dde09eed63e1e0e937e478c7366793746d82083604869eac18860a113a19470e",
+      "reservation_usd": 0.0012922300000000001,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.156175491,
+        "prompt_tokens": 510,
+        "prompt_time": 0.038412188,
+        "completion_tokens": 147,
+        "completion_time": 0.162048334,
+        "total_tokens": 657,
+        "total_time": 0.200460522,
+        "completion_tokens_details": {
+          "reasoning_tokens": 10
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "59",
+          "x-ratelimit-reset-requests": "9h50m24s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7193",
+          "x-ratelimit-reset-tokens": "6.052s"
+        },
+        "retry_after_seconds": 35424.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"pan\",\"page\":1,\"quote\":\"\\\"PAN | Name of the Company\\nPAN | Name of the Company\\nPAN | Name of the Company\\nXZVCN2648R\\\"\",\"value\":\"XZVCN2648R\"},{\"field\":\"legal_name\",\"page\":1,\"quote\":\"\\\"NIVROLUX INSTRUMENTS PRIVATE LIMITED\\\"\",\"value\":\"NIVROLUX INSTRUMENTS PRIVATE LIMITED\"},{\"field\":\"date_of_incorporation\",\"page\":1,\"quote\":\"\\\"23/09/2015\\\"\",\"value\":\"23/09/2015\"}]}",
+      "provider_ms": 499.1604999959236
+    },
+    {
+      "index": 45,
+      "phase": "holdout",
+      "vendor": "H03",
+      "source": "233ec8c38bf7e8fdfdcc280b86c227f062eaadac24b90d019cead29d3bb1bfd9",
+      "reservation_usd": 0.0015065999999999999,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.286811618,
+        "prompt_tokens": 780,
+        "prompt_time": 0.040637911,
+        "completion_tokens": 252,
+        "completion_time": 0.25913486,
+        "total_tokens": 1032,
+        "total_time": 0.299772771,
+        "completion_tokens_details": {
+          "reasoning_tokens": 27
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "58",
+          "x-ratelimit-reset-requests": "10h4m48s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7056",
+          "x-ratelimit-reset-tokens": "7.08s"
+        },
+        "retry_after_seconds": 36288.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Nivrolux Instruments Private Limited\",\"quote\":\"the account stands in the sole name of Nivrolux Instruments Private Limited; it is not held jointly with, or on behalf of, any director, employee or other person.\",\"page\":1},{\"field\":\"account_number\",\"value\":\"52017734081\",\"quote\":\"account number 52017734081, quoting our branch code in the form of IFSC ZDLB0HYD233\",\"page\":1},{\"field\":\"account_type\",\"value\":\"current account\",\"quote\":\"the company operates with us a current account, which it uses for receipts from customers and payments to its own suppliers.\",\"page\":1},{\"field\":\"branch_name\",\"value\":\"Cherlapally Branch\",\"quote\":\"Cherlapally Branch | Hyderabad\",\"page\":1},{\"field\":\"ifsc\",\"value\":\"ZDLB0HYD233\",\"quote\":\"quoting our branch code in the form of IFSC ZDLB0HYD233\",\"page\":1}]}",
+      "provider_ms": 729.317399993306
+    },
+    {
+      "index": 46,
+      "phase": "holdout",
+      "vendor": "H04",
+      "source": "a6ef1d91a36d54f8de458f833d4521cbabbe180d3a55bf424e57dbd4df2c806f",
+      "reservation_usd": 0.00135139,
+      "status": "response_received",
+      "usage": {
+        "queue_time": 0.319453124,
+        "prompt_tokens": 582,
+        "prompt_time": 0.041747765,
+        "completion_tokens": 99,
+        "completion_time": 0.102840587,
+        "total_tokens": 681,
+        "total_time": 0.144588352,
+        "completion_tokens_details": {
+          "reasoning_tokens": 14
+        }
+      },
+      "rate": {
+        "category": "UNKNOWN",
+        "headers": {
+          "x-ratelimit-limit-requests": "100",
+          "x-ratelimit-remaining-requests": "57",
+          "x-ratelimit-reset-requests": "10h19m12s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "7003",
+          "x-ratelimit-reset-tokens": "7.477s"
+        },
+        "retry_after_seconds": 37152.0,
+        "provider_error": {}
+      },
+      "finish": "stop",
+      "content": "{\"claims\":[{\"field\":\"account_holder_name\",\"value\":\"Tarvenik Freightways Private Limited\",\"quote\":\"Customer (account holder)\\nTarvenik Freightways Private Limited\",\"page\":1},{\"field\":\"certification_date\",\"value\":\"30 October 2026\",\"quote\":\"Date of certification\\n30 October 2026\",\"page\":1}]}",
+      "provider_ms": 598.7140999932308
+    }
+  ],
+  "blocked": [
+    {
+      "phase": "warm",
+      "vendor": "V07",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V07",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V07",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V07",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V07",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V07",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V08",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V08",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V09",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V09",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V09",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V09",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V10",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "V10",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "R-incomplete_bank",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "R-incomplete_bank",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "R-invalid_gstin",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "warm",
+      "vendor": "R-invalid_gstin",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H01",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H01",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H02",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H02",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H02",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H02",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H03",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H03",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H03",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H03",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H04",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    },
+    {
+      "phase": "holdout_warm_no_inference",
+      "vendor": "H04",
+      "reason": "PHASE_ATTEMPT_BUDGET"
+    }
+  ],
+  "global_used": 46,
+  "global_remaining": 50,
+  "holdout_used": 9,
+  "holdout_remaining": 15,
+  "development_cold_used": 25,
+  "development_cold_unused": 35,
+  "warm_used": 12,
+  "warm_remaining": 0,
+  "reserved_usd": 0.055458270000000004,
+  "configuration_checks_used": 2,
+  "configuration_checks_remaining": 0
+}

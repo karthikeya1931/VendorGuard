@@ -1,0 +1,500 @@
+{
+  "A": {
+    "digest": "",
+    "fields": {},
+    "pages": {},
+    "raw_values": {},
+    "quotes": {},
+    "error": "",
+    "failure_type": "",
+    "method": "failed",
+    "strategies": {},
+    "ambiguity": {},
+    "candidate_counts": {},
+    "cache_hit": false,
+    "preview_reused": false,
+    "llm_calls": 1,
+    "llm_ms": 637.2315000044182,
+    "tokens": {
+      "prompt_tokens": 121,
+      "completion_tokens": 42
+    },
+    "provider": "",
+    "model": "",
+    "extractor_version": "",
+    "classification": "AMBIGUOUS",
+    "classification_evidence": [],
+    "candidates": {},
+    "deterministic_candidates": {},
+    "semantic_candidates": [],
+    "rejected_claims": [],
+    "api_attempts": [
+      {
+        "attempt": 1,
+        "status": "response_received",
+        "usage": {
+          "prompt_tokens": 121,
+          "completion_tokens": 42
+        },
+        "payload_sha256": "8580071f2b28b6cd1601156580654d00e52ed3a595e1ad43e09c02b8ea44b52f",
+        "payload_bytes": 463,
+        "requested_fields": [],
+        "schema": {
+          "additionalProperties": false,
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok"
+          ],
+          "type": "object"
+        },
+        "completion_cap": 256,
+        "reasoning_effort": "low",
+        "provider_rate_limit": {
+          "category": "UNKNOWN",
+          "headers": {
+            "x-ratelimit-limit-requests": "100",
+            "x-ratelimit-remaining-requests": "99",
+            "x-ratelimit-reset-requests": "14m24s",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-tokens": "7722",
+            "x-ratelimit-reset-tokens": "2.085s"
+          },
+          "retry_after_seconds": 864.0,
+          "provider_error": {}
+        },
+        "finish_reason": "stop",
+        "content_chars": 11,
+        "content_sha256": "4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93",
+        "reasoning_tokens": 24,
+        "elapsed_ms": 637.2315000044182
+      }
+    ],
+    "complete": false,
+    "partial_cache_hit": false,
+    "cache_reason": "cold",
+    "retry_after_seconds": 0,
+    "retry_not_before": 0
+  },
+  "B": {
+    "document": {
+      "digest": "",
+      "fields": {},
+      "pages": {},
+      "raw_values": {},
+      "quotes": {},
+      "error": "",
+      "failure_type": "",
+      "method": "failed",
+      "strategies": {},
+      "ambiguity": {},
+      "candidate_counts": {},
+      "cache_hit": false,
+      "preview_reused": false,
+      "llm_calls": 1,
+      "llm_ms": 5863.234699994791,
+      "tokens": {
+        "prompt_tokens": 524,
+        "completion_tokens": 68
+      },
+      "provider": "",
+      "model": "",
+      "extractor_version": "",
+      "classification": "AMBIGUOUS",
+      "classification_evidence": [],
+      "candidates": {},
+      "deterministic_candidates": {},
+      "semantic_candidates": [],
+      "rejected_claims": [],
+      "api_attempts": [
+        {
+          "attempt": 1,
+          "status": "response_received",
+          "usage": {
+            "prompt_tokens": 524,
+            "completion_tokens": 68
+          },
+          "payload_sha256": "b601adaacb8e23628adca8f89736fc50fbec9cf34b1a6b5e351eee19ace0df3c",
+          "payload_bytes": 2256,
+          "requested_fields": [
+            "bank_name"
+          ],
+          "schema": {
+            "$defs": {
+              "RequestedClaim": {
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "enum": [
+                      "bank_name"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quote": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "page": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "value",
+                  "quote",
+                  "page"
+                ],
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "properties": {
+              "claims": {
+                "items": {
+                  "$ref": "#/$defs/RequestedClaim"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "claims"
+            ],
+            "type": "object"
+          },
+          "completion_cap": 1800,
+          "reasoning_effort": "low",
+          "provider_rate_limit": {
+            "category": "UNKNOWN",
+            "headers": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-remaining-requests": "98",
+              "x-ratelimit-reset-requests": "28m48s",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-tokens": "7434",
+              "x-ratelimit-reset-tokens": "4.244s"
+            },
+            "retry_after_seconds": 1728.0,
+            "provider_error": {}
+          },
+          "finish_reason": "stop",
+          "content_chars": 95,
+          "content_sha256": "ab2063de1e8b08991c697e9d13c65645a9d1d380d972d4f7bc19593f2de17384",
+          "reasoning_tokens": 27,
+          "elapsed_ms": 5863.234699994791
+        }
+      ],
+      "complete": false,
+      "partial_cache_hit": false,
+      "cache_reason": "cold",
+      "retry_after_seconds": 0,
+      "retry_not_before": 0
+    },
+    "claims": {
+      "claims": [
+        {
+          "field": "bank_name",
+          "value": "THAR UNITY BANK",
+          "quote": "THAR UNITY BANK",
+          "page": 1
+        }
+      ]
+    },
+    "resolved": true
+  },
+  "C": {
+    "digest": "0e025aca474643e3bc68e366d0514f0c65fc3ff21ca927eba9c9fac273c822e6",
+    "fields": {},
+    "pages": {},
+    "raw_values": {},
+    "quotes": {},
+    "error": "Unknown or mixed document type; invalid or unsupported document response",
+    "failure_type": "UNCERTAIN",
+    "method": "failed",
+    "strategies": {},
+    "ambiguity": {},
+    "candidate_counts": {},
+    "cache_hit": false,
+    "preview_reused": false,
+    "llm_calls": 1,
+    "llm_ms": 6271.470199993928,
+    "tokens": {
+      "prompt_tokens": 984,
+      "completion_tokens": 336
+    },
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "extractor_version": "layout-5.1.schema-5",
+    "classification": "AMBIGUOUS",
+    "classification_evidence": [],
+    "candidates": {
+      "pan": [],
+      "gstin": [
+        {
+          "value": "29AAFCN8013K1Z6",
+          "page": 2,
+          "quote": "Registration No.\n29AAFCN8013K1Z6",
+          "role": "gstin",
+          "authoritative": true
+        }
+      ],
+      "ifsc": [],
+      "account_number": []
+    },
+    "deterministic_candidates": {
+      "legal_name": [
+        {
+          "value": "(Legal) Nilgiri Biopack Industries Private Limited",
+          "page": 2,
+          "quote": "Name (Legal)\nNilgiri Biopack Industries Private Limited",
+          "strategy": "inline"
+        },
+        {
+          "value": "(Trade) Nilgiri Biopack",
+          "page": 2,
+          "quote": "Name (Trade)\nNilgiri Biopack",
+          "strategy": "inline"
+        }
+      ],
+      "registered_address": [
+        {
+          "value": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+          "page": 3,
+          "quote": "Principal Place of Business\nSurvey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka -",
+          "strategy": "adjacent"
+        }
+      ]
+    },
+    "semantic_candidates": [
+      {
+        "source": "document",
+        "field": "gstin",
+        "value": "29AAFCN8013K1Z6",
+        "quote": "29AAFCN8013K1Z6",
+        "page": 2
+      },
+      {
+        "source": "document",
+        "field": "legal_name",
+        "value": "Nilgiri Biopack Industries Private Limited",
+        "quote": "Nilgiri Biopack Industries Private Limited",
+        "page": 2
+      },
+      {
+        "source": "document",
+        "field": "trade_name",
+        "value": "Nilgiri Biopack",
+        "quote": "Nilgiri Biopack",
+        "page": 2
+      },
+      {
+        "source": "document",
+        "field": "registration_type",
+        "value": "Private Limited Company",
+        "quote": "Private Limited Company",
+        "page": 2
+      },
+      {
+        "source": "document",
+        "field": "registered_address",
+        "value": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka - 570999",
+        "quote": "Survey No. 88/2, Kadamba Green Industrial Layout, Hosahalli Cross, Mysuru, Karnataka - 570999",
+        "page": 3
+      },
+      {
+        "source": "document",
+        "field": "valid_from",
+        "value": "1st July 2017",
+        "quote": "Liable with effect from 1st July 2017",
+        "page": 3
+      },
+      {
+        "source": "document",
+        "field": "certification_date",
+        "value": "14th May 2021",
+        "quote": "Certificate generated on 14th May 2021",
+        "page": 3
+      }
+    ],
+    "rejected_claims": [
+      {
+        "field": "document",
+        "stage": "classification_validation",
+        "reason": "UNSUPPORTED_CLASSIFICATION_EVIDENCE"
+      }
+    ],
+    "api_attempts": [
+      {
+        "attempt": 1,
+        "status": "response_received",
+        "usage": {
+          "prompt_tokens": 984,
+          "completion_tokens": 336
+        },
+        "payload_sha256": "6b243bdc403c09747a4b8b29b4cb4225588a708a90f0df38bd810337220c1159",
+        "payload_bytes": 4094,
+        "requested_fields": [
+          "account_holder_name",
+          "account_number",
+          "account_type",
+          "bank_name",
+          "branch_name",
+          "certification_date",
+          "constitution_of_business",
+          "date_of_incorporation",
+          "gstin",
+          "ifsc",
+          "issue_date",
+          "legal_name",
+          "micr",
+          "pan",
+          "registered_address",
+          "registration_type",
+          "trade_name",
+          "valid_from",
+          "valid_to"
+        ],
+        "schema": {
+          "$defs": {
+            "RequestedClaim": {
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "enum": [
+                    "account_holder_name",
+                    "account_number",
+                    "account_type",
+                    "bank_name",
+                    "branch_name",
+                    "certification_date",
+                    "constitution_of_business",
+                    "date_of_incorporation",
+                    "gstin",
+                    "ifsc",
+                    "issue_date",
+                    "legal_name",
+                    "micr",
+                    "pan",
+                    "registered_address",
+                    "registration_type",
+                    "trade_name",
+                    "valid_from",
+                    "valid_to"
+                  ],
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "quote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "page": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "value",
+                "quote",
+                "page"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "detected_type": {
+              "enum": [
+                "GST",
+                "PAN",
+                "BANK",
+                "OTHER",
+                "AMBIGUOUS"
+              ],
+              "type": "string"
+            },
+            "classification_page": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "classification_quote": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "claims": {
+              "items": {
+                "$ref": "#/$defs/RequestedClaim"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "detected_type",
+            "classification_page",
+            "classification_quote",
+            "claims"
+          ],
+          "type": "object"
+        },
+        "completion_cap": 2400,
+        "reasoning_effort": "low",
+        "provider_rate_limit": {
+          "category": "UNKNOWN",
+          "headers": {
+            "x-ratelimit-limit-requests": "100",
+            "x-ratelimit-remaining-requests": "97",
+            "x-ratelimit-reset-requests": "43m12s",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-tokens": "6843",
+            "x-ratelimit-reset-tokens": "8.677s"
+          },
+          "retry_after_seconds": 2592.0,
+          "provider_error": {}
+        },
+        "finish_reason": "stop",
+        "content_chars": 979,
+        "content_sha256": "62692b459c328505ccebec8f950f087fad76cad5eed46332e5cd1d999ff3bffb",
+        "reasoning_tokens": 43,
+        "elapsed_ms": 6271.470199993928
+      }
+    ],
+    "complete": false,
+    "partial_cache_hit": false,
+    "cache_reason": "cold",
+    "retry_after_seconds": 0,
+    "retry_not_before": 0
+  },
+  "D": {
+    "demonstrated": false,
+    "reason": "Stage C incomplete; no complete-cache claim"
+  },
+  "api_attempts": 3,
+  "reserved_cost_usd": 0.00276237
+}

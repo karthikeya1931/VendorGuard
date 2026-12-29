@@ -11,6 +11,7 @@ from collections.abc import Callable, Sequence
 from .parser import TYPES
 from .router import route, configuration
 from .semantic import Settings, Client
+from .execution import make_budget
 from .schemas import Form, Outcome, Document
 from .validators import (
     normalize,
@@ -26,7 +27,7 @@ from .database import initialize, connect, prior, now
 from .screening import screen
 from .communication import compose
 
-POLICY_VERSION = "decision-4.2"
+POLICY_VERSION = "decision-5.0"
 
 
 def existing_submission(
@@ -261,7 +262,7 @@ def process(
     event(f"Run {run_id} | application {app} | v{version} | Intake {checks[0].result}")
     documents, normalized = [], []
     settings = Settings()
-    budget = [min(6, max(0, int(os.getenv("LLM_MAX_CALLS", "3"))))]
+    budget = make_budget()
     max_bytes = min(10485760, int(os.getenv("MAX_PDF_BYTES", "5242880")))
     for i, kind in enumerate(TYPES):
         before = perf_counter()
@@ -537,7 +538,18 @@ def process(
             )
         from .email_delivery import enqueue
 
-        enqueue(db, run_id, raw["email"], app, version, status, message)
+        enqueue(
+            db,
+            run_id,
+            raw["email"],
+            app,
+            version,
+            status,
+            message,
+            issues=actionable,
+            contact_name=raw.get("contact_person") or "Vendor",
+            corrected=bool(current and not retry and not review_action),
+        )
         if preview is not None:
             if not target:
                 db.execute(
