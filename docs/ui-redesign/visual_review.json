@@ -1,0 +1,102 @@
+{
+  "screens": [
+    {
+      "name": "before-vendor-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-vendor-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-upload-cards-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-approved-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-workflow-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-human-review-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-rejected-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-procurement-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-application-table",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-review-queue",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-operations",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "before-vendor-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-vendor-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-upload-cards-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-approved-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-workflow-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-human-review-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-rejected-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-procurement-narrow",
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "no_horizontal_overflow": true,
+  "private_tokens_not_saved": true,
+  "email_preview_only": true
+}

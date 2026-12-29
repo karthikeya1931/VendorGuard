@@ -69,11 +69,13 @@ def status_panel(status, issues):
         "error": "\u26d4",
         "info": "\U0001f552",
     }
-    getattr(st, view["color"])(
-        icons[view["color"]] + " **" + view["title"] + "**\n\n" + view["message"]
+    display = (
+        st.warning if view["title"] == "Under review" else getattr(st, view["color"])
     )
+    display(icons[view["color"]] + " **" + view["title"] + "**\n\n" + view["message"])
     for action in view["actions"]:
         st.write("- " + action)
+    st.markdown("**Next step**")
     st.caption(view["action"])
     if view["actions"] and view["human_review"]:
         st.caption(
@@ -86,19 +88,41 @@ def status_panel(status, issues):
 
 def result(outcome, token):
     status_panel(outcome.status, outcome.issues)
-    st.subheader("Save your application reference")
-    st.code(outcome.application_id, language=None)
-    st.caption(
-        "Copy this reference and save your private token to track or correct your application."
-    )
-    with st.expander("Private resume token - keep this safe"):
-        st.code(token, language=None)
+    with st.expander("Save your tracking credentials", expanded=False):
         st.caption(
-            "Keep this token private. Both the reference and token are required for access."
+            "Keep both values private. You need them to track or correct this application."
+        )
+        st.code(outcome.application_id, language=None)
+        st.caption("Application reference ? copy and save")
+        st.code(token, language=None)
+        st.caption("Private resume token ? never share publicly")
+    try:
+        saved_workflow(portal.retrieve(outcome.application_id, token))
+    except ERRORS:
+        st.caption(
+            "Processing summary is temporarily unavailable. Your decision is saved."
         )
     if outcome.replayed:
         st.caption(
             "Your saved submission is shown. No duplicate application was created."
+        )
+
+
+def saved_workflow(package):
+    from .email_delivery import delivery
+    from .ui_workflow import persisted, render
+
+    latest = package["latest"]
+    mail = delivery(portal.db_path(), latest["run_id"])
+    notice = any(n["run_id"] == latest["run_id"] for n in package["notifications"])
+    with st.expander("Processing summary", expanded=False):
+        render(
+            persisted(
+                latest["snapshot"].get("documents", []), latest["rules"], mail, notice
+            )
+        )
+        st.caption(
+            "States describe executed steps, not independent document authenticity or a guarantee of approval."
         )
 
 
@@ -110,6 +134,7 @@ def history_view(package):
     status_panel(latest["status"], latest["issues"])
     with st.expander("Application reference"):
         st.code(package["application_id"], language=None)
+    saved_workflow(package)
     st.subheader("Notification history")
     if not package["notifications"]:
         st.caption("No notifications yet.")
@@ -184,6 +209,8 @@ def tracking():
                     token.strip(),
                 )
                 st.session_state["resume_attempts"] = (0, 0)
+                # Re-render without the credential-entry form after authorization.
+                st.rerun()
     authorized = st.session_state.get("authorized_application")
     if not authorized:
         return None
@@ -210,7 +237,7 @@ def tracking():
     if package["latest"]["status"] == "PENDING" and (
         plan["documents"] or plan["fields"]
     ):
-        if st.button("Prepare a corrected submission"):
+        if st.button("Prepare a corrected submission", type="primary"):
             st.session_state.pop("active_draft", None)
             st.session_state["correction"] = authorized
             for key in (*CONTACT, "clarification"):
@@ -225,7 +252,8 @@ def tracking():
 
 
 def intake(target=None):
-    st.subheader("1 · Contact details and documents")
+    st.subheader("Contact details")
+    st.caption("Who should we contact about this registration?")
     if target:
         st.info(
             "Only replace documents that need correction. Unchanged PDFs will be retained."
@@ -245,6 +273,7 @@ def intake(target=None):
                 ["Upload PDFs", "Synthetic samples"],
                 key="document_source",
                 disabled=frozen,
+                horizontal=True,
             )
             if source == "Synthetic samples":
                 index = st.selectbox(
@@ -301,14 +330,29 @@ def intake(target=None):
             )
             if not target or k in plan["documents"]
         ]
-        for col, (i, kind, title) in zip(st.columns(max(1, len(visible))), visible):
-            upload = col.file_uploader(
-                title + (" — requested replacement" if target else ""),
-                type=["pdf"],
-                key="upload_" + kind + "_" + generation,
-                disabled=frozen,
+        if visible:
+            st.subheader("Business documents")
+            st.caption(
+                "Upload readable PDFs. Replace only the documents requested for a correction."
             )
-            files[i] = upload.getvalue() if upload else None
+        descriptions = {
+            "gst_certificate": "Tax registration and registered business details",
+            "pan_document": "Corporate identity and legal name",
+            "bank_verification": "Account holder and banking details",
+        }
+        for col, (i, kind, title) in zip(st.columns(max(1, len(visible))), visible):
+            card = col.container(border=True)
+            with card:
+                st.markdown("**" + title + "**")
+                st.caption(descriptions[kind])
+                upload = card.file_uploader(
+                    title + (" — requested replacement" if target else ""),
+                    type=["pdf"],
+                    key="upload_" + kind + "_" + generation,
+                    disabled=frozen,
+                    label_visibility="collapsed",
+                )
+                files[i] = upload.getvalue() if upload else None
         if target and not visible:
             st.caption(
                 "No document upload is requested. Correct only the indicated details."
@@ -335,17 +379,34 @@ def intake(target=None):
                 st.error(LABELS[key] + ": " + message)
         else:
             st.session_state.pop("active_draft", None)
-            with st.status("Extracting document information", expanded=True) as status:
+            from .ui_workflow import (
+                initial,
+                set_stage,
+                event_update,
+                render,
+                document_stages,
+            )
+
+            trace = initial()
+            set_stage(trace, 0, "active", "Receiving your documents")
+            set_stage(trace, 1, "active", "Reading your documents")
+            with st.status("Reading your documents", expanded=True) as status:
                 detail = st.empty()
+                with detail.container():
+                    render(trace)
+
+                def extraction_event(event):
+                    event_update(trace, event)
+                    with detail.container():
+                        render(trace)
+
                 try:
                     draft = portal.prepare(
                         contact,
                         files,
                         application_id=target[0] if target else None,
                         resume_token=target[1] if target else None,
-                        emit=lambda event: detail.caption(
-                            "Reading document information..."
-                        ),
+                        emit=extraction_event,
                     )
                 except ERRORS:
                     status.update(label="Extraction could not complete", state="error")
@@ -354,6 +415,8 @@ def intake(target=None):
                     )
                 else:
                     st.session_state["active_draft"] = draft
+                    with detail.container():
+                        render(document_stages(draft["documents"]))
                     status.update(
                         label="Extraction completed — review required", state="complete"
                     )
@@ -403,20 +466,21 @@ def review_view(contact, body=None):
                     type="password" if key == "account_number" else "default",
                 )
     origins, corrections = provenance(values, draft["documents"])
-    st.dataframe(
-        masked(
-            [
-                {
-                    "Field": key.replace("_", " "),
-                    "Reviewed value": values.get(key),
-                    "Source": source_label(origins.get(key, "vendor_declared")),
-                }
-                for key in identity
-            ]
-        ),
-        hide_index=True,
-        width="stretch",
-    )
+    with st.expander("Where these details came from", expanded=False):
+        st.dataframe(
+            masked(
+                [
+                    {
+                        "Field": key.replace("_", " "),
+                        "Reviewed value": values.get(key),
+                        "Source": source_label(origins.get(key, "vendor_declared")),
+                    }
+                    for key in identity
+                ]
+            ),
+            hide_index=True,
+            width="stretch",
+        )
     if corrections:
         st.info(
             "Your manual corrections will be stored separately from the original document evidence."
@@ -434,16 +498,24 @@ def review_view(contact, body=None):
             for key, message in errors.items():
                 st.error(LABELS[key] + ": " + message)
         else:
+            from .ui_workflow import document_stages, event_update, render, set_stage
+
+            trace = document_stages(draft["documents"])
             progress = st.progress(0.0)
-            events = []
-            with st.status("Verifying your application", expanded=True) as status:
+            with st.status("Checking your application", expanded=True) as status:
                 detail = st.empty()
+                with detail.container():
+                    render(trace)
 
                 def update(line):
-                    events.append(line)
-                    detail.caption("Checking your application...")
-                    # Only the returned committed outcome can reach 100%.
-                    progress.progress(min(0.95, len(events) * 0.09))
+                    event_update(trace, line)
+                    with detail.container():
+                        render(trace)
+                    finished = sum(
+                        r["state"] in {"completed", "skipped", "failed"} for r in trace
+                    )
+                    # Never reach 100% until run() returns after its committed decision.
+                    progress.progress(min(0.95, finished / len(trace)))
 
                 try:
                     from .workflow import run
@@ -462,6 +534,13 @@ def review_view(contact, body=None):
                         },
                     )
                 except ERRORS:
+                    active = next(
+                        (i for i, row in enumerate(trace) if row["state"] == "active"),
+                        5,
+                    )
+                    set_stage(trace, active, "failed", "Processing could not complete")
+                    with detail.container():
+                        render(trace)
                     status.update(
                         label="Technical failure — no completed decision returned",
                         state="error",
@@ -496,6 +575,7 @@ def vendor():
         "Choose your journey",
         ["New application", "Track or correct existing application"],
         key="journey",
+        horizontal=True,
     )
     previous = st.session_state.get("previous_journey")
     if previous is not None and previous != journey:
@@ -503,7 +583,13 @@ def vendor():
         st.session_state.pop("correction", None)
     st.session_state["previous_journey"] = journey
     if journey == "New application":
-        if st.button("Start another application"):
+        if not st.session_state.get("active_draft"):
+            from .design import guide
+
+            guide()
+        if st.session_state.get("active_draft") and st.button(
+            "Start another application"
+        ):
             st.session_state.pop("active_draft", None)
             st.session_state["upload_generation"] = uuid4().hex
         completed = st.session_state.get("active_draft", {}).get("outcome")
@@ -517,18 +603,23 @@ def vendor():
                 )
                 st.session_state["journey"] = "Track or correct existing application"
 
-            st.button("Track this application", on_click=track_own)
+            st.button("Track this application", on_click=track_own, type="primary")
         else:
             body = st.empty()
             with body.container():
-                contact = intake()
+                with st.expander(
+                    "Your documents and contact details",
+                    expanded=not bool(st.session_state.get("active_draft")),
+                ):
+                    contact = intake()
                 review_view(contact, body)
     else:
         target = tracking()
         if target:
             body = st.empty()
             with body.container():
-                contact = intake(target)
+                with st.container(border=True):
+                    contact = intake(target)
                 review_view(contact, body)
 
 
@@ -652,21 +743,7 @@ def review_queue(data, code):
                 )
 
 
-def internal():
-    st.header("Procurement dashboard")
-    code = st.text_input(
-        "Internal access code", type="password", key="procurement_code", max_chars=256
-    )
-    if not procurement(code):
-        st.info(
-            "Enter the configured internal access code. Set PROCUREMENT_ACCESS_CODE locally to enable this view."
-        )
-        return
-    try:
-        data = dashboard(code)
-    except ERRORS:
-        st.error("Could not read dashboard data.")
-        return
+def email_workspace(code):
     from .email_delivery import audit, retry
 
     with st.expander("Email delivery audit and retries"):
@@ -705,58 +782,13 @@ def internal():
             st.write(mail_attempts)
         else:
             st.caption("No email events yet.")
-    review_queue(data, code)
-    cols = st.columns(4)
-    cols[0].metric("Unique applications", data["total"])
-    for col, status in zip(cols[1:], ("APPROVED", "PENDING", "REJECTED")):
-        col.metric(status.title(), data["counts"].get(status, 0))
+
+
+def application_workspace(data, code):
+    st.subheader("Applications")
     st.caption(
-        "Counts and approval rate use each application's latest version. Verification runs are counted separately."
+        "Search current registrations, then open their evidence and decision history."
     )
-    cols = st.columns(4)
-    cols[0].metric(
-        "Approval rate",
-        f"{data['approval_rate']:.1%}"
-        if data["approval_rate"] is not None
-        else "No data",
-    )
-    cols[1].metric("Verification runs", data["run_count"])
-    cols[2].metric("Pending corrections", data["pending_corrections"])
-    cols[3].metric("High-risk manual review", data["high_risk"])
-    cols = st.columns(4)
-    cols[0].metric(
-        "Median processing",
-        f"{data['median_ms']:.1f} ms" if data["median_ms"] is not None else "No data",
-    )
-    cols[1].metric("Actual LLM attempts", data["llm_calls"])
-    cols[2].metric("Extraction cache hits", data["cache_hits"])
-    cols[3].metric("Extraction previews", data["preview_count"])
-    st.caption(
-        f"Latency: {data['latency_samples']} committed runs; server submission to audit insertion, excluding commit and review time."
-    )
-    st.write(
-        {
-            "Known input tokens": data["input_tokens"],
-            "Known output tokens": data["output_tokens"],
-            "Attempts without usage": data["calls_without_usage"],
-            "Extraction events": data["extraction_events"],
-        }
-    )
-    st.caption(
-        "Preview and final-processing telemetry are counted once. Missing token usage is unknown; spend is not estimated."
-    )
-    st.subheader("Current issue categories")
-    if data["failures"]:
-        st.bar_chart(
-            [
-                {"Rule": key, "Applications": value}
-                for key, value in data["failures"].items()
-            ],
-            x="Rule",
-            y="Applications",
-        )
-    else:
-        st.info("No current validation issues.")
     query = st.text_input(
         "Search application reference or legal name", key="internal_search"
     )
@@ -774,7 +806,9 @@ def internal():
         )
     ]
     if not visible:
-        st.info("No matching applications.")
+        from .design import empty_state
+
+        empty_state("applications" if not data["applications"] else "matches")
     else:
         st.dataframe(visible, hide_index=True, width="stretch")
         selected = st.selectbox(
@@ -813,5 +847,132 @@ def internal():
                 st.markdown(record["message"])
                 st.dataframe(masked(record["rules"]), hide_index=True, width="stretch")
                 st.json(masked(record["snapshot"]))
+
+
+def operations_workspace(data):
+    st.subheader("Operational performance")
+    cols = st.columns(4)
+    cols[0].metric(
+        "Median processing",
+        f"{data['median_ms']:.1f} ms" if data["median_ms"] is not None else "No data",
+    )
+    cols[1].metric("Actual LLM attempts", data["llm_calls"])
+    cols[2].metric("Extraction cache hits", data["cache_hits"])
+    cols[3].metric("Extraction previews", data["preview_count"])
+    st.caption(
+        f"Latency: {data['latency_samples']} committed runs; server submission to audit insertion, excluding commit and review time."
+    )
+    st.write(
+        {
+            "Known input tokens": data["input_tokens"],
+            "Known output tokens": data["output_tokens"],
+            "Attempts without usage": data["calls_without_usage"],
+            "Extraction events": data["extraction_events"],
+        }
+    )
+    st.caption(
+        "Preview and final-processing telemetry are counted once. Missing token usage is unknown; spend is not estimated."
+    )
+    st.subheader("Current issue categories")
+    if data["failures"]:
+        st.bar_chart(
+            [
+                {"Rule": key, "Applications": value}
+                for key, value in data["failures"].items()
+            ],
+            x="Rule",
+            y="Applications",
+        )
+    else:
+        st.info("No current validation issues.")
     with st.expander("Sanitized technical failures"):
         st.write(data["technical_failures"] or "No recorded technical failures.")
+
+
+def internal():
+    from .design import empty_state
+
+    with st.expander(
+        "Workspace access",
+        expanded=not procurement(st.session_state.get("procurement_code", "")),
+    ):
+        code = st.text_input(
+            "Internal access code",
+            type="password",
+            key="procurement_code",
+            max_chars=256,
+        )
+        st.caption("Procurement access is separate from vendor tracking credentials.")
+    if not procurement(code):
+        st.info(
+            "Authorized procurement access is required to view applications and evidence."
+        )
+        return
+    try:
+        data = dashboard(code)
+    except ERRORS:
+        st.error("Could not read dashboard data.")
+        return
+    st.subheader("Workspace overview")
+    cols = st.columns(4)
+    cols[0].metric("Unique applications", data["total"])
+    for col, status in zip(cols[1:], ("APPROVED", "PENDING", "REJECTED")):
+        col.metric(status.title(), data["counts"].get(status, 0))
+    st.caption(
+        "Counts and approval rate use each application's latest version. Verification runs are counted separately."
+    )
+    cols = st.columns(4)
+    cols[0].metric(
+        "Approval rate",
+        f"{data['approval_rate']:.1%}"
+        if data["approval_rate"] is not None
+        else "No data",
+    )
+    cols[1].metric("Verification runs", data["run_count"])
+    cols[2].metric("Pending corrections", data["pending_corrections"])
+    cols[3].metric("High-risk manual review", data["high_risk"])
+    applications, reviews, operations, notifications = st.tabs(
+        ["Applications", "Review queue", "Operations", "Notifications"]
+    )
+    with applications:
+        with st.expander("Recent application activity", expanded=False):
+            from .presentation import timestamp
+
+            recent = [
+                {
+                    "Business": r["snapshot"].get("form", {}).get("legal_name", ""),
+                    "Status": r["status"].title(),
+                    "Version": r["version"],
+                    "Updated": timestamp(r["completed_utc"]),
+                }
+                for r in data["history"][:5]
+            ]
+            if recent:
+                st.dataframe(recent, hide_index=True, width="stretch")
+            else:
+                st.caption("No verification activity yet.")
+        application_workspace(data, code)
+    with reviews:
+        correction_queue = [
+            a
+            for a in data["applications"]
+            if any(
+                c in a["resolution_categories"]
+                for c in ("AWAITING_VENDOR_DOCUMENTS", "AWAITING_VENDOR_DETAILS")
+            )
+        ]
+        if not data["review_queue"]:
+            empty_state("review")
+        review_queue(data, code)
+        with st.expander(
+            "Awaiting vendor corrections", expanded=bool(correction_queue)
+        ):
+            if correction_queue:
+                st.dataframe(correction_queue, hide_index=True, width="stretch")
+            else:
+                st.caption("No vendor corrections outstanding.")
+    with operations:
+        operations_workspace(data)
+    with notifications:
+        st.subheader("Notification delivery")
+        email_workspace(code)

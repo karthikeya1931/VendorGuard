@@ -1,0 +1,121 @@
+{
+  "live_ai_calls": 0,
+  "live_emails": 0,
+  "cases": {
+    "A1": "APPROVED",
+    "C1": "PENDING",
+    "C2": "APPROVED",
+    "D1": "PENDING",
+    "fictional_policy": "REJECTED"
+  },
+  "screens": [
+    {
+      "name": "before-vendor-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "before-vendor-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "before-procurement-gate",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-vendor-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-vendor-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-approved-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-approved-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-correction-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-targeted-pan-replacement",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-corrected-approval",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-human-review-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-human-review-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-rejected-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-procurement-gate",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-procurement-desktop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-procurement-narrow",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "after-review-queue",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "after-operations",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "counts": {
+    "applications": 4,
+    "runs": 5,
+    "application_versions": 5,
+    "vendor_master": 2,
+    "notifications": 5,
+    "email_outbox": 5
+  },
+  "version_history": [
+    [
+      1,
+      "PENDING"
+    ],
+    [
+      2,
+      "APPROVED"
+    ]
+  ]
+}
